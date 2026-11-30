@@ -66,6 +66,7 @@ window.PORTFOLIO = {
       points: [
         "Handle backend HR operations for Amazon Tier 3 (US) employees, processing internal transfer requests and maintaining accurate employee records across the transfer lifecycle.",
         "Coordinate directly with hiring managers over chat to confirm transfer approvals, resolve role-change queries, and ensure timely, accurate processing within SLA.",
+        "Conduct background screening for US employees in warehouse roles, reviewing criminal, non-criminal and MVR (motor vehicle record) related charges.",
       ],
     },
     {
