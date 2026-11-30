@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshaj V Nair — AI-Native Full Stack Developer</title>
+  <meta name="description" content="Akshaj V Nair — AI-Native Full Stack Developer from Kochi, India. React, Python, LLM integration, real-time systems, DevOps & LLMOps." />
+  <meta name="author" content="Akshaj V Nair" />
+  <meta property="og:title" content="Akshaj V Nair — AI-Native Full Stack Developer" />
+  <meta property="og:description" content="Architecting intelligent, scalable web systems. React · Python · LLMs · Real-time." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#07080a" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ BOOT SEQUENCE ============ -->
+  <div id="boot" aria-hidden="true">
+    <pre id="boot-log"></pre>
+    <div class="boot-bar"><span id="boot-fill"></span></div>
+    <button id="boot-skip">skip ↵</button>
+  </div>
+
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"><span id="cursor-label"></span></div>
+  <div id="progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header id="nav">
+    <a href="#top" class="logo" data-cursor="home">
+      <span class="logo-mark">A<i>v</i>N</span>
+      <span class="logo-sub">akshaj.dev</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">about</a>
+      <a href="#work">work</a>
+      <a href="#journey">journey</a>
+      <a href="#stack">stack</a>
+      <a href="#creds">creds</a>
+      <a href="#terminal">terminal</a>
+      <a href="#contact">contact</a>
+    </nav>
+    <div class="nav-right">
+      <button id="palette-open" class="kbd-btn" title="Command palette (Ctrl + K)"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle light / dark theme">◐</button>
+      <button id="menu-toggle" class="icon-btn menu-btn" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div id="mobile-menu" aria-hidden="true">
+    <a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a><a href="#stack">Stack</a>
+    <a href="#creds">Credentials</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section id="hero">
+      <canvas id="neural" aria-hidden="true"></canvas>
+      <div class="hero-meta mono">
+        <span><i class="pulse"></i><b id="status-text"></b></span>
+        <span id="clock">KOCHI — --:--:-- IST</span>
+      </div>
+      <div class="hero-core">
+        <p class="hero-hi mono">// hello, world. I'm</p>
+        <h1 class="hero-name">
+          <span class="row scramble" id="name-first">AKSHAJ</span>
+          <span class="row outline" id="name-last">V NAIR</span>
+        </h1>
+        <p class="hero-role">
+          <span class="serif">an</span> <span id="typed"></span><span class="caret">_</span>
+        </p>
+        <p class="hero-tag" id="hero-tag"></p>
+        <div class="hero-cta">
+          <a href="#work" class="btn btn-solid magnetic" data-cursor="explore">See the work <span>↘</span></a>
+          <a id="resume-btn" class="btn btn-ghost magnetic" target="_blank" rel="noopener" data-cursor="view">Résumé <span>↗</span></a>
+          <a href="#terminal" class="btn btn-text magnetic" data-cursor="type">or talk to the terminal →</a>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <div class="stats" id="stats"></div>
+        <div class="scroll-hint mono"><span>scroll</span><i></i></div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <div class="section-head">
+        <span class="idx mono">01</span>
+        <h2 class="scramble-h" data-text="About">About</h2>
+        <span class="hint mono">// who's behind the commits</span>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="lead" id="about-lead"></p>
+          <div id="about-body"></div>
+          <div class="about-facts mono" id="about-facts"></div>
+        </div>
+        <div class="pillars" id="pillars"></div>
+      </div>
+      <div class="craft" id="craft"></div>
+      <div class="research" id="research"></div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section id="work" class="section">
+      <div class="section-head">
+        <span class="idx mono">02</span>
+        <h2 class="scramble-h" data-text="Selected Work">Selected Work</h2>
+        <span class="hint mono">// hover to tilt, click to open</span>
+      </div>
+      <div class="filters" id="project-filters" role="tablist"></div>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section id="journey" class="section">
+      <div class="section-head">
+        <span class="idx mono">03</span>
+        <h2 class="scramble-h" data-text="Journey">Journey</h2>
+        <span class="hint mono">// git log --author="akshaj"</span>
+      </div>
+      <div class="journey-grid">
+        <div class="timeline" id="timeline"></div>
+        <aside class="edu">
+          <h3 class="mono sub">education/</h3>
+          <div id="education"></div>
+          <h3 class="mono sub">languages/</h3>
+          <div id="languages"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ STACK ============ -->
+    <section id="stack" class="section">
+      <div class="section-head">
+        <span class="idx mono">04</span>
+        <h2 class="scramble-h" data-text="The Stack">The Stack</h2>
+        <span class="hint mono">// tools I reach for</span>
+      </div>
+      <div class="stack" id="skills"></div>
+    </section>
+
+    <!-- ============ CREDS ============ -->
+    <section id="creds" class="section">
+      <div class="section-head">
+        <span class="idx mono">05</span>
+        <h2 class="scramble-h" data-text="Credentials">Credentials</h2>
+        <span class="hint mono" id="cert-count"></span>
+      </div>
+      <div class="filters" id="cert-filters"></div>
+      <div class="certs" id="certs"></div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="section">
+      <div class="section-head">
+        <span class="idx mono">06</span>
+        <h2 class="scramble-h" data-text="What I Build For You">What I Build For You</h2>
+        <span class="hint mono">// freelance & full-time</span>
+      </div>
+      <ol class="services" id="services-list"></ol>
+    </section>
+
+    <!-- ============ TERMINAL ============ -->
+    <section id="terminal" class="section">
+      <div class="section-head">
+        <span class="idx mono">07</span>
+        <h2 class="scramble-h" data-text="Ask the Terminal">Ask the Terminal</h2>
+        <span class="hint mono">// type `help` and press enter</span>
+      </div>
+      <div class="term" id="term">
+        <div class="term-bar"><i></i><i></i><i></i><span class="mono">akshaj@kochi: ~/portfolio</span></div>
+        <div class="term-body" id="term-body"></div>
+        <form class="term-input" id="term-form" autocomplete="off">
+          <label class="mono" for="term-in"><b>akshaj@kochi</b>:<em>~</em>$</label>
+          <input id="term-in" class="mono" spellcheck="false" autocapitalize="off" aria-label="Terminal command" placeholder="type a command… (try help)" />
+        </form>
+        <div class="term-chips" id="term-chips"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section contact">
+      <div class="contact-big">
+        <span class="idx mono">08 — contact</span>
+        <h2>Let's build<br /><em class="serif">something</em> <span class="outline">great.</span></h2>
+        <p>Open to full-time roles, freelance projects and interesting collaborations. <span id="remote-line"></span></p>
+        <button class="copy-mail magnetic" id="copy-mail" data-cursor="copy"></button>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-links" id="contact-links"></div>
+        <form class="contact-form" id="contact-form">
+          <p class="mono sub">send a message → opens WhatsApp</p>
+          <label>Name<input id="f-name" required placeholder="Your name" /></label>
+          <label>Email<input id="f-email" type="email" required placeholder="you@domain.com" /></label>
+          <label>Message<textarea id="f-msg" required rows="4" placeholder="Tell me about your project…"></textarea></label>
+          <button class="btn btn-solid magnetic" type="submit">Send message <span>→</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-name" aria-hidden="true">AKSHAJ</div>
+    <div class="foot-row mono">
+      <span>© <span id="year"></span> Akshaj V Nair · Kochi, India</span>
+      <span>handcrafted HTML/CSS/JS · no frameworks were harmed</span>
+      <a href="#top">back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ COMMAND PALETTE ============ -->
+  <div id="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="palette-box">
+      <input id="palette-in" placeholder="Jump to… (try “resume”, “ecoscan”, “email”)" autocomplete="off" />
+      <ul id="palette-list"></ul>
+      <div class="palette-foot mono"><span>↑↓ navigate</span><span>↵ select</span><span>esc close</span></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
