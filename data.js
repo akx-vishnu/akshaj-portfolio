@@ -244,7 +244,7 @@ window.PORTFOLIO = {
       kind: "tool",
       year: "2026",
       blurb: "Your year on GitHub, wrapped: commits, PRs, open-source work, languages and coding rhythm as shareable cards.",
-      tags: ["TypeScript"],
+      tags: ["React", "TypeScript", "Vite"],
       code: "https://github.com/akx-vishnu/devwrapped",
       live: "https://devwrapped-akshaj.vercel.app",
     },
