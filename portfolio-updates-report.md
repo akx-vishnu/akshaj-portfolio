@@ -17,5 +17,5 @@
 - Not added: `suthspark` (previously marked unsuitable), `akshaj-site-concepts` (no description), forks, `akshaj-portfolio` (this site's old repo).
 - `github-sync.json` is untracked; not committed.
 
-**Commits**: see git log for this run's commit (recorded below after push).
+**Commits**: bb18136 (pushed to main).
 **Deployment**: not verified (Vercel auth required). Live URLs returned HTTP 200 before this push.
