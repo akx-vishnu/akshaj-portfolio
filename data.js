@@ -149,7 +149,6 @@ window.PORTFOLIO = {
       badge: "Live Brand",
       blurb: "Premium export-quality organic cotton baby clothing brand website. Built with Astro v6 for fast static-site generation, with Web3Forms email inquiries, WhatsApp integration and comprehensive SEO.",
       tags: ["Astro v6", "Tailwind CSS", "TypeScript", "Web3Forms"],
-      code: "https://github.com/akx-vishnu/qutymom",
       live: "https://qutymom.com/",
     },
     {
