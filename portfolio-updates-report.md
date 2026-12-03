@@ -37,3 +37,24 @@
 - Vercel plugin still unauthorized (`/mcp`); no deployment made, so no deployment verification needed.
 
 **Commits**: none.
+
+## 2026-12-04 (run 3) — daily-portfolio-maintenance-2
+
+**Checked**
+- Public repos for akx-vishnu via GitHub REST API (gh CLI not installed). 14 public non-fork repos, all with descriptions except `akshaj-site-concepts` and `suthspark`.
+- All links in `data.js` checked: GitHub repo links, live sites, social links. All HTTP 200 except:
+  - `github.com/akx-vishnu/qutymom`: 404 (not in the public repo list; may be private or deleted). Live site qutymom.com is 200.
+  - LinkedIn returned 999 (bot block, not a broken link).
+
+**Changes**
+- `data.js`: DevWrapped tags updated to React, TypeScript, Vite (per repo description).
+
+**For your attention**
+- Verify `qutymom` repo: if deleted or private, the GitHub link on the QutyMom card should be removed or updated. Not changed (unverified).
+- `EcoScan-AI` repo homepage `ecoscan-ai-two.vercel.app` returns 404; not linked on the site, so no change.
+- Public, described, not on site: `EmotionDetection`, `salgo-furniture-factory-official`, `Text2Reel2.0`. Left out; add only if you want them featured.
+- Vercel plugin still needs authorization (`/mcp`); deployment verified via HTTP fetch instead.
+- `github-sync.json` refreshed (untracked, not committed).
+
+**Commits**: 322b2b0 (pushed to main).
+**Deployment**: https://akshajvnair-dev.vercel.app/data.js serves the new tags; homepage HTTP 200.
