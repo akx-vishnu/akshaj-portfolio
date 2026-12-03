@@ -19,3 +19,19 @@
 
 **Commits**: bb18136 (pushed to main).
 **Deployment**: not verified (Vercel auth required). Live URLs returned HTTP 200 before this push.
+
+## 2026-12-04 (run 2) — daily-portfolio-maintenance
+
+**Checked**
+- Public repos for akx-vishnu via GitHub REST API (gh CLI not installed). Site `data.js` covers all non-fork public repos except `EmotionDetection` and `salgo-furniture-factory-official`.
+- Live URLs: akshajvnair-dev, hirekit-jade, devwrapped-akshaj all HTTP 200.
+
+**Changes**
+- None. Content left as-is.
+
+**For your attention**
+- Not on site, public, verified: `EmotionDetection` (IBM course project, Flask + Watson NLP) and `salgo-furniture-factory-official` (furniture site, React/Vite). Add only if you want them featured.
+- `github-sync.json` is stale: lists 8 repos and omits many public repos seen via API. Left untouched (untracked).
+- Vercel plugin still unauthorized (`/mcp`); no deployment made, so no deployment verification needed.
+
+**Commits**: none.
