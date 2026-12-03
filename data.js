@@ -30,7 +30,7 @@ window.PORTFOLIO = {
       { label: "GitHub", handle: "akx-vishnu", url: "https://github.com/akx-vishnu" },
       { label: "LinkedIn", handle: "akx-vishnu", url: "https://in.linkedin.com/in/akx-vishnu" },
       { label: "Instagram", handle: "akx_vishnu", url: "https://instagram.com/akx_vishnu" },
-      { label: "Portfolio", handle: "akshajvnair.vercel.app", url: "https://akshajvnair.vercel.app" },
+      { label: "Portfolio", handle: "akshajvnair-dev.vercel.app", url: "https://akshajvnair-dev.vercel.app" },
     ],
     summary:
       "Full Stack Developer specialising in React and Python, with a track record of shipping end-to-end web applications integrating REST APIs, PostgreSQL, and LLMs. Hands-on with DevOps practices (Docker, CI/CD, Vercel, Render) and LLMOps workflows — model orchestration, prompt versioning, and Groq/Ollama inference pipelines. I use AI-native development tools (Cursor, Claude Code, GitHub Copilot) to iterate rapidly on real-world projects.",
@@ -229,6 +229,24 @@ window.PORTFOLIO = {
       blurb: "Web app that converts custom text into portrait MP4 videos (1080×1920) with smart text wrapping and dark aesthetic styling. Cloud-deployed on Render with Gunicorn.",
       tags: ["Flask", "MoviePy", "Pillow", "Gunicorn", "Render"],
       code: "https://github.com/akx-vishnu/Text2Reel-Basic",
+    },
+    {
+      name: "HireKit",
+      kind: "ai",
+      year: "2026",
+      blurb: "AI job-search copilot: resume parsing, job-description matching and resume tailoring with on-device AI. Runs entirely in the browser.",
+      tags: ["TypeScript", "On-device AI", "Resume Parsing"],
+      code: "https://github.com/akx-vishnu/hirekit",
+      live: "https://hirekit-jade.vercel.app",
+    },
+    {
+      name: "DevWrapped",
+      kind: "tool",
+      year: "2026",
+      blurb: "Your year on GitHub, wrapped: commits, PRs, open-source work, languages and coding rhythm as shareable cards.",
+      tags: ["TypeScript"],
+      code: "https://github.com/akx-vishnu/devwrapped",
+      live: "https://devwrapped-akshaj.vercel.app",
     },
   ],
 
