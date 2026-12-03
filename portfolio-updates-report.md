@@ -70,3 +70,14 @@
 - No repo comparison, link check or deployment verification was done.
 
 **Commits**: see git log (report only). **Deployment**: n/a.
+
+## 2026-12-03 (IST, scheduled run, 2nd) — partial
+
+**Checked**: Live sites and social links (all 200; LinkedIn 999 = bot block). Homepage 200. GitHub user-repos API and github.com repo links return 403 from this session's proxy, so the repo comparison and GitHub link check could not be done.
+
+**Changes**: None.
+
+**For your attention**
+- GitHub access is restricted to repository-scoped endpoints; the repo list for akx-vishnu cannot be fetched from this environment.
+
+**Commits**: report only. **Deployment**: n/a (no content change).
