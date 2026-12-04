@@ -81,3 +81,20 @@
 - GitHub access is restricted to repository-scoped endpoints; the repo list for akx-vishnu cannot be fetched from this environment.
 
 **Commits**: report only. **Deployment**: n/a (no content change).
+
+## 2026-12-04 (run 4) — daily-portfolio-maintenance-2 (scheduled)
+
+**Checked**
+- Public repos for akx-vishnu via GitHub REST API (API access restored this run). 21 non-fork repos; forks and `akx-vishnu` profile repo skipped.
+- Repo descriptions and homepages compared with `data.js`. No stale claims found; `hirekit` is now public and its description matches the card.
+- Links in `data.js` checked: all project live sites and GitHub repo links return HTTP 200. `github.com/akx-vishnu/qutymom` is 404 (no card link points to it, so no change).
+
+**Changes**
+- None to the site. `github-sync.json` refreshed (untracked, not committed).
+
+**For your attention**
+- Public, described, not on site: `EmotionDetection`, `salgo-furniture-factory-official`, `Text2Reel2.0`. Left out pending your decision.
+- `EcoScan-AI` repo homepage `ecoscan-ai-two.vercel.app` returns 404; the site uses the repo link only, so no change.
+
+**Commits**: report only.
+**Deployment**: n/a (no site content change).
