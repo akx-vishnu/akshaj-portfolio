@@ -115,3 +115,23 @@
 
 **Commits**: report only.
 **Deployment**: n/a (no site content change).
+
+## 2026-12-09 (run 6) — daily-portfolio-maintenance-2 (scheduled)
+
+**Checked**
+- `git pull` on main: already up to date.
+- Public non-fork repos for akx-vishnu via GitHub REST API: 27 total. Compared with `data.js`; descriptions, homepages and stacks match.
+- `data.js` links: all HTTP 200 except none broken (LinkedIn returns 999, a bot block). `ecoscan-ai-two.vercel.app` (repo homepage only, not in site) returns 404.
+
+**Changes**
+- Added project **MCP Studio** to `data.js` (public repo with README and description; live site `mcp-studio-akshaj.vercel.app` returns 200). Badge "In Progress" because the README says "in progress / not yet deployed", which conflicts with the live site.
+- Not added: `EmotionDetection` (course-template project, no live link); `Text2Reel2.0` (no homepage, no README review yet).
+- `github-sync.json` refreshed (untracked, not committed).
+
+**For your attention**
+- Public, described, not on site (pending your decision): `EmotionDetection`, `salgo-furniture-factory-official`, `Text2Reel2.0`, `akshaj-site-concepts` (no description).
+- MCP Studio README still says "Not yet deployed"; update the repo README if the badge should change.
+- HireKit: `hirekit-jade.vercel.app` (on site) and `hirekit-akshaj.vercel.app` (repo homepage) both return 200. No change.
+
+**Commits**: 382baa5 (data.js, pushed to main).
+**Deployment**: verified; live `data.js` at https://akshajvnair-dev.vercel.app contains MCP Studio, site returns HTTP 200.
