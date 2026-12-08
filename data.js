@@ -247,6 +247,21 @@ window.PORTFOLIO = {
       code: "https://github.com/akx-vishnu/devwrapped",
       live: "https://devwrapped-akshaj.vercel.app",
     },
+    {
+      name: "MCP Studio",
+      kind: "tool",
+      year: "2026",
+      badge: "In Progress",
+      blurb: "Design, test and export Model Context Protocol tools in the browser. No sign-up, no API keys.",
+      points: [
+        "Edit tool name, description, JSON Schema input and handler body; arguments are validated against the schema before dispatch.",
+        "Handlers run in a Web Worker with a 2 s timeout; a protocol log shows JSON-RPC tools/list and tools/call exchanges.",
+        "Exports a runnable server.mjs (official TypeScript SDK) and a Claude Desktop config snippet.",
+      ],
+      tags: ["React 19", "TypeScript", "Vite", "Vitest", "GitHub Actions"],
+      code: "https://github.com/akx-vishnu/mcp-studio",
+      live: "https://mcp-studio-akshaj.vercel.app",
+    },
   ],
 
   projectFilters: [
