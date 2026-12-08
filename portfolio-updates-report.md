@@ -98,3 +98,20 @@
 
 **Commits**: report only.
 **Deployment**: n/a (no site content change).
+
+## 2026-12-09 (run 5) — daily-portfolio-maintenance-2 (scheduled)
+
+**Checked**
+- `git pull` on main: already up to date.
+- Public non-fork repos for akx-vishnu via GitHub REST API: 21 total. Descriptions, homepages and stacks compared with `data.js`; no stale claims found.
+- All `data.js` links returned HTTP 200 (project live sites, repo links, GitHub, Instagram, portfolio). LinkedIn returns 999 (bot block, not a broken link).
+
+**Changes**
+- None to the site. `github-sync.json` refreshed (untracked, not committed).
+
+**For your attention**
+- Public, described, not on site (left out pending your decision): `EmotionDetection`, `salgo-furniture-factory-official`, `Text2Reel2.0`, `akshaj-site-concepts`.
+- HireKit has two live URLs that both return 200: `hirekit-jade.vercel.app` (used on site) and `hirekit-akshaj.vercel.app` (repo homepage). No change made.
+
+**Commits**: report only.
+**Deployment**: n/a (no site content change).
