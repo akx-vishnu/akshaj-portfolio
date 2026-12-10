@@ -10,6 +10,8 @@ window.PORTFOLIO = {
     handle: "akx-vishnu",
     initials: "AVN",
     roles: [
+      "AI Product Engineer",
+      "Forward Deployed Engineer",
       "AI-Native Full Stack Developer",
       "Prompt & Context Engineer",
       "LLM Integration Engineer",
@@ -17,7 +19,7 @@ window.PORTFOLIO = {
       "React + Python Builder",
       "Real-time Systems Architect",
     ],
-    tagline: "Architecting intelligent, scalable web systems.",
+    tagline: "AI Product Engineer & Forward Deployed Engineer — architecting intelligent, scalable web systems.",
     location: "Kochi, India",
     timezone: "Asia/Kolkata",
     remote: "Remote · IST / EST overlap available",
@@ -33,9 +35,9 @@ window.PORTFOLIO = {
       { label: "Portfolio", handle: "akshajvnair-dev.vercel.app", url: "https://akshajvnair-dev.vercel.app" },
     ],
     summary:
-      "Full Stack Developer specialising in React and Python, with a track record of shipping end-to-end web applications integrating REST APIs, PostgreSQL, and LLMs. Hands-on with DevOps practices (Docker, CI/CD, Vercel, Render) and LLMOps workflows — model orchestration, prompt versioning, and Groq/Ollama inference pipelines. I use AI-native development tools (Cursor, Claude Code, GitHub Copilot) to iterate rapidly on real-world projects.",
+      "AI Product Engineer and Forward Deployed Engineer with full-stack depth in React and Python, with a track record of shipping end-to-end web applications integrating REST APIs, PostgreSQL, and LLMs. Hands-on with DevOps practices (Docker, CI/CD, Vercel, Render) and LLMOps workflows — model orchestration, prompt versioning, and Groq/Ollama inference pipelines. I use AI-native development tools (Cursor, Claude Code, GitHub Copilot) to iterate rapidly on real-world projects.",
     about: [
-      "I’m a B.Sc. Computer Science graduate and a versatile AI-Native Full Stack Developer building modern, high-performance web applications. I specialise in React and integrated full-stack architectures, creating fast, scalable, and visually engaging digital experiences from frontend to backend.",
+      "I’m a B.Sc. Computer Science graduate and an AI Product Engineer and Forward Deployed Engineer with a full-stack core, building modern, high-performance web applications. I specialise in React and integrated full-stack architectures, creating fast, scalable, and visually engaging digital experiences from frontend to backend.",
       "I build end-to-end web applications that combine elegant UI with solid backend architecture. My work spans AI-integrated tools, real-time systems, and client-facing products across various domains — from AI-powered food analysis to real-time fleet management.",
     ],
   },
