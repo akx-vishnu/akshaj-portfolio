@@ -120,7 +120,7 @@
           <p class="blurb">${esc(p.blurb)}</p>
           ${pts}
           <div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-          <div class="links">${p.live ? `<a class="btn btn-solid" href="${esc(p.live)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} live site">Live site</a>` : ""}${p.code ? `<a class="btn btn-ghost" href="${esc(p.code)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} source code">Code</a>` : ""}</div>
+          <div class="links">${p.live ? `<a class="btn btn-solid" href="${esc(p.live)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} live site">Live site</a>` : ""}${p.code && p.kind !== "client" ? `<a class="btn btn-ghost" href="${esc(p.code)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} source code">Code</a>` : ""}</div>
         </div>
       </article>`;
     })

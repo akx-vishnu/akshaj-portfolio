@@ -156,7 +156,7 @@ window.PORTFOLIO = {
         "Admin dashboard, driver interface, roster / route / trip management and audit logging.",
       ],
       tags: ["Next.js", "NestJS", "PostgreSQL", "Socket.IO", "Redis", "Drizzle ORM", "Leaflet", "Three.js"],
-      code: "https://github.com/akx-vishnu/rts-fleet-manager",
+      live: "https://rts-fleet-manager.vercel.app",
     },
     {
       name: "RetryStorm",
@@ -275,15 +275,6 @@ window.PORTFOLIO = {
       live: "https://qutymom.com/",
     },
     {
-      name: "GK Fashion Jewellery",
-      kind: "client",
-      year: "2025",
-      blurb: "Premium, high-performance e-commerce platform for artificial jewellery. Automated WhatsApp quote generation, a secure Supabase-powered admin dashboard, and a luxurious gold-themed mobile-optimised UI.",
-      tags: ["Node.js", "Express", "Supabase", "Vanilla JS", "Vercel"],
-      code: "https://github.com/akx-vishnu/Gk-Fashion-jewellery",
-      live: "https://gk-fashion-jewellery.vercel.app/",
-    },
-    {
       name: "Paru Shopping",
       kind: "client",
       year: "2025",
@@ -309,6 +300,15 @@ window.PORTFOLIO = {
       tags: ["React 19", "TypeScript", "Vite", "Tailwind CSS"],
       code: "https://github.com/akx-vishnu/littlecloud-clothingbrand",
       live: "https://littlecloud-clothingbrand.vercel.app/",
+    },
+    {
+      name: "GK Fashion Jewellery",
+      kind: "client",
+      year: "2025",
+      blurb: "Premium, high-performance e-commerce platform for artificial jewellery. Automated WhatsApp quote generation, a secure Supabase-powered admin dashboard, and a luxurious gold-themed mobile-optimised UI.",
+      tags: ["Node.js", "Express", "Supabase", "Vanilla JS", "Vercel"],
+      code: "https://github.com/akx-vishnu/Gk-Fashion-jewellery",
+      live: "https://gk-fashion-jewellery.vercel.app/",
     },
     {
       name: "Peepul Tree School",
