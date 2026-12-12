@@ -103,7 +103,7 @@
     .join("");
 
   /* ---------------- render: projects rail ---------------- */
-  const matches = (p, k) => k === "all" || p.kind === k || (k === "ai" && p.tags.some((t) => /llama|groq|ocr/i.test(t)));
+  const matches = (p, k) => k === "all" || p.kind === k || (k === "ai" && p.tags.some((t) => /llama|groq|ocr|mcp|ai agents/i.test(t)));
   const kindLabel = (k) => D.projectFilters.find((f) => f.id === k)?.label || "";
   $("#project-filters").innerHTML = D.projectFilters
     .map((f, i) => `<button class="chip" aria-pressed="${!i}" data-f="${f.id}">${esc(f.label)}<sup>${D.projects.filter((p) => matches(p, f.id)).length}</sup></button>`)
