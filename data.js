@@ -1,6 +1,6 @@
 /* =========================================================
    ALL PORTFOLIO CONTENT LIVES HERE.
-   Edit this file to update the site — no build step needed.
+   Edit this file to update the site, no build step needed.
    ========================================================= */
 window.PORTFOLIO = {
   profile: {
@@ -19,7 +19,7 @@ window.PORTFOLIO = {
       "React + Python Builder",
       "Real-time Systems Architect",
     ],
-    tagline: "AI Product Engineer & Forward Deployed Engineer — architecting intelligent, scalable web systems.",
+    tagline: "AI Product Engineer & Forward Deployed Engineer, architecting intelligent, scalable web systems.",
     location: "Kochi, India",
     timezone: "Asia/Kolkata",
     remote: "Remote · IST / EST overlap available",
@@ -35,10 +35,10 @@ window.PORTFOLIO = {
       { label: "Portfolio", handle: "akshajvnair-dev.vercel.app", url: "https://akshajvnair-dev.vercel.app" },
     ],
     summary:
-      "AI Product Engineer and Forward Deployed Engineer with full-stack depth in React and Python, with a track record of shipping end-to-end web applications integrating REST APIs, PostgreSQL, and LLMs. Hands-on with DevOps practices (Docker, CI/CD, Vercel, Render) and LLMOps workflows — model orchestration, prompt versioning, and Groq/Ollama inference pipelines. I use AI-native development tools (Cursor, Claude Code, GitHub Copilot) to iterate rapidly on real-world projects.",
+      "AI Product Engineer and Forward Deployed Engineer with full-stack depth in React and Python, with a track record of shipping end-to-end web applications integrating REST APIs, PostgreSQL, and LLMs. Hands-on with DevOps practices (Docker, CI/CD, Vercel, Render) and LLMOps workflows, model orchestration, prompt versioning, and Groq/Ollama inference pipelines. I use AI-native development tools (Cursor, Claude Code, GitHub Copilot) to iterate rapidly on real-world projects.",
     about: [
       "I’m a B.Sc. Computer Science graduate and an AI Product Engineer and Forward Deployed Engineer with a full-stack core, building modern, high-performance web applications. I specialise in React and integrated full-stack architectures, creating fast, scalable, and visually engaging digital experiences from frontend to backend.",
-      "I build end-to-end web applications that combine elegant UI with solid backend architecture. My work spans AI-integrated tools, real-time systems, and client-facing products across various domains — from AI-powered food analysis to real-time fleet management.",
+      "I build end-to-end web applications that combine elegant UI with solid backend architecture. My work spans AI-integrated tools, real-time systems, and client-facing products across various domains, from AI-powered food analysis to real-time fleet management.",
     ],
   },
 
@@ -47,22 +47,21 @@ window.PORTFOLIO = {
     { n: 33, label: "Certifications" },
     { n: 5, label: "Work experiences" },
     { n: 1, label: "Research paper" },
-    { n: 97, label: "CS score · Class XII", suffix: "/100" },
   ],
 
   pillars: [
     { icon: "◉", title: "AI Integration", text: "Groq / Llama-3, Ollama, Tesseract OCR, prompt engineering & inference pipelines." },
-    { icon: "⟿", title: "Real-time", text: "WebSockets & Socket.IO — sub-second live tracking for 50–60 concurrent drivers." },
-    { icon: "◐", title: "UI / UX Design", text: "React, Framer Motion, Tailwind, Radix UI — interfaces that feel alive." },
+    { icon: "⟿", title: "Real-time", text: "WebSockets & Socket.IO, sub-second live tracking for 50–60 concurrent drivers." },
+    { icon: "◐", title: "UI / UX Design", text: "React, Framer Motion, Tailwind, Radix UI, interfaces that feel alive." },
     { icon: "▦", title: "Architecture", text: "Microservices, modular NestJS, REST APIs, Docker & CI/CD pipelines." },
   ],
 
   experience: [
     {
-      role: "Associate CS Internet — HR Operations",
+      role: "Associate CS Internet, HR Operations",
       org: "Prompt Personnel Pvt. Ltd. · placed at Sutherland Global Services",
       place: "Sutherland Global Services Pvt Ltd, Kochi (Amazon US Process)",
-      date: "May 2026 — Present",
+      date: "May 2026 to Present",
       span: "Current",
       current: true,
       points: [
@@ -75,7 +74,7 @@ window.PORTFOLIO = {
       role: "Python Programming Intern",
       org: "ITBG, Knowledge Services Group",
       place: "Kerala State Electronics Development Corporation Ltd. (KELTRON), Palakkad",
-      date: "Apr 2025 — May 2025",
+      date: "Apr 2025 to May 2025",
       span: "2 weeks",
       points: [
         "Completed an intensive 2-week program covering Python programming, data structures, and GUI development using Tkinter at KELTRON’s facility in Palakkad.",
@@ -85,7 +84,7 @@ window.PORTFOLIO = {
       role: "Web Development Intern",
       org: "Corizo",
       place: "Remote",
-      date: "Oct 2024 — Nov 2024",
+      date: "Oct 2024 to Nov 2024",
       span: "1 month",
       points: [
         "Completed a one-month web development training and internship program covering modern web technologies and full-stack development practices.",
@@ -95,7 +94,7 @@ window.PORTFOLIO = {
       role: "Cybersecurity Intern",
       org: "Corizo",
       place: "Remote",
-      date: "Sep 2024 — Oct 2024",
+      date: "Sep 2024 to Oct 2024",
       span: "1 month",
       points: [
         "Completed a one-month cybersecurity training and internship program covering core security concepts, threat analysis, and industry best practices.",
@@ -105,7 +104,7 @@ window.PORTFOLIO = {
       role: "Data Entry Operator (Part-time)",
       org: "Rudra Travel Service",
       place: "Coimbatore",
-      date: "Mar 2023 — May 2024",
+      date: "Mar 2023 to May 2024",
       span: "14 months",
       points: [
         "Managed high-volume data entry, client records, and spreadsheet maintenance using Microsoft Excel and Google Sheets across a 14-month engagement.",
@@ -120,7 +119,7 @@ window.PORTFOLIO = {
       year: "2025",
       badge: "Research Paper",
       featured: true,
-      blurb: "AI-powered food label analyzer — scan a label, get personalised health & eco scores and an AI chatbot.",
+      blurb: "AI-powered food label analyzer, scan a label, get personalised health & eco scores and an AI chatbot.",
       points: [
         "Decoupled microservices (Flask + FastAPI) containerised with Docker; a dedicated OCR service (Tesseract, OpenCV) feeds a Groq Llama-3 inference pipeline for real-time ingredient analysis, health scoring, and an AI chatbot.",
         "Secure accounts with bcrypt hashing and Flask-Login sessions; scan history, dietary preferences and allergy data persisted via SQLAlchemy on PostgreSQL; deployed on Render with environment-based config.",
@@ -345,6 +344,72 @@ window.PORTFOLIO = {
     },
   ],
 
+  /* merged pull requests to other people's repositories (GitHub search: is:merged) */
+  openSource: [
+    {
+      repo: "pvollenweider/benevoles",
+      about: "Volunteer scheduling for associations and events",
+      prs: [
+        [1675, "fix(members): answer 409 when a concurrent create takes the email"],
+        [1632, "fix(members): agree the member import result with its numbers"],
+        [1630, "fix(invitations): agree the invitation modal count with its numbers"],
+        [1629, "fix(members): give the members search field an accessible name"],
+        [1627, "fix(shows): validate show times as HH:MM like shift times"],
+        [1624, "fix(shifts): refuse a blank poste name or label on shift update"],
+        [1621, "fix(signup): show a 403 or 404 refusal as one, not as a connection problem to retry"],
+        [1619, "fix(signup): show the right page when a confirmation is refused with a 410"],
+        [1618, "fix(leader): tell a dead link from a retryable failure on the leader's page"],
+        [1617, "fix(leader): count people, not registrations, on a poste leader's page"],
+        [1616, "fix(dates): read a shift's stored day in UTC on the leader page and in two public emails"],
+        [1615, "docs(site): write « email », not « e-mail », on the legal and not-found pages"],
+        [1609, "test(lib): cover draft-assignments-lifecycle with unit tests"],
+        [1606, "test(lib): cover invitation-outbox with unit tests"],
+        [1604, "test(lib): cover question-role-data with unit tests"],
+        [1603, "test(lib): cover member-merge-schema with unit tests"],
+        [1602, "test(lib): cover member-duplicates-schema with unit tests"],
+        [1600, "chore(lint): drop the unused parseShiftShareCode import in EventPageClient"],
+        [1584, "docs: fix stale symbol names, a script comment and the project tree"],
+      ],
+    },
+    {
+      repo: "mosaico-labs/mosaico",
+      about: "The data platform for physical AI",
+      prs: [
+        [1320, "fix(sdk-py): check list elements and scalar types in the unmodeled schema diff"],
+        [1308, "feat(sdk-py): add notification ls/purge commands to the CLI"],
+      ],
+    },
+    {
+      repo: "ClickHouse/loom",
+      about: "Shared long-term memory and code index for AI agents",
+      prs: [
+        [2092, "fix(plugins): skip the slash-command caveat and echoes when picking the session goal"],
+        [1942, "fix(cli): add help text to the memory-search, serve, mint-token and init options"],
+      ],
+    },
+    {
+      repo: "ueberdosis/hocuspocus",
+      about: "Yjs WebSocket backend for real-time collaboration",
+      prs: [
+        [1233, "feat(extension-redis): add storeDelay to decouple the store wait from disconnectDelay"],
+      ],
+    },
+    {
+      repo: "ShisatoYano/AutonomousVehicleControlBeginnersGuide",
+      about: "Learn autonomous driving by building it, in Python",
+      prs: [
+        [388, "Add a speed profile computed from the course's curvature"],
+      ],
+    },
+    {
+      repo: "erkamyaman/rea-games",
+      about: "Reverse-engineer a game and rebuild it in any engine",
+      prs: [
+        [417, "fix(bundle): refuse an import of a name the module does not export"],
+      ],
+    },
+  ],
+
   projectFilters: [
     { id: "all", label: "Everything" },
     { id: "ai", label: "AI" },
@@ -369,20 +434,20 @@ window.PORTFOLIO = {
 
   education: [
     {
-      when: "2023 — 2026",
+      when: "2023 to 2026",
       title: "B.Sc. Computer Science",
       where: "Yuvakshetra Institute of Management Studies, Palakkad (NAAC A) · University of Calicut",
       score: "CGPA 6.87",
     },
     {
       when: "2023 · CBSE",
-      title: "Class XII — Senior School",
+      title: "Class XII, Senior School",
       where: "Bharathamatha CMI Public School, Palakkad",
       score: "86.2% · CS 97/100 (A1)",
     },
     {
       when: "2021 · CBSE",
-      title: "Class X — Secondary School",
+      title: "Class X, Secondary School",
       where: "Bharathamatha CMI Public School, Palakkad",
       score: "89.2%",
     },
@@ -390,14 +455,14 @@ window.PORTFOLIO = {
 
   promptCraft: {
     eyebrow: "Superpower · Prompt & Context Engineering",
-    title: "I don’t just call LLMs — I engineer what they see.",
+    title: "I don’t just call LLMs, I engineer what they see.",
     text: [
-      "Prompting is writing for a machine reader. Context engineering is deciding everything that goes into the model’s window — instructions, user data, history, tool results — in what order, and what stays out.",
+      "Prompting is writing for a machine reader. Context engineering is deciding everything that goes into the model’s window, instructions, user data, history, tool results, in what order, and what stays out.",
       "It’s how EcoScan AI turns messy OCR text into reliable, personalised health scores, and how I ship faster every day with Claude Code, Cursor and GitHub Copilot.",
     ],
     practices: [
       "System prompts with clear roles, constraints and output contracts",
-      "Context assembly — the right data, in the right order, nothing wasted",
+      "Context assembly, the right data, in the right order, nothing wasted",
       "Structured outputs that downstream code can actually trust",
       "Prompt versioning & iteration against real examples",
       "AI-native dev workflows: Claude Code · Cursor · Copilot · Antigravity",
@@ -413,12 +478,12 @@ window.PORTFOLIO = {
       ],
       output: '{ "health_score": 72, "eco": "B", "flags": ["palm oil", "added sugar"] }',
     },
-    proof: "5 GenAI & prompt-engineering certifications — IBM · TaLim AI · Coursera",
+    proof: "5 GenAI & prompt-engineering certifications, IBM · TaLim AI · Coursera",
   },
 
   research: {
     eyebrow: "Research & Publication",
-    title: "EcoScan AI — Personalised, AI-based, Eco-friendly Food Product Scanning System",
+    title: "EcoScan AI: Personalised, AI-based, Eco-friendly Food Product Scanning System",
     rows: [
       ["Role", "Paper Presenter"],
       ["Conference", "MESKCON International Conference 2026"],
@@ -459,33 +524,33 @@ window.PORTFOLIO = {
     { org: "Coursera · Project", name: "Google Ads for Beginners", meta: "Mar 2026", group: "Coursera" },
     { org: "Coursera · Project", name: "SEO with Squarespace", meta: "Mar 2026", group: "Coursera" },
     { org: "Coursera · Project", name: "Create an E-Commerce Store with Shopify", meta: "Mar 2026", group: "Coursera" },
-    { org: "Coursera · Project", name: "Create Charts & Dashboards — Microsoft Excel", meta: "Mar 2026", group: "Coursera" },
-    { org: "Coursera · Project", name: "Create a Project Management Tracker — Excel", meta: "Mar 2026", group: "Coursera" },
-    { org: "Coursera · Project", name: "Basic Formulas and Functions — Microsoft Excel", meta: "Mar 2026", group: "Coursera" },
+    { org: "Coursera · Project", name: "Create Charts & Dashboards: Microsoft Excel", meta: "Mar 2026", group: "Coursera" },
+    { org: "Coursera · Project", name: "Create a Project Management Tracker: Excel", meta: "Mar 2026", group: "Coursera" },
+    { org: "Coursera · Project", name: "Basic Formulas and Functions: Microsoft Excel", meta: "Mar 2026", group: "Coursera" },
     { org: "TaLim AI", name: "Prompt Engineering", meta: "Course", group: "Other" },
     { org: "TaLim AI", name: "Educational Prompt Engineering with TaLim AI", meta: "Course", group: "Other" },
-    { org: "Corizo", name: "Cybersecurity Training & Internship", meta: "Sep — Oct 2024", group: "Other" },
-    { org: "Corizo", name: "Web Development", meta: "Oct — Nov 2024", group: "Other" },
-    { org: "KELTRON", name: "Python Programming Internship", meta: "Apr — May 2025", group: "Other" },
+    { org: "Corizo", name: "Cybersecurity Training & Internship", meta: "Sep to Oct 2024", group: "Other" },
+    { org: "Corizo", name: "Web Development", meta: "Oct to Nov 2024", group: "Other" },
+    { org: "KELTRON", name: "Python Programming Internship", meta: "Apr to May 2025", group: "Other" },
     { org: "Technovalley · Advanced Knowledge Services", name: "AI Career Orientation (5-Day Bootcamp)", meta: "Nov 2025", group: "Other" },
-    { org: "MESKCON 2026", name: "Paper Presenter — EcoScan AI", meta: "Jan 2026", group: "Other" },
+    { org: "MESKCON 2026", name: "Paper Presenter, EcoScan AI", meta: "Jan 2026", group: "Other" },
     { org: "SkillUp · Simplilearn", name: "Introduction to Cyber Security", meta: "Feb 2022 · Code 3217749", group: "Other" },
   ],
 
   services: [
-    { title: "Full Stack Development", text: "End-to-end web applications on modern stacks (MERN / PERN) — scalable architecture, secure APIs and seamless database integration." },
+    { title: "Full Stack Development", text: "End-to-end web applications on modern stacks (MERN / PERN), scalable architecture, secure APIs and seamless database integration." },
     { title: "Prompt & Context Engineering", text: "System prompts, context design and prompt versioning that make LLM features reliable, on-brand and cheap to run." },
     { title: "AI & LLM Integration", text: "Groq / Ollama / Llama-3 inference pipelines, OCR, chatbots and prompt-engineered features wired into real products." },
     { title: "Software Development", text: "Custom desktop apps, CLI utilities, automation scripts and background services engineered to solve business logic." },
     { title: "SaaS & Web Applications", text: "Cloud-hosted platforms built for reliability, user management and seamless API integrations." },
     { title: "Android App Development", text: "Native Android apps with responsive design, secure offline storage and modern API integrations." },
     { title: "Flutter App Development", text: "Cross-platform iOS & Android apps from a single codebase with native performance and custom UIs." },
-    { title: "Landing Pages", text: "High-converting, fast-loading pages in Astro, React and Tailwind — built for SEO and campaigns." },
+    { title: "Landing Pages", text: "High-converting, fast-loading pages in Astro, React and Tailwind, built for SEO and campaigns." },
     { title: "Business Websites", text: "Professional, responsive, SEO-ready sites for businesses of every size, easy to manage." },
     { title: "School / Institution Sites", text: "Structured, accessible websites that engage students and parents." },
     { title: "Portfolio Sites", text: "Personal portfolios that showcase skills, projects and experience with real character." },
     { title: "Event Pages", text: "Registration forms, schedules and countdowns that build excitement and drive attendance." },
     { title: "Product Showcases", text: "Image-rich showcases with smooth animations that make features shine." },
-    { title: "College Projects", text: "Second-year and final-year project help — documentation, coding and implementation." },
+    { title: "College Projects", text: "Second-year and final-year project help, documentation, coding and implementation." },
   ],
 };

@@ -1,5 +1,5 @@
 /* =========================================================
-   AKSHAJ V NAIR — portfolio runtime (vanilla JS, no deps)
+   AKSHAJ V NAIR, portfolio runtime (vanilla JS, no deps)
    All content comes from data.js.
    ========================================================= */
 (() => {
@@ -35,10 +35,11 @@
   };
 
   /* ---------------- render: hero ---------------- */
+  const merged = D.openSource.reduce((s, r) => s + r.prs.length, 0);
   const counts = { projects: D.projects.length, certs: D.certifications.length, exp: D.experience.length };
   const HEADS = [
     { a: "AI Product", b: "Engineer", k: "Intelligent, scalable systems", t: P.tagline },
-    { a: "Forward Deployed", b: "Engineer", k: "From idea to production", t: "From AI-powered food analysis to real-time fleet management — React, Python, and everything in between." },
+    { a: "Forward Deployed", b: "Engineer", k: "From idea to production", t: "From AI-powered food analysis to real-time fleet management, React, Python, and everything in between." },
     { a: "Full Stack", b: "Developer", k: "AI-native, end to end", t: "Fast, scalable, and visually engaging digital experiences from frontend to backend." },
   ];
   $("#heads").innerHTML = HEADS.map((h, i) => `<p class="ph${i ? "" : " on"}"><span>${esc(h.a)}</span><span class="fade">${esc(h.b)}</span></p>`).join("");
@@ -54,6 +55,7 @@
     { n: counts.projects, label: "Projects shipped" },
     { n: counts.certs, label: "Certifications" },
     { n: counts.exp, label: "Work experiences" },
+    { n: merged, label: "Merged open-source PRs" },
     ...D.stats.filter((s) => !/project|certif|experience/i.test(s.label)),
   ];
   $("#stats").innerHTML = stats
@@ -170,6 +172,24 @@
     toCard(shown()[0], false);
     syncRail();
   });
+
+  /* ---------------- render: open source ---------------- */
+  $("#oss-note").textContent = `${merged} pull requests merged into ${D.openSource.length} projects maintained by other people.`;
+  $("#oss-list").innerHTML = D.openSource
+    .map((r) => {
+      const [owner, name] = r.repo.split("/");
+      const url = "https://github.com/" + r.repo;
+      return `<article class="oss-card spot reveal">
+        <div class="oss-top"><span class="mono">${esc(owner)}</span><b>${r.prs.length}<small>merged</small></b></div>
+        <h3><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name).replace(/([a-z])([A-Z])/g, "$1<wbr>$2")}</a></h3>
+        <p>${esc(r.about)}</p>
+        <details>
+          <summary>${r.prs.length > 1 ? "Show pull requests" : "Show pull request"}<span class="sr-only"> for ${esc(name)}</span></summary>
+          <ul>${r.prs.map(([n, t]) => `<li><a href="${esc(url)}/pull/${n}" target="_blank" rel="noopener"><span class="mono">#${n}</span> ${esc(t)}</a></li>`).join("")}</ul>
+        </details>
+      </article>`;
+    })
+    .join("");
 
   /* ---------------- render: journey ---------------- */
   $("#timeline").innerHTML = D.experience
@@ -382,6 +402,7 @@
   <span class="h">whoami</span>       who is this guy
   <span class="h">projects</span>     list all ${counts.projects} projects
   <span class="h">open &lt;n&gt;</span>     open project n  (e.g. <span class="h">open 1</span>)
+  <span class="h">oss</span>          merged open-source PRs
   <span class="h">experience</span>   work history
   <span class="h">skills</span>       the full stack
   <span class="h">education</span>    degrees & schools
@@ -394,10 +415,11 @@
   <span class="h">theme</span>        toggle light / dark
   <span class="h">clear</span>        clear screen
 <span class="d">tip: ↑/↓ for history, tab to autocomplete</span>`,
-    whoami: () => `<span class="g">${esc(P.name)}</span> — ${esc(P.roles[0])}
+    whoami: () => `<span class="g">${esc(P.name)}</span>, ${esc(P.roles[0])}
 ${esc(P.location)} · ${esc(P.remote)}
 ${esc(P.summary)}`,
     projects: () => D.projects.map((p, i) => `<span class="h">${String(i + 1).padStart(2, "0")}</span>  ${esc(p.name.padEnd(26))}<span class="d">${esc(p.tags.slice(0, 3).join(" · "))}</span>`).join("\n") + `\n<span class="d">→ type</span> <span class="h">open 1</span> <span class="d">to launch one</span>`,
+    oss: () => D.openSource.map((r) => `<span class="h">${String(r.prs.length).padStart(3)}</span>  ${link("https://github.com/" + r.repo, r.repo)}`).join("\n") + `\n<span class="g">${merged} merged pull requests</span>`,
     experience: () => D.experience.map((j) => `<span class="k">${esc(j.date)}</span>  ${esc(j.role)}\n             <span class="d">${esc(j.org)}</span>`).join("\n"),
     skills: () => D.skills.map((g) => `<span class="h">${esc(g.group.padEnd(16))}</span>${esc(g.items.join(", "))}`).join("\n"),
     education: () => D.education.map((e) => `<span class="k">${esc(e.when)}</span>  ${esc(e.title)} <span class="g">[${esc(e.score)}]</span>\n  <span class="d">${esc(e.where)}</span>`).join("\n"),
@@ -435,7 +457,7 @@ whatsapp  ${link("https://wa.me/" + P.phoneRaw, "wa.me/" + P.phoneRaw)}
       return out(`<span class="g">✓</span> opening ${esc(p.name)} → ${link(p.live || p.code)}`);
     }
     const fn = CMDS[cmd];
-    const res = fn ? fn() : `command not found: <span class="h">${esc(cmd)}</span> — try <span class="h">help</span>`;
+    const res = fn ? fn() : `command not found: <span class="h">${esc(cmd)}</span>, try <span class="h">help</span>`;
     if (res !== null) out(res);
   };
   $("#term-form").addEventListener("submit", (e) => { e.preventDefault(); run(tin.value); tin.value = ""; });
@@ -452,7 +474,7 @@ whatsapp  ${link("https://wa.me/" + P.phoneRaw, "wa.me/" + P.phoneRaw)}
   $("#term").addEventListener("click", (e) => { if (!e.target.closest("a,button")) tin.focus({ preventScroll: true }); });
   $("#term-chips").innerHTML = ["help", "whoami", "prompt", "projects", "experience", "skills", "contact", "hire"].map((c) => `<button data-c="${c}">${c}</button>`).join("");
   $("#term-chips").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) run(b.dataset.c); });
-  out(`<span class="d">AkshajOS v2026.11 — interactive shell</span>
+  out(`<span class="d">AkshajOS v2026.11, interactive shell</span>
 Type <span class="h">help</span> to see what I can tell you. Or just type <span class="h">hire</span>.`);
 
   /* ---------------- command palette ---------------- */
@@ -462,9 +484,10 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
     ["About", "section", go("#about")],
     ["Prompt & Context Engineering", "section", go("#craft")],
     ["Selected Work", "section", go("#work")],
-    ["Journey — experience & education", "section", go("#journey")],
-    ["The Stack — skills", "section", go("#stack")],
-    ["Credentials — certifications", "section", go("#creds")],
+    ["Open source: merged pull requests", "section", go("#oss")],
+    ["Journey: experience & education", "section", go("#journey")],
+    ["The Stack, skills", "section", go("#stack")],
+    ["Credentials, certifications", "section", go("#creds")],
     ["Services", "section", go("#services")],
     ["Terminal", "section", () => { go("#terminal")(); setTimeout(() => tin.focus({ preventScroll: true }), 700); }],
     ["Contact", "section", go("#contact")],
@@ -505,7 +528,7 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
   let kp = 0;
   addEventListener("keydown", (e) => {
     kp = e.key === konami[kp] ? kp + 1 : e.key === konami[0] ? 1 : 0;
-    if (kp === konami.length) { kp = 0; document.body.classList.toggle("party"); toast("🎮 cheat code accepted — party mode"); }
+    if (kp === konami.length) { kp = 0; document.body.classList.toggle("party"); toast("🎮 cheat code accepted, party mode"); }
   });
   console.log("%cAKSHAJ V NAIR", "font:800 28px sans-serif;color:#d9dae2");
   console.log("%cpoking around the console? we should talk → " + P.email, "font:12px monospace;color:#9a9ba6");

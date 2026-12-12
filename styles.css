@@ -1,5 +1,5 @@
 /* =========================================================
-   AKSHAJ V NAIR — portfolio
+   AKSHAJ V NAIR: portfolio
    Backlit studio: near-black, silver light, one green status LED.
    ========================================================= */
 :root, .stage {
@@ -240,6 +240,25 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .rail-index button { padding: 8px 10px; font-size: clamp(1rem, 1.5vw, 1.2rem); font-weight: 650; letter-spacing: -0.02em; color: var(--fg-3); transition: color 0.2s; }
 .rail-index button:hover, .rail-index button[aria-current="true"] { color: var(--fg); }
 .rail-index button[aria-current="true"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+/* open source */
+.oss { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start; }
+.oss-card { padding: 24px; min-width: 0; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r); }
+.oss-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.oss-top > span { font-size: 0.68rem; color: var(--fg-3); overflow-wrap: anywhere; }
+.oss-top b { font-size: 2.6rem; font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.oss-top small { font-size: 0.8rem; font-weight: 550; letter-spacing: 0; color: var(--fg-3); margin-left: 5px; }
+.oss-card h3 { font-size: 1.35rem; margin: 14px 0 6px; overflow-wrap: anywhere; }
+.oss-card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.oss-card > p { color: var(--fg-2); font-size: 0.95rem; }
+.oss-card details { margin-top: 16px; border-top: 1px solid var(--line); }
+.oss-card summary { cursor: pointer; padding: 13px 0 0; font-size: 0.9rem; font-weight: 600; }
+.oss-card ul { margin-top: 10px; max-height: 320px; overflow-y: auto; overscroll-behavior: contain; }
+.oss-card li a { display: block; padding: 9px 0; border-top: 1px solid var(--line); font-size: 0.86rem; color: var(--fg-2); overflow-wrap: anywhere; }
+.oss-card li a:hover { color: var(--fg); }
+.oss-card li span { font-size: 0.66rem; color: var(--fg-3); margin-right: 4px; }
+@media (max-width: 1120px) { .oss { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .oss { grid-template-columns: minmax(0, 1fr); } }
 
 /* journey */
 .roots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px 20px; position: relative; }

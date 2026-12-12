@@ -1,5 +1,5 @@
 /* =========================================================
-   HERO SCENE — raw WebGL, no deps.
+   HERO SCENE: raw WebGL, no deps.
    A chrome “A” is drawn as a relief mesh (image + depth map).
    Scrubbing turns it, breaks it into particles, spins them as a
    globe, then reassembles the letter.
