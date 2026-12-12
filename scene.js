@@ -1,8 +1,8 @@
 /* =========================================================
    HERO SCENE — raw WebGL, no deps.
-   The real portrait is drawn as a relief mesh (photo + depth map).
+   A chrome “A” is drawn as a relief mesh (image + depth map).
    Scrubbing turns it, breaks it into particles, spins them as a
-   globe, then reassembles the portrait.
+   globe, then reassembles the letter.
    ========================================================= */
 window.HeroScene = (canvas, img, depthImg, opts = {}) => {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true });
@@ -15,7 +15,7 @@ window.HeroScene = (canvas, img, depthImg, opts = {}) => {
     const float DIST = 5.0;
     mat3 rotY(float a){ float c=cos(a), s=sin(a); return mat3(c,0.,-s, 0.,1.,0., s,0.,c); }
     mat3 rotX(float a){ float c=cos(a), s=sin(a); return mat3(1.,0.,0., 0.,c,s, 0.,-s,c); }
-    vec3 relief(vec2 uv){ float d = texture2D(uDepth, uv).r; return vec3((uv.x-.508)*1.524, 1.-uv.y*2., d*.5-.24); }
+    vec3 relief(vec2 uv){ float d = texture2D(uDepth, uv).r; return vec3((uv.x-.5)*1.524, 1.-uv.y*2., d*.5-.1); }
     vec4 project(vec3 p){ float w = DIST - p.z; return vec4(p.x*DIST/(uHalf*uAspect), p.y*DIST/uHalf, (-p.z*.2)*w, w); }
   `;
   const FRAG_COL = `
@@ -23,10 +23,6 @@ window.HeroScene = (canvas, img, depthImg, opts = {}) => {
     uniform sampler2D uTex; uniform float uAlpha;
     vec4 shade(vec2 uv){
       vec4 c = texture2D(uTex, uv);
-      float l = dot(c.rgb, vec3(.3,.59,.11));
-      c.rgb = mix(vec3(l), c.rgb, .86);
-      float e = smoothstep(0.,.1,uv.x)*smoothstep(0.,.1,1.-uv.x)*smoothstep(0.,.16,1.-uv.y);
-      c.a *= mix(1., e, smoothstep(.55,.8,uv.y));
       return c;
     }
   `;
@@ -69,7 +65,7 @@ window.HeroScene = (canvas, img, depthImg, opts = {}) => {
       p += k*vec3(sin(aBall.w*40.+p.y*3.), cos(aBall.w*57.+p.x*3.), sin(aBall.w*73.))*.28;
       vZ = p.z;
       gl_Position = project(p);
-      gl_PointSize = uPx*DIST/(DIST-p.z)*mix(1.35, .55+fract(aBall.w*7.7)*.75, m);
+      gl_PointSize = uPx*DIST/(DIST-p.z)*mix(1.35, (.55+fract(aBall.w*7.7)*.75)*1.55, m);
     }`,
     FRAG_COL + `varying vec2 vUv; varying float vM, vZ;
     void main(){
@@ -95,7 +91,7 @@ window.HeroScene = (canvas, img, depthImg, opts = {}) => {
   const buf = (type, data) => { const b = gl.createBuffer(); gl.bindBuffer(type, b); gl.bufferData(type, data, gl.STATIC_DRAW); return b; };
 
   // relief mesh grid
-  const GX = 100, GY = 130, uv = new Float32Array((GX + 1) * (GY + 1) * 2), idx = new Uint16Array(GX * GY * 6);
+  const GX = 190, GY = 250, uv = new Float32Array((GX + 1) * (GY + 1) * 2), idx = new Uint16Array(GX * GY * 6);
   for (let y = 0, i = 0; y <= GY; y++) for (let x = 0; x <= GX; x++) { uv[i++] = x / GX; uv[i++] = y / GY; }
   for (let y = 0, i = 0; y < GY; y++) for (let x = 0; x < GX; x++) {
     const a = y * (GX + 1) + x, b = a + GX + 1;
@@ -103,8 +99,8 @@ window.HeroScene = (canvas, img, depthImg, opts = {}) => {
   }
   const meshB = buf(gl.ARRAY_BUFFER, uv), idxB = buf(gl.ELEMENT_ARRAY_BUFFER, idx);
 
-  // particles: one per sampled photo pixel inside the cut-out
-  const PW = small ? 124 : 189, PH = small ? 163 : 248;
+  // particles: one per sampled pixel inside the letter
+  const PW = small ? 192 : 292, PH = small ? 252 : 383;
   const c2 = document.createElement("canvas"); c2.width = PW; c2.height = PH;
   const cx = c2.getContext("2d", { willReadFrequently: true });
   cx.drawImage(img, 0, 0, PW, PH);
@@ -128,15 +124,15 @@ window.HeroScene = (canvas, img, depthImg, opts = {}) => {
     W = Math.round(canvas.clientWidth * d); H = Math.round(canvas.clientHeight * d);
     canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H);
     const asp = W / H, tall = asp < 0.8;
-    // framing: bust sits on the bottom edge on desktop, higher on phones
-    const half = tall ? Math.max(1.3, 0.62 / asp) : 1.13;
-    frame = { asp, half, off: tall ? 1 - half * 0.42 : 1 - half, ballY: tall ? half * 0.28 : 0, ball: tall ? Math.min(1, (half * asp) / 0.98) : 1 };
+    // framing: centred on desktop, above the copy on phones
+    const half = tall ? Math.max(1.3, 0.72 / asp) : 1.13;
+    frame = { asp, half, off: tall ? half * 0.38 : 0.04, ballY: tall ? half * 0.28 : 0, ball: tall ? Math.min(1, (half * asp) / 0.98) : 1 };
   };
   resize();
 
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const draw = (p, time, tx, ty) => {
-    // p: 0 portrait → 0.5 globe → 1 portrait
+    // p: 0 letter → 0.5 globe → 1 letter
     const turnIn = ss(0.06, 0.24, p), turnOut = ss(0.76, 0.94, p);
     const rot = turnIn * 0.36 + ss(0.17, 0.83, p) * (Math.PI * 2 - 0.72) + turnOut * 0.36;
     const mix = ss(0.15, 0.4, p) - ss(0.6, 0.85, p);

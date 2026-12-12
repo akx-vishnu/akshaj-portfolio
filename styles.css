@@ -112,7 +112,7 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .halo { position: absolute; inset: 0; background: radial-gradient(46% 74% at 50% 50%, #eceef6 0%, #c3c6d3 26%, #787b88 50%, #2a2b32 76%, transparent 100%); }
 .hero-pin::after { content: ""; position: absolute; inset: auto 0 0; height: 16%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.hero-img { position: absolute; left: 50%; bottom: 0; height: 88%; width: auto; max-width: none; transform: translateX(-50%); -webkit-mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent); mask: linear-gradient(90deg, transparent, #000 12% 88%, transparent); }
+.hero-img { position: absolute; left: 50%; top: 48%; height: 88%; width: auto; max-width: none; transform: translate(-50%, -50%); }
 .gl #scene { opacity: 1; }
 .gl .hero-img { visibility: hidden; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8, 8, 11, 0.86) 0%, rgba(8, 8, 11, 0.66) 28%, transparent 43% 60%, rgba(8, 8, 11, 0.55) 76%, rgba(8, 8, 11, 0.86) 100%); }
@@ -147,7 +147,7 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .pcard { position: relative; margin: 40px 0 40px clamp(0px, 2vw, 30px); }
 .pcard-in { position: relative; border-radius: 34px; overflow: hidden; border: 9px solid #0b0b0e; background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); transform: rotate(-2.5deg); transition: transform 0.6s var(--ease); }
 .pcard:hover .pcard-in { transform: none; }
-.pcard img { width: 100%; aspect-ratio: 4 / 4.9; object-fit: cover; object-position: 50% 20%; }
+.pcard img { width: 100%; aspect-ratio: 4 / 4.9; object-fit: cover; object-position: 50% 30%; }
 .blade { position: absolute; inset: -4% -9%; border-radius: 60px; background: linear-gradient(120deg, var(--glow), transparent 42% 58%, var(--glow)); filter: blur(16px); animation: blade 16s ease-in-out infinite alternate; }
 .b1 { --a: 14deg; } .b2 { --a: -20deg; animation-duration: 21s; opacity: 0.7; }
 @keyframes blade { from { transform: rotate(var(--a)); } to { transform: rotate(calc(var(--a) * -1)) scale(1.03); } }
@@ -352,7 +352,7 @@ footer { margin-top: clamp(80px, 10vw, 150px); background: radial-gradient(60% 1
 @media (max-width: 800px), (max-aspect-ratio: 4/5) {
   .halo { background: radial-gradient(92% 46% at 50% 36%, #eceef6 0%, #c3c6d3 30%, #7b7e8b 56%, #2a2b32 82%, transparent 100%); }
   .hero-shade { background: linear-gradient(transparent 38%, rgba(8, 8, 11, 0.72) 60%, var(--bg) 78%); }
-  .hero-img { height: 66%; bottom: 29%; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+  .hero-img { top: 31%; height: 62%; }
   #hero { height: 360vh; }
   .hero-left { top: auto; bottom: 252px; right: var(--pad); }
   .hero-hi { margin-bottom: 10px; }

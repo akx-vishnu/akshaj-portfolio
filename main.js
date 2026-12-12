@@ -516,7 +516,7 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
   const boot = async () => {
     const seen = store.get("avn-booted", sessionStorage);
     let loaded = 0, skip = reduced || !!seen;
-    const assets = Promise.all([load("assets/portrait.webp"), load("assets/portrait-depth.png")].map((p) => p.then((i) => (loaded++, i))));
+    const assets = Promise.all([load("assets/mark.webp"), load("assets/mark-depth.png")].map((p) => p.then((i) => (loaded++, i))));
     const ready = assets.then(([a, b]) => initScene(a, b)).catch(() => {});
     if (skip) bootEl.remove();
     else {
@@ -524,7 +524,7 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
       const finish = () => (skip = true);
       $("#boot-skip").addEventListener("click", finish);
       addEventListener("keydown", finish, { once: true });
-      const steps = ["Loading portrait", `Mounting ${counts.projects} projects`, `Indexing ${counts.certs} certificates`, "Assembling particles", "Ready"];
+      const steps = ["Loading scene", `Mounting ${counts.projects} projects`, `Indexing ${counts.certs} certificates`, "Assembling particles", "Ready"];
       const t0 = performance.now();
       await new Promise((done) => {
         const step = (t) => {
