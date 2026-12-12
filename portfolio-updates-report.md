@@ -135,3 +135,27 @@
 
 **Commits**: 382baa5 (data.js, pushed to main).
 **Deployment**: verified; live `data.js` at https://akshajvnair-dev.vercel.app contains MCP Studio, site returns HTTP 200.
+
+## 2026-12-13 03:00 IST: portfolio maintenance (scheduled)
+
+Missed run: the previous entry was 2026-12-09.
+
+**Sources**: GitHub ok (public repos and merged PRs), LinkedIn ok (read only), resume ok, showcase report ok, open-source report ok.
+
+**Content**
+- All 8 shipped showcase projects are already on the site. No project added or removed.
+- 26 merged PRs across 6 projects now listed (GitHub count; the local open-source report says 25).
+- Removed long dashes from site copy.
+
+**UI**
+- New "Open source" section with a card per project and expandable PR links, plus nav, command palette and terminal (`oss`) entries.
+- "Merged open-source PRs" stat replaces the Class XII CS score (still shown under Education).
+
+**Checks**: 37 links ok (LinkedIn answers 999, a bot block). Local and live renders at 1440, 1024 and 390: no console errors, no horizontal overflow. Live home 200, resume URL 200 as PDF.
+
+**Needs attention**
+- Six pushed commits carry AI attribution trailers: f090092, 0674657, 874868a, 925eb9d, 470718c, 903beec. History was not rewritten.
+- Runs have been missed twice recently: set Windows sleep to Never while plugged in, and keep the Claude app and Edge open.
+- Still not listed, pending your decision: EmotionDetection, salgo-furniture-factory-official, Text2Reel2.0.
+
+**Commit**: 69114a5, deployed and verified. Resume sync: career copy already identical, job-applications copy overwritten from the repo file.
