@@ -68,7 +68,7 @@
     ["Degree", "B.Sc. Computer Science, 2026"],
     ["Currently", "HR Ops @ Sutherland (Amazon US)"],
     ["Speaks", D.languages.map((l) => l.name).join(" · ")],
-    ["Builds with", "Claude Code · Cursor · Copilot"],
+    ["Builds with", "Claude Code · Cursor · Antigravity"],
   ];
   $("#about-facts").innerHTML = facts.map(([k, v]) => `<div class="reveal"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 
