@@ -32,7 +32,7 @@ window.PORTFOLIO = {
       { label: "GitHub", handle: "akx-vishnu", url: "https://github.com/akx-vishnu" },
       { label: "LinkedIn", handle: "akx-vishnu", url: "https://in.linkedin.com/in/akx-vishnu" },
       { label: "Instagram", handle: "akx_vishnu", url: "https://instagram.com/akx_vishnu" },
-      { label: "Portfolio", handle: "akshajvnair-dev.vercel.app", url: "https://akshajvnair-dev.vercel.app" },
+      { label: "Portfolio", handle: "akshajvnair.vercel.app", url: "https://akshajvnair.vercel.app" },
     ],
     summary:
       "AI Product Engineer and Forward Deployed Engineer with full-stack depth in React and Python, with a track record of shipping end-to-end web applications integrating REST APIs, PostgreSQL, and LLMs. Hands-on with DevOps practices (Docker, CI/CD, Vercel, Render) and LLMOps workflows, model orchestration, prompt versioning, and Groq/Ollama inference pipelines. I use AI-native development tools (Cursor, Claude Code, GitHub Copilot) to iterate rapidly on real-world projects.",
