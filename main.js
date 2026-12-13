@@ -17,12 +17,30 @@
   const root = document.documentElement;
   const store = { get: (k, s = localStorage) => { try { return s.getItem(k); } catch { return null; } }, set: (k, v, s = localStorage) => { try { s.setItem(k, v); } catch {} } };
   const savedTheme = store.get("avn-theme");
-  if (savedTheme) root.dataset.theme = savedTheme;
-  const toggleTheme = () => {
-    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-    store.set("avn-theme", root.dataset.theme);
+  const themeBtn = $("#theme-toggle");
+  // hero lamp colours are read from CSS for a moment after a theme or headline change
+  let lampUntil = 0;
+  const recolor = () => { lampUntil = performance.now() + 1100; };
+  const setTheme = (t) => {
+    root.dataset.theme = t;
+    themeBtn.setAttribute("aria-label", `Switch to ${t === "dark" ? "light" : "dark"} theme`);
+    $('meta[name="theme-color"]').content = t === "dark" ? "#08080b" : "#f4f4f9";
+    recolor();
   };
-  $("#theme-toggle").addEventListener("click", toggleTheme);
+  setTheme(savedTheme || root.dataset.theme);
+  // the new theme opens as a circle from the button while the sun and moon morph into each other
+  const toggleTheme = () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    store.set("avn-theme", next);
+    toast(next === "dark" ? "Dark mode on" : "Light mode on");
+    if (reduced || !document.startViewTransition) return setTheme(next);
+    const b = themeBtn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(() => setTheme(next)).ready
+      .then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 650, easing: "cubic-bezier(0.5, 0, 0.2, 1)", pseudoElement: "::view-transition-new(root)" }))
+      .catch(() => {});
+  };
+  themeBtn.addEventListener("click", toggleTheme);
 
   /* ---------------- toast ---------------- */
   let toastT;
@@ -84,8 +102,8 @@
     </div>
     <div class="ctx stage" aria-label="Diagram of an LLM context window">
       <div class="ctx-head mono"><span>context_window</span><span class="ctx-used">${used}% used</span></div>
-      <div class="ctx-meter">${C.window.layers.map((l, i) => `<i style="--w:${l.pct}%;--d:${i * 160}ms;--o:${1 - i * 0.17}"></i>`).join("")}</div>
-      ${C.window.layers.map((l, i) => `<div class="ctx-layer" style="--o:${1 - i * 0.17}"><span class="mono">${esc(l.k)}</span><span>${esc(l.v)}</span><b class="mono">${l.pct}%</b></div>`).join("")}
+      <div class="ctx-meter">${C.window.layers.map((l, i) => `<i style="--w:${l.pct}%;--d:${i * 160}ms"></i>`).join("")}</div>
+      ${C.window.layers.map((l, i) => `<div class="ctx-layer"><span class="mono">${esc(l.k)}</span><span>${esc(l.v)}</span><b class="mono">${l.pct}%</b></div>`).join("")}
       <p class="ctx-arrow mono">↓ model output</p>
       <pre class="ctx-out mono">${esc(C.window.output)}</pre>
       <p class="ctx-cap">${esc(C.window.caption)}</p>
@@ -111,11 +129,15 @@
     .map((f, i) => `<button class="chip" aria-pressed="${!i}" data-f="${f.id}">${esc(f.label)}<sup>${D.projects.filter((p) => matches(p, f.id)).length}</sup></button>`)
     .join("");
   const rail = $("#projects");
+  const HUES = ["coral", "sky", "pink", "mint", "amber"];
+  const hue = (i) => HUES[i % HUES.length];
+  const shot = (p) => `assets/shots/${slug(p.name)}.webp`;
+  const mono = (p) => esc(p.name.replace(/[^A-Z0-9]/g, ""));
   rail.innerHTML = D.projects
-    .map((p) => {
-      const pts = p.points ? `<ul class="pts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : "";
-      return `<article class="card spot${p.points ? " has-pts" : ""}">
-        ${p.live ? `<a class="shot" href="${esc(p.live)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="assets/shots/${slug(p.name)}.webp" alt="" width="880" height="550" loading="lazy" /></a>` : ""}
+    .map((p, i) => {
+      const pts = p.points ? `<details class="more"><summary>How it works</summary><ul class="pts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : "";
+      return `<article class="card" style="--a:var(--${hue(i)})">
+        ${p.live ? `<a class="shot" href="${esc(p.live)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${shot(p)}" alt="" width="880" height="550" loading="lazy" /></a>` : `<div class="shot" aria-hidden="true"><b>${mono(p)}</b></div>`}
         <div class="card-body">
           <div class="card-top mono"><span>${[p.year, kindLabel(p.kind)].filter(Boolean).map(esc).join(" / ")}</span>${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}</div>
           <h3>${esc(p.name)}</h3>
@@ -128,8 +150,16 @@
     })
     .join("");
   const cards = $$(".card", rail);
-  $$(".shot img", rail).forEach((im) => im.addEventListener("error", () => im.closest(".shot").remove()));
-  $("#rail-index").innerHTML = D.projects.map((p, i) => `<button data-i="${i}">${esc(p.name)}</button>`).join("");
+  const film = $("#rail-index"), details = $$(".more", rail);
+  film.innerHTML = D.projects
+    .map((p, i) => `<button data-i="${i}" style="--a:var(--${hue(i)})" aria-label="${esc(p.name)}" title="${esc(p.name)}">${p.live ? `<img src="${shot(p)}" alt="" width="880" height="550" loading="lazy" />` : `<b>${mono(p)}</b>`}</button>`)
+    .join("");
+  // project notes stay open beside the screenshot on wide screens, fold away on phones
+  const wide = matchMedia("(min-width: 901px)");
+  const foldNotes = () => details.forEach((d) => (d.open = wide.matches));
+  foldNotes();
+  wide.addEventListener("change", () => { foldNotes(); toCard(Math.max(0, cur), false); });
+  new IntersectionObserver((es) => $("#dock").classList.toggle("show", es[0].isIntersecting), { rootMargin: "100000px 0px -45% 0px" }).observe(rail);
   const idxBtns = $$("#rail-index button");
   let cur = -1;
   const shown = () => cards.map((c, i) => i).filter((i) => !cards[i].hidden);
@@ -146,6 +176,11 @@
     cur = i;
     cards.forEach((c, j) => c.classList.toggle("on", j === i));
     idxBtns.forEach((b, j) => b.setAttribute("aria-current", j === i));
+    $("#rail-name").textContent = D.projects[i].name;
+    $("#work").style.setProperty("--a", `var(--${hue(i)})`);
+    if (!wide.matches) details.forEach((d) => { if (!cards[i].contains(d)) d.open = false; });
+    const b = idxBtns[i];
+    film.scrollTo({ left: b.offsetLeft - (film.clientWidth - b.offsetWidth) / 2, behavior: reduced ? "instant" : "smooth" });
   };
   const toCard = (i, smooth = true) => {
     const c = cards[i];
@@ -330,7 +365,18 @@
     target = span > 0 ? clamp(scrollY / (span * 0.94)) : 0;
     $("#scrub").style.transform = `scaleX(${target})`;
     const ph = target < 0.27 ? 0 : target < 0.73 ? 1 : 2;
-    if (ph !== phase) { phase = ph; phs.forEach((set) => set.forEach((el, i) => { el.classList.toggle("on", i === ph); el.classList.toggle("past", i < ph); })); }
+    if (ph !== phase) { phase = ph; hero.dataset.ph = ph; recolor(); phs.forEach((set) => set.forEach((el, i) => { el.classList.toggle("on", i === ph); el.classList.toggle("past", i < ph); })); }
+  };
+  const lamp = { A: [1, 1, 1], B: [1, 1, 1], lift: 0 };
+  const rgb = (v) => {
+    v = v.trim();
+    if (v[0] === "#") return [1, 3, 5].map((i) => parseInt(v.slice(i, i + 2), 16) / 255);
+    return (v.match(/[\d.]+/g) || [255, 255, 255]).slice(0, 3).map((n) => n / 255);
+  };
+  const readLamps = () => {
+    const s = getComputedStyle(hero);
+    lamp.A = rgb(s.getPropertyValue("--a")); lamp.B = rgb(s.getPropertyValue("--b"));
+    lamp.lift = root.dataset.theme === "dark" ? 0.75 : 0;
   };
   let last = 0;
   const loop = (t) => {
@@ -340,7 +386,8 @@
     eased += (target - eased) * (1 - Math.exp(-dt * 7));
     tx += (mx - tx) * (1 - Math.exp(-dt * 5)); ty += (my - ty) * (1 - Math.exp(-dt * 5));
     const sway = fine ? 0 : Math.sin(t / 1700) * 0.07; // phones have no pointer: gentle idle sway
-    scene.draw(eased, t / 1000, tx + sway, ty);
+    if (t < lampUntil) readLamps();
+    scene.draw(eased, t / 1000, tx + sway, ty, lamp.A, lamp.B, lamp.lift);
   };
   if (fine) hero.addEventListener("pointermove", (e) => { mx = (e.clientX / innerWidth - 0.5) * 0.42; my = (e.clientY / innerHeight - 0.5) * 0.16; });
   const initScene = (img, depth) => {
@@ -350,7 +397,8 @@
       if (!scene) return;
       canvas.addEventListener("webglcontextlost", () => { scene = null; hero.classList.remove("gl"); });
       heroProgress(); eased = target;
-      scene.draw(eased, 0, 0, 0);
+      readLamps(); recolor();
+      scene.draw(eased, 0, 0, 0, lamp.A, lamp.B, lamp.lift);
       hero.classList.add("gl");
       requestAnimationFrame(loop);
     } catch (err) { console.warn("hero scene unavailable:", err.message); scene = null; }
@@ -367,8 +415,6 @@
   const nav = $("#nav"), sections = $$("main section[id]"), navLinks = $$(".nav-links a");
   const onScroll = () => {
     heroProgress();
-    const hb = hero.getBoundingClientRect().bottom;
-    nav.classList.toggle("stage", hb > 40);
     nav.classList.toggle("scrolled", scrollY > 40);
     let id = "";
     sections.forEach((s) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) id = s.id; });
@@ -436,7 +482,7 @@ whatsapp  ${link("https://wa.me/" + P.phoneRaw, "wa.me/" + P.phoneRaw)}
 ` + P.socials.map((s) => `${s.label.toLowerCase().padEnd(10)}${link(s.url, s.handle)}`).join("\n"),
     resume: () => { window.open(P.resume, "_blank", "noopener"); return `<span class="g">✓</span> opening ${esc(P.resume)}…`; },
     hire: () => { setTimeout(() => $("#contact").scrollIntoView({ behavior: "smooth" }), 600); return `<span class="g">✓ excellent decision.</span> scrolling you to the contact section…`; },
-    theme: () => { toggleTheme(); return `theme → ${root.dataset.theme}`; },
+    theme: () => { const next = root.dataset.theme === "dark" ? "light" : "dark"; toggleTheme(); return `theme → ${next}`; },
     sudo: () => `<span class="h">nice try.</span> you're not in the sudoers file. this incident will be reported to akshaj.`,
     ls: () => `about/  work/  journey/  stack/  creds/  services/  contact/  <span class="g">resume.pdf</span>`,
     date: () => new Date().toString(),
@@ -530,7 +576,7 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
     kp = e.key === konami[kp] ? kp + 1 : e.key === konami[0] ? 1 : 0;
     if (kp === konami.length) { kp = 0; document.body.classList.toggle("party"); toast("🎮 cheat code accepted, party mode"); }
   });
-  console.log("%cAKSHAJ V NAIR", "font:800 28px sans-serif;color:#d9dae2");
+  console.log("%cAKSHAJ V NAIR", "font:800 28px sans-serif;color:#ff6f43");
   console.log("%cpoking around the console? we should talk → " + P.email, "font:12px monospace;color:#9a9ba6");
 
   /* ---------------- loader ---------------- */

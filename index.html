@@ -11,7 +11,7 @@
   <meta property="og:description" content="Architecting intelligent, scalable web systems. React · Python · LLMs · Real-time." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://akshajvnair.vercel.app/" />
-  <meta property="og:image" content="https://akshajvnair.vercel.app/assets/og-v2.jpg" />
+  <meta property="og:image" content="https://akshajvnair.vercel.app/assets/og-v3.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#08080b" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -40,7 +40,7 @@
   </div>
 
   <!-- ============ NAV ============ -->
-  <header id="nav" class="stage">
+  <header id="nav">
     <a href="#top" class="logo">Akshaj<i>.</i></a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#about">About</a>
@@ -54,20 +54,20 @@
     </nav>
     <div class="nav-right">
       <button id="palette-open" class="icon-btn kbd" title="Command palette (Ctrl + K)" aria-label="Open command palette">Ctrl K</button>
-      <button id="theme-toggle" class="icon-btn" aria-label="Toggle light / dark theme"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle light / dark theme"><svg class="sunmoon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><mask id="sm"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="17" cy="7" r="7" fill="#000"/></mask><circle class="disc" cx="12" cy="12" r="9" fill="currentColor" mask="url(#sm)"/><g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.4M12 20.1v2.4M1.5 12h2.4M20.1 12h2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></g></svg></button>
       <a href="#contact" class="pill-btn">Hire me</a>
       <button id="menu-toggle" class="icon-btn menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
   </header>
 
-  <nav id="mobile-menu" class="stage" aria-label="Mobile">
+  <nav id="mobile-menu" aria-label="Mobile">
     <a href="#about">About</a><a href="#stack">Stack</a><a href="#work">Work</a><a href="#oss">Open source</a><a href="#journey">Journey</a>
     <a href="#creds">Credentials</a><a href="#services">Services</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a>
   </nav>
 
   <main id="top">
     <!-- ============ HERO, scroll-scrubbed ============ -->
-    <section id="hero" class="stage">
+    <section id="hero" data-ph="0">
       <div class="hero-pin">
         <div class="halo" aria-hidden="true"></div>
         <img class="hero-img" id="hero-img" src="assets/mark.webp" alt="" width="756" height="992" />
@@ -133,13 +133,17 @@
         <h2>Featured <span class="fade">projects</span></h2>
       </div>
       <div class="filters" id="project-filters" role="group" aria-label="Filter projects"></div>
-      <div class="rail" id="projects" tabindex="0" aria-label="Projects, scroll sideways"></div>
-      <div class="rail-ctl">
-        <button class="icon-btn" id="rail-prev" aria-label="Previous project">←</button>
-        <span class="mono" id="rail-pos"></span>
-        <button class="icon-btn" id="rail-next" aria-label="Next project">→</button>
+      <div class="deck">
+        <div class="rail" id="projects" tabindex="0" aria-label="Projects, scroll sideways"></div>
+        <div class="dock" id="dock">
+          <p class="dock-now"><span class="mono" id="rail-pos"></span><b id="rail-name"></b></p>
+          <div class="film" id="rail-index" role="group" aria-label="All projects"></div>
+          <div class="dock-step">
+            <button class="icon-btn" id="rail-prev" aria-label="Previous project">←</button>
+            <button class="icon-btn" id="rail-next" aria-label="Next project">→</button>
+          </div>
+        </div>
       </div>
-      <div class="rail-index" id="rail-index" aria-label="All projects"></div>
     </section>
 
     <!-- ============ OPEN SOURCE ============ -->

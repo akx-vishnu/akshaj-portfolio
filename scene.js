@@ -20,9 +20,14 @@ window.HeroScene = (canvas, img, depthImg, opts = {}) => {
   `;
   const FRAG_COL = `
     precision highp float;
-    uniform sampler2D uTex; uniform float uAlpha;
+    uniform sampler2D uTex, uDepth; uniform float uAlpha, uLift; uniform vec3 uA, uB;
+    // two coloured lamps: A catches the bevels that face left, B the ones that face right
     vec4 shade(vec2 uv){
       vec4 c = texture2D(uTex, uv);
+      float nx = texture2D(uDepth, uv+vec2(.008,0.)).r - texture2D(uDepth, uv-vec2(.008,0.)).r;
+      float l = dot(c.rgb, vec3(.3,.59,.11));
+      vec3 g = mix(uA, uB, smoothstep(.2,.8, uv.x*.75+uv.y*.25));
+      c.rgb = mix(c.rgb, g*l*1.5 + l*l*.45, .62) + (uA*max(0.,nx) + uB*max(0.,-nx))*1.5;
       return c;
     }
   `;
@@ -51,7 +56,7 @@ window.HeroScene = (canvas, img, depthImg, opts = {}) => {
     void main(){ vec4 c = shade(vUv); c.a *= uAlpha; if(c.a<.01) discard; gl_FragColor = vec4(c.rgb*c.a, c.a); }`
   );
   const pts = prog(
-    COMMON + `attribute vec2 aUv; attribute vec4 aBall; uniform float uMix, uPx, uBall; varying vec2 vUv; varying float vM, vZ;
+    COMMON + `attribute vec2 aUv; attribute vec4 aBall; uniform float uMix, uPx, uBall; varying vec2 vUv; varying float vM, vZ, vG, vR;
     void main(){
       vUv = aUv;
       float m = smoothstep(0.,1., clamp(uMix*1.6 - aBall.w*.6, 0., 1.));
@@ -63,15 +68,16 @@ window.HeroScene = (canvas, img, depthImg, opts = {}) => {
       vec3 p = mix(a, b, m);
       float k = sin(m*3.14159);
       p += k*vec3(sin(aBall.w*40.+p.y*3.), cos(aBall.w*57.+p.x*3.), sin(aBall.w*73.))*.28;
-      vZ = p.z;
+      vZ = p.z; vR = fract(aBall.w*33.7);
+      vG = smoothstep(-.85,.85, p.x*.8-p.y*.5+(vR-.5)*.5);
       gl_Position = project(p);
       gl_PointSize = uPx*DIST/(DIST-p.z)*mix(1.35, (.55+fract(aBall.w*7.7)*.75)*1.55, m);
     }`,
-    FRAG_COL + `varying vec2 vUv; varying float vM, vZ;
+    FRAG_COL + `varying vec2 vUv; varying float vM, vZ, vG, vR;
     void main(){
       vec2 q = gl_PointCoord-.5; if(vM>.02 && dot(q,q)>.25) discard;
       vec4 c = shade(vUv);
-      c.rgb = mix(c.rgb, c.rgb*.75+.04, vM);
+      c.rgb = mix(c.rgb, mix(mix(uA, uB, vG), vec3(1.), uLift*vR)*(.7+.3*smoothstep(-1.,.8,vZ)), vM);
       c.a *= uAlpha*mix(1., smoothstep(-1.3,.5,vZ)*.85+.15, vM);
       if(c.a<.05) discard;
       gl_FragColor = vec4(c.rgb*c.a, c.a);
@@ -125,13 +131,15 @@ window.HeroScene = (canvas, img, depthImg, opts = {}) => {
     canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H);
     const asp = W / H, tall = asp < 0.8;
     // framing: centred on desktop, above the copy on phones
-    const half = tall ? Math.max(1.3, 0.72 / asp) : 1.13;
-    frame = { asp, half, off: tall ? half * 0.38 : 0.04, ballY: tall ? half * 0.28 : 0, ball: tall ? Math.min(1, (half * asp) / 0.98) : 1 };
+    // (the copy takes the bottom 415px there, the nav the top 74px)
+    const h = canvas.clientHeight, room = Math.max(120, h - 489);
+    const half = tall ? Math.max(1.3, 0.72 / asp, (0.526 * h) / room) : 1.13;
+    frame = { asp, half, off: tall ? half * (1 - (148 + room) / h) : 0.04, ballY: tall ? half * 0.28 : 0, ball: tall ? Math.min(1, (half * asp) / 0.98) : 1 };
   };
   resize();
 
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const draw = (p, time, tx, ty) => {
+  const draw = (p, time, tx, ty, A = [1, 1, 1], B = A, lift = 0) => {
     // p: 0 letter → 0.5 globe → 1 letter
     const turnIn = ss(0.06, 0.24, p), turnOut = ss(0.76, 0.94, p);
     const rot = turnIn * 0.36 + ss(0.17, 0.83, p) * (Math.PI * 2 - 0.72) + turnOut * 0.36;
@@ -145,6 +153,7 @@ window.HeroScene = (canvas, img, depthImg, opts = {}) => {
       gl.uniform1f(s.u.uRot, rot); gl.uniform1f(s.u.uAspect, frame.asp); gl.uniform1f(s.u.uHalf, frame.half);
       gl.uniform1f(s.u.uOffY, off); if (s.u.uTime) gl.uniform1f(s.u.uTime, time);
       gl.uniform2f(s.u.uTilt, tx, ty);
+      gl.uniform3fv(s.u.uA, A); gl.uniform3fv(s.u.uB, B); if (s.u.uLift) gl.uniform1f(s.u.uLift, lift);
     };
     if (meshA < 1) {
       set(pts);
