@@ -59,8 +59,8 @@ window.PORTFOLIO = {
   experience: [
     {
       role: "Associate CS Internet, HR Operations",
-      org: "Prompt Personnel Pvt. Ltd. · placed at Sutherland Global Services",
-      place: "Sutherland Global Services Pvt Ltd, Kochi (Amazon US Process)",
+      org: "Amazon US HR Ops @ Sutherland Global Services",
+      place: "Kochi · placed through Prompt Personnel Pvt. Ltd.",
       date: "May 2026 to Present",
       span: "Current",
       current: true,
@@ -68,6 +68,7 @@ window.PORTFOLIO = {
         "Handle backend HR operations for Amazon Tier 3 (US) employees, processing internal transfer requests and maintaining accurate employee records across the transfer lifecycle.",
         "Coordinate directly with hiring managers over chat to confirm transfer approvals, resolve role-change queries, and ensure timely, accurate processing within SLA.",
         "Conduct background screening for US employees in warehouse roles, reviewing criminal, non-criminal and MVR (motor vehicle record) related charges.",
+        "Built BGC Annotator on my own initiative: an AI tool that turns background-check case details into a full draft annotation and tracks case history and rework due dates. Designed to cut writing time for me and my peers, with a person still reviewing every output. Shared with my manager and the process team; awaiting sign-off before live use.",
       ],
     },
     {

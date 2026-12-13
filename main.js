@@ -84,7 +84,7 @@
     ["Based in", P.location],
     ["Works", P.remote],
     ["Degree", "B.Sc. Computer Science, 2026"],
-    ["Currently", "HR Ops @ Sutherland (Amazon US)"],
+    ["Currently", "Amazon US HR Ops @ Sutherland"],
     ["Speaks", D.languages.map((l) => l.name).join(" · ")],
     ["Builds with", "Claude Code · Cursor · Antigravity"],
   ];

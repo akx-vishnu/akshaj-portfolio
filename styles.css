@@ -317,7 +317,7 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .root .org { font-weight: 600; margin-top: 8px; color: var(--a); }
 .root .place { color: var(--fg-3); font-size: 0.92rem; }
 .root ul { margin-top: 16px; color: var(--fg-2); font-size: 0.95rem; display: grid; gap: 10px; }
-.root.now ul { grid-template-columns: repeat(3, 1fr); gap: 28px; padding-top: 18px; border-top: 1px solid var(--line); }
+.root.now ul { grid-template-columns: repeat(2, 1fr); gap: 22px 40px; padding-top: 18px; border-top: 1px solid var(--line); }
 .edu-split { margin-top: clamp(60px, 7vw, 100px); }
 .sub { font-size: 1.5rem; margin-bottom: 16px; }
 .edu { display: flex; justify-content: space-between; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
