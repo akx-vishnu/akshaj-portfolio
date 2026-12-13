@@ -10,7 +10,7 @@
 ![No build step](https://img.shields.io/badge/build_step-none-111111?style=flat-square)
 ![Vanilla JS](https://img.shields.io/badge/vanilla-JS-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 
-[![Portfolio preview](assets/og-v2.jpg)](https://akshajvnair.vercel.app)
+[![Portfolio preview](assets/og-v3.jpg)](https://akshajvnair.vercel.app)
 
 </div>
 

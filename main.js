@@ -137,7 +137,7 @@
     .map((p, i) => {
       const pts = p.points ? `<details class="more"><summary>How it works</summary><ul class="pts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : "";
       return `<article class="card" style="--a:var(--${hue(i)})">
-        ${p.live ? `<a class="shot" href="${esc(p.live)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${shot(p)}" alt="" width="880" height="550" loading="lazy" /></a>` : `<div class="shot" aria-hidden="true"><b>${mono(p)}</b></div>`}
+        ${p.live || p.shot ? `<a class="shot" href="${esc(p.live || p.code)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${shot(p)}" alt="" width="880" height="550" loading="lazy" /></a>` : `<div class="shot" aria-hidden="true"><b>${mono(p)}</b></div>`}
         <div class="card-body">
           <div class="card-top mono"><span>${[p.year, kindLabel(p.kind)].filter(Boolean).map(esc).join(" / ")}</span>${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}</div>
           <h3>${esc(p.name)}</h3>
@@ -152,7 +152,7 @@
   const cards = $$(".card", rail);
   const film = $("#rail-index"), details = $$(".more", rail);
   film.innerHTML = D.projects
-    .map((p, i) => `<button data-i="${i}" style="--a:var(--${hue(i)})" aria-label="${esc(p.name)}" title="${esc(p.name)}">${p.live ? `<img src="${shot(p)}" alt="" width="880" height="550" loading="lazy" />` : `<b>${mono(p)}</b>`}</button>`)
+    .map((p, i) => `<button data-i="${i}" style="--a:var(--${hue(i)})" aria-label="${esc(p.name)}" title="${esc(p.name)}">${p.live || p.shot ? `<img src="${shot(p)}" alt="" width="880" height="550" loading="lazy" />` : `<b>${mono(p)}</b>`}</button>`)
     .join("");
   // project notes stay open beside the screenshot on wide screens, fold away on phones
   const wide = matchMedia("(min-width: 901px)");
