@@ -106,9 +106,9 @@ window.PORTFOLIO = {
       org: "Rudra Travel Service",
       place: "Coimbatore",
       date: "Mar 2023 to May 2024",
-      span: "14 months",
+      span: "1 year 2 months",
       points: [
-        "Managed high-volume data entry, client records, and spreadsheet maintenance using Microsoft Excel and Google Sheets across a 14-month engagement.",
+        "Managed high-volume data entry, client records, and spreadsheet maintenance using Microsoft Excel and Google Sheets over 1 year 2 months.",
       ],
     },
   ],
