@@ -68,7 +68,7 @@ window.PORTFOLIO = {
         "Handle backend HR operations for Amazon Tier 3 (US) employees, processing internal transfer requests and maintaining accurate employee records across the transfer lifecycle.",
         "Coordinate directly with hiring managers over chat to confirm transfer approvals, resolve role-change queries, and ensure timely, accurate processing within SLA.",
         "Conduct background screening for US employees in warehouse roles, reviewing criminal, non-criminal and MVR (motor vehicle record) related charges.",
-        "Built BGC Annotator on my own initiative: an AI tool that turns background-check case details into a full draft annotation and tracks case history and rework due dates. Designed to cut writing time for me and my peers, with a person still reviewing every output. Shared with my manager and the process team; awaiting sign-off before live use.",
+        "Built BGC Annotator on my own initiative: an AI tool that turns background-check case details into a full annotation and detects the case tier. It runs Claude on Amazon Bedrock inside a sandbox with no outside network access, handles standard and extended cases, and tracks case history and rework due dates. Designed so my peers and I can spend less time writing and more time reviewing.",
       ],
     },
     {
