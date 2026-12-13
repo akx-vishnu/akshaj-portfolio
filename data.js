@@ -262,7 +262,12 @@ window.PORTFOLIO = {
       kind: "tool",
       year: "2026",
       blurb: "Your year on GitHub, wrapped: commits, PRs, open-source work, languages and coding rhythm as shareable cards.",
-      tags: ["React", "TypeScript", "Vite"],
+      points: [
+        "Enter any GitHub username for a scroll-through year in review, with the open-source projects you sent pull requests to, ranked.",
+        "Works out your busiest weekday and hour, and gives you a developer persona such as Night Owl, Polyglot or Open-Source Machine.",
+        "Download the summary card as a PNG or share a link. No backend, login or tracking: it runs in the browser on public data.",
+      ],
+      tags: ["React 19", "TypeScript", "Vite", "GitHub API", "html-to-image"],
       code: "https://github.com/akx-vishnu/devwrapped",
       live: "https://devwrapped-akshaj.vercel.app",
     },
