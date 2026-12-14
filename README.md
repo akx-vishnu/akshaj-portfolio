@@ -41,6 +41,7 @@ npx serve dist
 | [`render.js`](render.js) | Turns the content into HTML |
 | [`build.js`](build.js) | Builds `dist/`: full page, structured data, sitemap, `llms.txt` |
 | [`main.js`](main.js) | Interactions |
+| [`resume.html`](resume.html) | Résumé page; `node tools/resume-pdf.js` prints it to the PDF |
 | [`scene.js`](scene.js) | WebGL hero scene |
 | [`styles.css`](styles.css) | Layout and themes |
 | `assets/` | Images and project screenshots |

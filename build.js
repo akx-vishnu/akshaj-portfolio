@@ -17,7 +17,7 @@ const abs = (u) => new URL(u, SITE).href;
 const codeUrl = (p) => (p.code && p.kind !== "client" ? p.code : "");
 
 /* ---------- copy the site ---------- */
-const SKIP = new Set(["dist", "node_modules", "build.js", "vercel.json", "README.md", "portfolio-updates-report.md", "github-sync.json"]);
+const SKIP = new Set(["dist", "node_modules", "tools", "build.js", "vercel.json", "README.md", "portfolio-updates-report.md", "github-sync.json"]);
 fs.mkdirSync(OUT, { recursive: true });
 for (const name of fs.readdirSync(__dirname))
   if (!name.startsWith(".") && !SKIP.has(name)) fs.cpSync(path.join(__dirname, name), path.join(OUT, name), { recursive: true });
@@ -87,7 +87,7 @@ const full = `# ${P.name}
 - Email: ${P.email}
 - Phone and WhatsApp: ${P.phone}
 ${list(P.socials.map((s) => `${s.label}: ${s.url}`))}
-- Résumé (PDF): ${abs(P.resume)}
+- Résumé: ${abs("resume.html")} (PDF: ${abs(P.resume)})
 
 ## About
 
@@ -158,7 +158,7 @@ ${P.summary}
 
 - [Everything on this site as plain text](${SITE}llms-full.txt): about, experience, projects, open source, skills, education, certifications and contact details
 - [Portfolio](${SITE}): the website
-- [Résumé](${abs(P.resume)}): PDF
+- [Résumé](${abs("resume.html")}): web page, also as [PDF](${abs(P.resume)})
 
 ## Projects
 
@@ -175,6 +175,7 @@ const img = [abs("assets/profile-card.webp"), ...D.projects.filter((p) => p.live
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>${SITE}</loc><lastmod>${today}</lastmod>${img.map((u) => `<image:image><image:loc>${u}</image:loc></image:image>`).join("")}</url>
+  <url><loc>${abs("resume.html")}</loc></url>
   <url><loc>${abs(P.resume)}</loc></url>
 </urlset>
 `);
