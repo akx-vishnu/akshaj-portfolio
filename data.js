@@ -203,6 +203,20 @@ window.PORTFOLIO = {
       live: "https://hiddenink-akshaj.vercel.app",
     },
     {
+      name: "TrustDiff",
+      kind: "tool",
+      year: "2026",
+      blurb: "See what a package-lock change asks you to trust before you merge it, with a verdict for every added or changed npm package.",
+      points: [
+        "Flags malicious or vulnerable versions from OSV, releases removed from npm, first-time publishers and lost build provenance.",
+        "Also catches new install scripts, downgrades, changed integrity hashes and downloads from outside the registry.",
+        "No backend: lockfiles are read in the browser, and only package names and versions are sent to npm and OSV.",
+      ],
+      tags: ["Supply Chain Security", "React", "TypeScript", "Vite", "Vitest", "GitHub Actions"],
+      code: "https://github.com/akx-vishnu/trustdiff",
+      live: "https://trustdiff.vercel.app",
+    },
+    {
       name: "PR Risk Radar",
       kind: "tool",
       year: "2026",
@@ -271,6 +285,20 @@ window.PORTFOLIO = {
       tags: ["React 19", "TypeScript", "Vite", "GitHub API", "html-to-image"],
       code: "https://github.com/akx-vishnu/devwrapped",
       live: "https://devwrapped-akshaj.vercel.app",
+    },
+    {
+      name: "Emotion Lens",
+      kind: "tool",
+      year: "2026",
+      blurb: "Detects the emotions in English text entirely in your browser: no server, no API key, and your text never leaves your device.",
+      points: [
+        "Scores seven emotions, with a plain-language summary and a sentence-by-sentence breakdown.",
+        "Batch mode reads a CSV of up to 500 rows and exports the scores.",
+        "A quantized DistilRoBERTa model runs in a Web Worker through Transformers.js and is cached after the first visit.",
+      ],
+      tags: ["Transformers.js", "NLP", "JavaScript", "Web Workers", "Vite", "Vitest"],
+      code: "https://github.com/akx-vishnu/emotion-lens",
+      live: "https://emotion-lens-akshaj.vercel.app",
     },
     {
       name: "QutyMom",
