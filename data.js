@@ -357,15 +357,15 @@ window.PORTFOLIO = {
       name: "Text2Reel",
       kind: "tool",
       year: "",
-      shot: true,
-      blurb: "Web app that turns any text into a 1080×1920 video for Instagram Reels, YouTube Shorts and TikTok. Pick a theme, set the length, add your handle and download the MP4.",
+      blurb: "Web app that turns any text into a 1080×1920 video for Instagram Reels, YouTube Shorts and TikTok. Choose colours and fonts, add your handle, then download or share the MP4.",
       points: [
-        "The live preview is drawn by the same code as the final video, so what you see is what you download.",
-        "Five themes and lengths from 5 to 60 seconds. Text keeps its line breaks, wraps long words and shrinks to fit the frame.",
-        "Pillow draws the frame and FFmpeg encodes it at 30 fps. Videos get unguessable names and are cleared after 30 minutes.",
-        "Set up for Render with Gunicorn, with automated tests on each push.",
+        "Nine colour presets or your own, five fonts, optional subtext, and a live preview that warns when text is hard to read.",
+        "Batch mode makes up to five videos in one go, each 5 to 60 seconds long.",
+        "Vercel serves the page; a Flask and Gunicorn server on Render draws each frame with Pillow and encodes it with FFmpeg.",
+        "Per-visitor rate limits protect the server, and automated tests run on each push.",
       ],
-      tags: ["Python", "Flask", "Pillow", "FFmpeg", "Gunicorn", "GitHub Actions"],
+      tags: ["Python", "Flask", "Pillow", "FFmpeg", "Render", "Vercel"],
+      live: "https://text2reels.vercel.app",
       code: "https://github.com/akx-vishnu/Text2Reel",
     },
   ],
@@ -411,6 +411,27 @@ window.PORTFOLIO = {
       prs: [
         [2092, "fix(plugins): skip the slash-command caveat and echoes when picking the session goal"],
         [1942, "fix(cli): add help text to the memory-search, serve, mint-token and init options"],
+      ],
+    },
+    {
+      repo: "mxsm/rocketmq-rust",
+      about: "Apache RocketMQ messaging, rebuilt in Rust",
+      prs: [
+        [14463, "[ISSUE #14453] Explain the accumulator defaults when producer batch settings are omitted"],
+      ],
+    },
+    {
+      repo: "cassandra/home-information",
+      about: "Your home, your data, organized",
+      prs: [
+        [548, "Move video data attributes into the DIVID client-server namespace"],
+      ],
+    },
+    {
+      repo: "shuxiachai/academic-commercialization-agent",
+      about: "AI agents that assess research papers for commercialization",
+      prs: [
+        [1007, "fix(web): join the Chinese scope card's sentences without a space"],
       ],
     },
     {
