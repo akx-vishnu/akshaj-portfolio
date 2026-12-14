@@ -7,8 +7,10 @@
   const P = D.profile;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const { html, esc, merged, counts, matches, hue, shot, mono, C, R } = window.RENDER(D);
+  // the deployed page already holds this content (see build.js); without a build it is filled in here
+  for (const [sel, h] of Object.entries(html)) { const el = $(sel); if (!el.innerHTML.trim()) el.innerHTML = h; }
+  $("#resume-btn").href = P.resume;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -52,103 +54,18 @@
     toastT = setTimeout(() => t.classList.remove("show"), 2200);
   };
 
-  /* ---------------- render: hero ---------------- */
-  const merged = D.openSource.reduce((s, r) => s + r.prs.length, 0);
-  const counts = { projects: D.projects.length, certs: D.certifications.length, exp: D.experience.length };
-  const HEADS = [
-    { a: "AI Product", b: "Engineer", k: "Intelligent, scalable systems", t: P.tagline },
-    { a: "Forward Deployed", b: "Engineer", k: "From idea to production", t: "From AI-powered food analysis to real-time fleet management, React, Python, and everything in between." },
-    { a: "Full Stack", b: "Developer", k: "AI-native, end to end", t: "Fast, scalable, and visually engaging digital experiences from frontend to backend." },
-  ];
-  $("#heads").innerHTML = HEADS.map((h, i) => `<p class="ph${i ? "" : " on"}"><span>${esc(h.a)}</span><span class="fade">${esc(h.b)}</span></p>`).join("");
-  $("#hero-side").innerHTML = HEADS.map((h, i) => `<div class="ph${i ? "" : " on"}"><b class="mono">${esc(h.k)}</b><p>${esc(h.t)}</p></div>`).join("");
-  $("#resume-btn").href = P.resume;
-  $("#status-text").textContent = P.status;
   $("#boot-role").textContent = P.roles[0];
-
-  /* ---------------- render: about ---------------- */
-  $("#about-body").innerHTML = [P.summary, ...P.about].map((t, i) => `<p${i ? "" : ' class="lead"'}>${esc(t)}</p>`).join("");
-  $("#roles-list").innerHTML = P.roles.map((r) => `<li>${esc(r)}</li>`).join("");
-  const stats = [
-    { n: counts.projects, label: "Projects shipped" },
-    { n: counts.certs, label: "Certifications" },
-    { n: counts.exp, label: "Work experiences" },
-    { n: merged, label: "Merged open-source PRs" },
-    ...D.stats.filter((s) => !/project|certif|experience/i.test(s.label)),
-  ];
-  $("#stats").innerHTML = stats
-    .map((s) => `<div class="stat reveal"><b><span data-count="${s.n}">${s.n}</span>${s.suffix ? `<small>${esc(s.suffix)}</small>` : ""}</b><span>${esc(s.label)}</span></div>`)
-    .join("");
-  $("#pillars").innerHTML = D.pillars.map((p) => `<div class="tile reveal spot"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join("");
-  const facts = [
-    ["Based in", P.location],
-    ["Works", P.remote],
-    ["Degree", "B.Sc. Computer Science, 2026"],
-    ["Currently", "Amazon US HR Ops @ Sutherland"],
-    ["Speaks", D.languages.map((l) => l.name).join(" · ")],
-    ["Builds with", "Claude Code · Cursor · Antigravity"],
-  ];
-  $("#about-facts").innerHTML = facts.map(([k, v]) => `<div class="reveal"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
-
-  const C = D.promptCraft;
-  const used = C.window.layers.reduce((s, l) => s + l.pct, 0);
-  $("#craft").innerHTML = `
-    <div class="craft-copy">
-      <p class="tagpill"><i></i>${esc(C.eyebrow)}</p>
-      <h3>${esc(C.title)}</h3>
-      ${C.text.map((t) => `<p>${esc(t)}</p>`).join("")}
-      <ul>${C.practices.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
-      <p class="proof">${esc(C.proof)}</p>
-    </div>
-    <div class="ctx stage" aria-label="Diagram of an LLM context window">
-      <div class="ctx-head mono"><span>context_window</span><span class="ctx-used">${used}% used</span></div>
-      <div class="ctx-meter">${C.window.layers.map((l, i) => `<i style="--w:${l.pct}%;--d:${i * 160}ms"></i>`).join("")}</div>
-      ${C.window.layers.map((l, i) => `<div class="ctx-layer"><span class="mono">${esc(l.k)}</span><span>${esc(l.v)}</span><b class="mono">${l.pct}%</b></div>`).join("")}
-      <p class="ctx-arrow mono">↓ model output</p>
-      <pre class="ctx-out mono">${esc(C.window.output)}</pre>
-      <p class="ctx-cap">${esc(C.window.caption)}</p>
-    </div>`;
-  const R = D.research;
-  $("#research").innerHTML = `
-    <div><p class="tagpill"><i></i>${esc(R.eyebrow)}</p><h3>“${esc(R.title)}”</h3></div>
-    <dl>${R.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
 
   /* ---------------- render: stack ---------------- */
   const allSkills = D.skills.filter((g) => !/soft|productivity/i.test(g.group)).flatMap((g) => g.items);
   const row = (list) => [...list, ...list].map((w) => `<span>${esc(w)}</span>`).join("");
   $("#mq1").innerHTML = row(allSkills.filter((_, i) => i % 2 === 0));
   $("#mq2").innerHTML = row(allSkills.filter((_, i) => i % 2));
-  $("#skills").innerHTML = D.skills
-    .map((g) => `<div class="stack-row reveal"><h3>${esc(g.group)}</h3><ul>${g.items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>`)
-    .join("");
-
   /* ---------------- render: projects rail ---------------- */
-  const matches = (p, k) => k === "all" || p.kind === k || (k === "ai" && p.tags.some((t) => /llama|groq|ocr|mcp|ai agents/i.test(t)));
-  const kindLabel = (k) => D.projectFilters.find((f) => f.id === k)?.label || "";
   $("#project-filters").innerHTML = D.projectFilters
     .map((f, i) => `<button class="chip" aria-pressed="${!i}" data-f="${f.id}">${esc(f.label)}<sup>${D.projects.filter((p) => matches(p, f.id)).length}</sup></button>`)
     .join("");
   const rail = $("#projects");
-  const HUES = ["coral", "sky", "pink", "mint", "amber"];
-  const hue = (i) => HUES[i % HUES.length];
-  const shot = (p) => `assets/shots/${slug(p.name)}.webp`;
-  const mono = (p) => esc(p.name.replace(/[^A-Z0-9]/g, ""));
-  rail.innerHTML = D.projects
-    .map((p, i) => {
-      const pts = p.points ? `<details class="more"><summary>How it works</summary><ul class="pts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : "";
-      return `<article class="card" style="--a:var(--${hue(i)})">
-        ${p.live || p.shot ? `<a class="shot" href="${esc(p.live || p.code)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${shot(p)}" alt="" width="880" height="550" loading="lazy" /></a>` : `<div class="shot" aria-hidden="true"><b>${mono(p)}</b></div>`}
-        <div class="card-body">
-          <div class="card-top mono"><span>${[p.year, kindLabel(p.kind)].filter(Boolean).map(esc).join(" / ")}</span>${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}</div>
-          <h3>${esc(p.name)}</h3>
-          <p class="blurb">${esc(p.blurb)}</p>
-          ${pts}
-          <div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-          <div class="links">${p.live ? `<a class="btn btn-solid" href="${esc(p.live)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} live site">Live site</a>` : ""}${p.code && p.kind !== "client" ? `<a class="btn btn-ghost" href="${esc(p.code)}" target="_blank" rel="noopener" aria-label="${esc(p.name)} source code">Code</a>` : ""}</div>
-        </div>
-      </article>`;
-    })
-    .join("");
   const cards = $$(".card", rail);
   const film = $("#rail-index"), details = $$(".more", rail);
   film.innerHTML = D.projects
@@ -208,51 +125,10 @@
     syncRail();
   });
 
-  /* ---------------- render: open source ---------------- */
-  $("#oss-note").textContent = `${merged} pull requests merged into ${D.openSource.length} projects maintained by other people.`;
-  $("#oss-list").innerHTML = D.openSource
-    .map((r) => {
-      const [owner, name] = r.repo.split("/");
-      const url = "https://github.com/" + r.repo;
-      return `<article class="oss-card spot reveal">
-        <div class="oss-top"><span class="mono">${esc(owner)}</span><b>${r.prs.length}<small>merged</small></b></div>
-        <h3><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name).replace(/([a-z])([A-Z])/g, "$1<wbr>$2")}</a></h3>
-        <p>${esc(r.about)}</p>
-        <details>
-          <summary>${r.prs.length > 1 ? "Show pull requests" : "Show pull request"}<span class="sr-only"> for ${esc(name)}</span></summary>
-          <ul>${r.prs.map(([n, t]) => `<li><a href="${esc(url)}/pull/${n}" target="_blank" rel="noopener"><span class="mono">#${n}</span> ${esc(t)}</a></li>`).join("")}</ul>
-        </details>
-      </article>`;
-    })
-    .join("");
-
-  /* ---------------- render: journey ---------------- */
-  $("#timeline").innerHTML = D.experience
-    .map(
-      (j) => `<article class="root spot reveal${j.current ? " now" : ""}">
-      <div class="when mono"><span>${esc(j.date)}</span><span>${j.current ? `<i class="dot"></i>` : ""}${esc(j.span)}</span></div>
-      <h3>${esc(j.role)}</h3>
-      <p class="org">${esc(j.org)}</p>
-      <p class="place">${esc(j.place)}</p>
-      <ul>${j.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-    </article>`
-    )
-    .join("");
-  $("#education").innerHTML = D.education
-    .map((e) => `<div class="edu reveal"><div><h4>${esc(e.title)}</h4><p>${esc(e.where)}</p></div><div class="edu-r mono"><span>${esc(e.when)}</span><b>${esc(e.score)}</b></div></div>`)
-    .join("");
-  $("#languages").innerHTML = D.languages
-    .map((l) => `<div class="lang reveal"><b>${esc(l.name)}</b><span>${esc(l.level)}</span><div class="bar"><i style="--w:${l.pct}%"></i></div></div>`)
-    .join("");
-
   /* ---------------- render: certs ---------------- */
   const groups = ["All", ...new Set(D.certifications.map((c) => c.group))];
-  $("#cert-count").textContent = `${counts.certs} certificates`;
   $("#cert-filters").innerHTML = groups
     .map((g, i) => `<button class="chip" aria-pressed="${!i}" data-g="${esc(g)}">${esc(g)}<sup>${g === "All" ? counts.certs : D.certifications.filter((c) => c.group === g).length}</sup></button>`)
-    .join("");
-  $("#certs").innerHTML = D.certifications
-    .map((c) => `<div class="cert${c.top ? " top" : ""}" data-g="${esc(c.group)}"><div><h4>${esc(c.name)}</h4><p>${esc(c.org)}</p></div><span class="mono">${esc(c.meta)}</span></div>`)
     .join("");
   $("#cert-filters").addEventListener("click", (e) => {
     const b = e.target.closest(".chip");
@@ -261,14 +137,7 @@
     $$(".cert").forEach((c) => (c.hidden = b.dataset.g !== "All" && c.dataset.g !== b.dataset.g));
   });
 
-  /* ---------------- render: services ---------------- */
-  $("#services-list").innerHTML = D.services
-    .map((s) => `<button class="svc spot"><b>${esc(s.title)}</b><span>${esc(s.text)}</span></button>`)
-    .join("");
-
   /* ---------------- render: contact ---------------- */
-  $("#remote-line").textContent = P.remote + ".";
-  $("#copy-mail").innerHTML = `${esc(P.email)} <small>Copy</small>`;
   $("#copy-mail").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(P.email);
@@ -277,16 +146,6 @@
       location.href = "mailto:" + P.email;
     }
   });
-  const links = [
-    ["Email", P.email, "mailto:" + P.email],
-    ["Phone", P.phone, "tel:+" + P.phoneRaw],
-    ["WhatsApp", "Chat directly", "https://wa.me/" + P.phoneRaw],
-    ...P.socials.map((s) => [s.label, s.handle, s.url]),
-    ["Résumé", "View PDF", P.resume],
-  ];
-  $("#contact-links").innerHTML = links
-    .map(([k, v, h]) => `<a href="${esc(h)}" ${/^https?:/.test(h) || k === "Résumé" ? 'target="_blank" rel="noopener"' : ""}><span>${esc(k)}</span><b>${esc(v)}</b></a>`)
-    .join("");
   const F = { sender: $("#f-name"), email: $("#f-email"), message: $("#f-msg") };
   const payload = () => {
     const cut = (s) => { const t = s.replace(/\s+/g, " ").trim(); return t.length > 60 ? t.slice(0, 60) + "…" : t; };
@@ -297,6 +156,7 @@
   $("#services-list").addEventListener("click", (e) => {
     const s = e.target.closest(".svc");
     if (!s) return;
+    e.preventDefault();
     F.message.value = `Hi Akshaj, I'm interested in: ${s.querySelector("b").textContent}.\n\n`;
     payload();
     $("#contact-form").scrollIntoView({ behavior: "smooth", block: "center" });

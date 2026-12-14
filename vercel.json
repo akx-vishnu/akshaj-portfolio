@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "node build.js",
+  "outputDirectory": "dist",
   "redirects": [
+    {
+      "source": "/Resume - Akshaj V Nair.pdf",
+      "destination": "/Akshaj-V-Nair-Resume.pdf",
+      "permanent": true
+    },
     {
       "source": "/",
       "has": [{ "type": "host", "value": "akshajvnair-dev.vercel.app" }],

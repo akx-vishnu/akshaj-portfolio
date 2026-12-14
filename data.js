@@ -1,6 +1,6 @@
 /* =========================================================
    ALL PORTFOLIO CONTENT LIVES HERE.
-   Edit this file to update the site, no build step needed.
+   Edit this file to update the site; the deploy does the rest (build.js).
    ========================================================= */
 window.PORTFOLIO = {
   profile: {
@@ -27,7 +27,7 @@ window.PORTFOLIO = {
     email: "akshajvnair.dev@gmail.com",
     phone: "+91 9496202179",
     phoneRaw: "919496202179",
-    resume: "Resume - Akshaj V Nair.pdf",
+    resume: "Akshaj-V-Nair-Resume.pdf",
     socials: [
       { label: "GitHub", handle: "akx-vishnu", url: "https://github.com/akx-vishnu" },
       { label: "LinkedIn", handle: "akx-vishnu", url: "https://in.linkedin.com/in/akx-vishnu" },

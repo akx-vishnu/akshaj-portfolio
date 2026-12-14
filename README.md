@@ -19,8 +19,8 @@
 My personal portfolio: projects, experience, open source contributions, certifications and research, on a single fast page.
 
 - Scroll driven hero written in raw WebGL: a chrome monogram that breaks into particles and reassembles
-- Plain HTML, CSS and JavaScript, with no framework, no dependencies and no build step
-- All content lives in one file, [`data.js`](data.js)
+- Plain HTML, CSS and JavaScript, with no framework and no dependencies
+- All content lives in one file, [`data.js`](data.js), and is written into the page at deploy time, so it reads fine without JavaScript
 - Dark and light themes, with reduced motion support
 
 ## Run locally
@@ -28,7 +28,8 @@ My personal portfolio: projects, experience, open source contributions, certific
 ```bash
 git clone https://github.com/akx-vishnu/akshaj-portfolio.git
 cd akshaj-portfolio
-npx serve .
+node build.js
+npx serve dist
 ```
 
 ## Structure
@@ -37,7 +38,9 @@ npx serve .
 |---|---|
 | [`index.html`](index.html) | Page markup and meta tags |
 | [`data.js`](data.js) | All site content |
-| [`main.js`](main.js) | Rendering and interactions |
+| [`render.js`](render.js) | Turns the content into HTML |
+| [`build.js`](build.js) | Builds `dist/`: full page, structured data, sitemap, `llms.txt` |
+| [`main.js`](main.js) | Interactions |
 | [`scene.js`](scene.js) | WebGL hero scene |
 | [`styles.css`](styles.css) | Layout and themes |
 | `assets/` | Images and project screenshots |
