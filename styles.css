@@ -294,7 +294,7 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .oss-strip p:nth-child(2n) { --a: var(--sky); } .oss-strip p:nth-child(3n) { --a: var(--pink); } .oss-strip p:nth-child(4n) { --a: var(--amber); }
 .oss-strip b { font-size: 1.25rem; font-weight: 800; color: var(--a); font-variant-numeric: tabular-nums; } .oss-strip span { color: var(--fg-2); font-size: 0.88rem; }
 .oss-strip .btn { min-height: 40px; }
-.oss-show { display: grid; grid-template-columns: minmax(280px, 0.85fr) 1.3fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.oss-show { display: grid; grid-template-columns: 1.3fr minmax(280px, 0.85fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
 .oss-tabs { display: grid; gap: 4px; align-content: start; }
 .oss-tabs > :nth-child(5n + 1), .oss-panel:nth-of-type(5n + 1) { --a: var(--coral); } .oss-tabs > :nth-child(5n + 2), .oss-panel:nth-of-type(5n + 2) { --a: var(--sky); } .oss-tabs > :nth-child(5n + 3), .oss-panel:nth-of-type(5n + 3) { --a: var(--pink); } .oss-tabs > :nth-child(5n + 4), .oss-panel:nth-of-type(5n + 4) { --a: var(--mint); } .oss-tabs > :nth-child(5n), .oss-panel:nth-of-type(5n) { --a: var(--amber); }
 .oss-tab { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; gap: 14px; width: 100%; padding: 13px 16px; border-radius: 14px; text-align: left; color: var(--fg-2); border: 1px solid transparent; transition: background 0.3s, color 0.3s, border-color 0.3s; }
@@ -308,7 +308,7 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .oss-tab:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
 .oss-tab.folded { display: none; }
 .oss-tabs .oss-more { justify-self: start; margin-top: 8px; }
-.oss-stage { position: relative; display: grid; padding-bottom: 34px; }
+.oss-stage { position: relative; display: grid; padding-bottom: 34px; order: -1; }
 .oss-glow { position: absolute; inset: -12% -10% 4%; z-index: -1; filter: blur(70px); opacity: 0.85; pointer-events: none; background: radial-gradient(40% 45% at 22% 30%, var(--g1, var(--sky)), transparent 70%), radial-gradient(38% 42% at 80% 22%, var(--g2, var(--coral)), transparent 70%), radial-gradient(45% 40% at 70% 85%, var(--g3, var(--amber)), transparent 70%); transition: --g1 0.8s, --g2 0.8s, --g3 0.8s; animation: oss-drift 14s ease-in-out infinite alternate; }
 @property --g1 { syntax: "<color>"; inherits: true; initial-value: #43b8ff; }
 @property --g2 { syntax: "<color>"; inherits: true; initial-value: #ff6f43; }
