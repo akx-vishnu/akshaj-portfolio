@@ -125,25 +125,48 @@
     syncRail();
   });
 
-  /* ---------------- open source: show the top projects, fold the rest ---------------- */
-  const ossRows = $$(".oss-row"), OSS_SHOWN = 6;
-  if (ossRows.length > OSS_SHOWN + 1) {
-    const rest = ossRows.slice(OSS_SHOWN);
-    rest.forEach((r) => r.classList.add("folded"));
+  /* ---------------- open source: fold after six cards, tilt on hover, full list in a sheet ---------------- */
+  const ossCards = $$(".oss-card"), OSS_SHOWN = 6;
+  if (ossCards.length > OSS_SHOWN + 1) {
+    const rest = ossCards.slice(OSS_SHOWN);
+    rest.forEach((c) => c.classList.add("folded"));
     const more = document.createElement("button");
     more.className = "btn btn-ghost oss-more";
-    const label = (open) => (more.textContent = open ? "Show fewer projects" : `Show ${rest.length} more projects`);
+    const label = (open) => (more.textContent = open ? "Show fewer projects" : `Show all ${ossCards.length} projects`);
     label(false);
     more.setAttribute("aria-expanded", "false");
     more.addEventListener("click", () => {
       const open = more.getAttribute("aria-expanded") !== "true";
-      rest.forEach((r) => r.classList.toggle("folded", !open));
+      rest.forEach((c, k) => { c.classList.toggle("folded", !open); if (open) { c.style.setProperty("--rd", k * 70 + "ms"); c.classList.remove("in"); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("in"))); } });
       more.setAttribute("aria-expanded", open);
       label(open);
       if (!open) $("#oss").scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
     });
     $(".oss").append(more);
   }
+  if (fine && !reduced) ossCards.forEach((c) => {
+    c.addEventListener("pointermove", (e) => {
+      const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
+      const k = c.classList.contains("lead") ? 3 : 6;
+      c.classList.add("tilt");
+      c.style.setProperty("--ry", (x * k).toFixed(2) + "deg");
+      c.style.setProperty("--rx", (-y * k).toFixed(2) + "deg");
+    });
+    c.addEventListener("pointerleave", () => { c.classList.remove("tilt"); c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+  });
+  const sheet = document.createElement("dialog");
+  sheet.id = "oss-sheet";
+  sheet.setAttribute("aria-label", "Pull requests");
+  document.body.append(sheet);
+  sheet.addEventListener("click", (e) => { if (e.target === sheet || e.target.closest(".sheet-close")) sheet.close(); });
+  $$(".oss-all summary").forEach((s) => s.addEventListener("click", (e) => {
+    if (!sheet.showModal) return; // very old browsers keep the inline list
+    e.preventDefault();
+    const c = s.closest(".oss-card");
+    sheet.style.setProperty("--a", getComputedStyle(c).getPropertyValue("--a"));
+    sheet.innerHTML = `<div class="sheet-head">${c.querySelector(".oss-top img").outerHTML}<h3>${c.querySelector("h3 a").innerHTML}<span>${c.querySelector(".oss-top b").firstChild.textContent} merged pull requests</span></h3><button class="icon-btn sheet-close" aria-label="Close">✕</button></div><ul class="sheet-list">${c.querySelector(".oss-all ul").innerHTML}</ul>`;
+    sheet.showModal();
+  }));
 
   /* ---------------- render: certs ---------------- */
   const groups = ["All", ...new Set(D.certifications.map((c) => c.group))];

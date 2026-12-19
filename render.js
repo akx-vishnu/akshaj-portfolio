@@ -100,24 +100,27 @@ window.RENDER = (D) => {
   const repos = [...D.openSource].sort((a, b) => b.prs.length - a.prs.length);
   const top = repos[0].prs.length;
   const search = "https://github.com/pulls?q=" + encodeURIComponent(`is:pr is:merged author:${P.handle} -user:${P.handle}`);
-  html["#oss-list"] = `<aside class="oss-sum reveal">
-      <p class="oss-big"><b>${merged}</b> <span>pull requests merged by maintainers of <b>${D.openSource.length}</b> projects</span></p>
-      <ul class="oss-kinds">${kinds.map((k) => `<li><span>${k}</span> <b class="mono">${byKind[k]}</b> <i style="--w:${Math.round((byKind[k] / merged) * 100)}%"></i></li>`).join("")}</ul>
-      <a class="btn btn-ghost" href="${esc(search)}" target="_blank" rel="noopener">All merged PRs on GitHub ↗</a>
-    </aside>
-    <ol class="oss-rows">${repos
-      .map((r) => {
+  html["#oss-list"] = `<div class="oss-strip reveal">
+      <p><b>${merged}</b> <span>merged PRs</span></p>
+      <p><b>${D.openSource.length}</b> <span>projects</span></p>
+      ${kinds.map((k) => `<p><b>${byKind[k]}</b> <span>${k.toLowerCase()}</span></p>`).join("")}
+      <a class="btn btn-ghost" href="${esc(search)}" target="_blank" rel="noopener">See them on GitHub ↗</a>
+    </div>
+    <div class="oss-grid">${repos
+      .map((r, i) => {
         const [owner, name] = r.repo.split("/");
         const url = "https://github.com/" + r.repo;
-        return `<li class="oss-row">
-        <details>
-          <summary><b class="oss-n" style="--w:${Math.max(6, Math.round((r.prs.length / top) * 100))}%">${r.prs.length}</b> <span class="oss-name"><span class="mono">${esc(owner)} /</span> <strong>${esc(name).replace(/([a-z])([A-Z])/g, "$1<wbr>$2")}</strong></span> <span class="oss-about">${esc(r.about)}</span></summary>
-          <ul>${r.prs.map(([n, t]) => `<li><a href="${esc(url)}/pull/${n}" target="_blank" rel="noopener"><span class="mono">#${n}</span> ${esc(t)}</a></li>`).join("")}</ul>
-          <a class="oss-repo mono" href="${esc(url)}" target="_blank" rel="noopener">Open ${esc(r.repo)} ↗</a>
-        </details>
-      </li>`;
+        const pr = ([n, t]) => `<li><a href="${esc(url)}/pull/${n}" target="_blank" rel="noopener"><span class="t"><span class="mono">#${n}</span> ${esc(t)}</span></a></li>`;
+        const peek = r.prs.slice(0, i ? 2 : 6);
+        return `<article class="oss-card spot reveal${i ? "" : " lead"}">
+        <div class="oss-top"><img src="https://github.com/${esc(owner)}.png?size=96" alt="" width="44" height="44" loading="lazy" /> <span class="mono">${esc(owner)}</span> <b>${r.prs.length}<small>merged</small></b></div>
+        <h3><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name).replace(/([a-z])([A-Z])/g, "$1<wbr>$2")}</a></h3>
+        <p class="oss-about">${esc(r.about)}</p>
+        <ul class="oss-peek">${peek.map(pr).join("")}</ul>
+        ${r.prs.length > peek.length ? `<details class="oss-all"><summary>All ${r.prs.length} pull requests</summary><ul>${r.prs.map(pr).join("")}</ul></details>` : ""}
+      </article>`;
       })
-      .join("")}</ol>`;
+      .join("")}</div>`;
 
   html["#timeline"] = D.experience
     .map(

@@ -287,36 +287,64 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .film img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .film b { color: var(--on-a); font-weight: 800; font-size: 0.92rem; letter-spacing: -0.03em; }
 
-/* open source: a summary beside a ranked list that folds, so it stays short as merges grow */
-.oss { display: grid; grid-template-columns: minmax(260px, 0.8fr) 2fr; gap: clamp(18px, 3vw, 40px); align-items: start; }
-.oss-sum { position: sticky; top: 96px; padding: 28px; border-radius: var(--r); background: color-mix(in srgb, var(--a) var(--tint), var(--bg-2)); border: 1px solid color-mix(in srgb, var(--a) 30%, transparent); }
-.oss-big { display: grid; gap: 10px; }
-.oss-big > b { font-size: clamp(4rem, 8vw, 6.4rem); font-weight: 850; letter-spacing: -0.06em; line-height: 0.85; color: var(--a); font-variant-numeric: tabular-nums; }
-.oss-big span { color: var(--fg-2); font-size: 1.05rem; line-height: 1.4; } .oss-big span b { color: var(--fg); }
-.oss-kinds { margin: 24px 0; display: grid; gap: 12px; }
-.oss-kinds li { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; font-size: 0.92rem; }
-.oss-kinds b { color: var(--fg); font-size: 0.8rem; }
-.oss-kinds i { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: var(--line); position: relative; overflow: hidden; }
-.oss-kinds i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: inherit; background: var(--a); }
-.oss-sum .btn { width: 100%; justify-content: center; }
-.oss-rows { display: grid; gap: 10px; list-style: none; padding: 0; }
-.oss-row { border: 1px solid var(--line); border-radius: 16px; background: var(--bg-2); transition: border-color 0.25s; }
-.oss-row:hover, .oss-row:has(details[open]) { border-color: color-mix(in srgb, var(--a) 55%, transparent); }
-.oss-row summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 64px 1fr; grid-template-areas: "n name" "n about"; gap: 2px 16px; align-items: center; padding: 16px 52px 16px 16px; position: relative; }
-.oss-row summary::-webkit-details-marker { display: none; }
-.oss-row summary::after { content: "+"; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); font-size: 1.3rem; color: var(--fg-3); transition: transform 0.3s var(--ease); }
-.oss-row details[open] summary::after { transform: translateY(-50%) rotate(45deg); color: var(--a); }
-.oss-n { grid-area: n; align-self: stretch; display: grid; place-items: center; border-radius: 12px; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--a); background: linear-gradient(to top, color-mix(in srgb, var(--a) 26%, transparent) var(--w), color-mix(in srgb, var(--a) 8%, transparent) 0); }
-.oss-name { grid-area: name; min-width: 0; overflow-wrap: anywhere; } .oss-name .mono { color: var(--fg-3); } .oss-name strong { font-size: 1.08rem; font-weight: 700; }
-.oss-about { grid-area: about; color: var(--fg-2); font-size: 0.9rem; }
-.oss-row ul { margin: 0 16px; border-top: 1px solid var(--line); max-height: 340px; overflow-y: auto; overscroll-behavior: contain; }
-.oss-row li a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; color: var(--fg-2); overflow-wrap: anywhere; }
-.oss-row li a:hover { color: var(--fg); } .oss-row li .mono { color: var(--a); margin-right: 4px; }
-.oss-repo { display: inline-block; margin: 12px 16px 16px; color: var(--fg-2); text-decoration: underline; text-underline-offset: 4px; }
-.oss-more { justify-self: start; grid-column: 2; }
-.oss-row.folded { display: none; }
-@media (max-width: 900px) { .oss { grid-template-columns: minmax(0, 1fr); } .oss-more { grid-column: auto; } .oss-sum { position: static; } .oss-kinds { grid-template-columns: 1fr 1fr; gap: 12px 18px; } }
-@media (max-width: 520px) { .oss-row summary { grid-template-columns: 52px 1fr; padding: 14px 44px 14px 12px; gap: 2px 12px; } .oss-n { font-size: 1.4rem; } .oss-about { display: none; } .oss-row details[open] .oss-about { display: block; } }
+/* open source: a stat strip over cards that tilt and glow; the top project gets a feature card */
+.oss { display: grid; gap: 18px; }
+.oss-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; border-radius: 99px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg-2) 80%, transparent); backdrop-filter: blur(10px); justify-self: center; }
+.oss-strip p { display: flex; align-items: baseline; gap: 6px; padding: 8px 16px; border-radius: 99px; background: color-mix(in srgb, var(--a) 12%, transparent); }
+.oss-strip p:nth-child(2n) { --a: var(--sky); } .oss-strip p:nth-child(3n) { --a: var(--pink); } .oss-strip p:nth-child(4n) { --a: var(--amber); }
+.oss-strip b { font-size: 1.25rem; font-weight: 800; color: var(--a); font-variant-numeric: tabular-nums; } .oss-strip span { color: var(--fg-2); font-size: 0.88rem; }
+.oss-strip .btn { min-height: 40px; }
+.oss-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; perspective: 1200px; }
+.oss-grid > :nth-child(5n + 1) { --a: var(--coral); } .oss-grid > :nth-child(5n + 2) { --a: var(--sky); } .oss-grid > :nth-child(5n + 3) { --a: var(--pink); } .oss-grid > :nth-child(5n + 4) { --a: var(--mint); } .oss-grid > :nth-child(5n) { --a: var(--amber); }
+.oss-card { --rx: 0deg; --ry: 0deg; position: relative; padding: 24px; min-width: 0; display: flex; flex-direction: column; border-radius: var(--r); background: linear-gradient(160deg, color-mix(in srgb, var(--a) 16%, var(--bg-2)), var(--bg-2) 60%); border: 1px solid color-mix(in srgb, var(--a) 28%, transparent); transform: rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; transition: transform 0.4s var(--ease), border-color 0.3s, box-shadow 0.4s; }
+.oss-card.reveal { transition: opacity 0.7s var(--ease) var(--rd, 0ms), transform 0.7s var(--ease) var(--rd, 0ms), filter 0.7s var(--ease) var(--rd, 0ms), border-color 0.3s, box-shadow 0.4s; }
+.oss-card.reveal.in { transform: rotateX(var(--rx)) rotateY(var(--ry)); }
+.oss-card:hover { border-color: var(--a); box-shadow: 0 28px 60px -28px color-mix(in srgb, var(--a) 70%, transparent); }
+.oss-card.tilt { transition: transform 0.08s linear, border-color 0.3s, box-shadow 0.4s; }
+.oss-card::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none; background: conic-gradient(from var(--spin, 0deg), transparent 0 70%, var(--a) 85%, transparent); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity 0.4s; }
+.oss-card:hover::before, .oss-card.lead::before { opacity: 1; animation: oss-spin 4s linear infinite; }
+@property --spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes oss-spin { to { --spin: 360deg; } }
+.oss-top { display: flex; align-items: center; gap: 10px; }
+.oss-top img { width: 44px; height: 44px; border-radius: 12px; background: var(--line); box-shadow: 0 0 0 2px color-mix(in srgb, var(--a) 40%, transparent); }
+.oss-top > span { color: var(--fg-3); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oss-top b { font-size: 2.4rem; font-weight: 850; letter-spacing: -0.05em; line-height: 0.9; color: var(--a); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.oss-top small { font-size: 0.74rem; font-weight: 550; letter-spacing: 0; color: var(--fg-3); margin-left: 4px; }
+.oss-card h3 { font-size: 1.3rem; margin: 16px 0 6px; overflow-wrap: anywhere; letter-spacing: -0.02em; }
+.oss-card h3 a::after { content: " ↗"; font-size: 0.8em; color: var(--fg-3); }
+.oss-card h3 a:hover { color: var(--a); }
+.oss-about { color: var(--fg-2); font-size: 0.93rem; }
+.oss-peek { margin-top: 16px; display: grid; gap: 8px; }
+.oss-peek a, .oss-all li a { display: block; padding: 10px 12px; border-radius: 12px; font-size: 0.85rem; line-height: 1.4; color: var(--fg-2); background: color-mix(in srgb, var(--fg) 5%, transparent); border: 1px solid var(--line); transition: color 0.2s, border-color 0.2s, transform 0.25s var(--ease); }
+.oss-peek .t { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.oss-peek a:hover, .oss-all li a:hover { color: var(--fg); border-color: color-mix(in srgb, var(--a) 60%, transparent); transform: translateX(3px); }
+.oss-peek .mono, .oss-all .mono { color: var(--a); margin-right: 3px; }
+.oss-all { margin-top: auto; padding-top: 14px; }
+.oss-all summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 650; color: var(--a); }
+.oss-all summary::-webkit-details-marker { display: none; }
+.oss-all summary::after { content: "→"; transition: transform 0.25s var(--ease); } .oss-all summary:hover::after { transform: translateX(4px); }
+.oss-all ul { margin-top: 10px; display: grid; gap: 8px; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; }
+.oss-card.lead { grid-column: span 2; grid-row: span 2; padding: clamp(26px, 3vw, 38px); background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--a) 26%, var(--bg-2)), var(--bg-2) 62%); }
+.oss-card.lead .oss-top b { font-size: clamp(4rem, 8vw, 6.5rem); }
+.oss-card.lead .oss-top img { width: 64px; height: 64px; border-radius: 16px; }
+.oss-card.lead h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.oss-card.lead .oss-peek { grid-template-columns: 1fr 1fr; }
+.oss-card.folded { display: none; }
+.oss-more { justify-self: center; }
+/* full PR list opens in a sheet */
+#oss-sheet { margin: auto; width: min(640px, calc(100vw - 24px)); max-height: min(80vh, 720px); padding: 0; border: 1px solid color-mix(in srgb, var(--a) 40%, var(--line)); border-radius: 24px; background: var(--bg-2); color: var(--fg); box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.6); }
+#oss-sheet::backdrop { background: rgba(5, 5, 8, 0.62); backdrop-filter: blur(6px); }
+#oss-sheet[open] { animation: sheet-in 0.35s var(--ease); }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(24px) scale(0.98); } }
+.sheet-head { position: sticky; top: 0; display: flex; align-items: center; gap: 12px; padding: 20px 22px; background: var(--bg-2); border-bottom: 1px solid var(--line); }
+.sheet-head img { width: 40px; height: 40px; border-radius: 10px; }
+.sheet-head h3 { flex: 1; font-size: 1.15rem; overflow-wrap: anywhere; } .sheet-head h3 span { display: block; color: var(--fg-3); font-size: 0.82rem; font-weight: 500; }
+.sheet-list { padding: 16px 22px 24px; display: grid; gap: 8px; }
+.sheet-list a { display: block; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); color: var(--fg-2); font-size: 0.9rem; } .sheet-list a:hover { color: var(--fg); border-color: var(--a); }
+.sheet-list .mono { color: var(--a); margin-right: 4px; }
+@media (max-width: 1120px) { .oss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .oss-card.lead { grid-row: auto; } }
+@media (max-width: 680px) { .oss-grid { grid-template-columns: minmax(0, 1fr); } .oss-card.lead { grid-column: auto; } .oss-card.lead .oss-peek { grid-template-columns: 1fr; } .oss-card.lead .oss-top b { font-size: 3.6rem; } .oss-card.lead .oss-peek li:nth-child(n + 4) { display: none; } .oss-strip { border-radius: 22px; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .oss-card::before { animation: none !important; } .oss-card { transform: none !important; } }
 
 /* journey */
 .roots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px 20px; position: relative; }
