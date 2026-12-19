@@ -28,6 +28,7 @@ window.PORTFOLIO = {
     phone: "+91 9496202179",
     phoneRaw: "919496202179",
     resume: "Akshaj-V-Nair-Resume.pdf",
+    analytics: "G-X17E6ZNE76", // Google Analytics measurement ID (G-…); build.js adds the tag to every page
     socials: [
       { label: "GitHub", handle: "akx-vishnu", url: "https://github.com/akx-vishnu" },
       { label: "LinkedIn", handle: "akx-vishnu", url: "https://in.linkedin.com/in/akx-vishnu" },

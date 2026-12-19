@@ -74,6 +74,17 @@ put('<span id="year"></span>', `<span id="year">${today.slice(0, 4)}</span>`);
 put("</head>", `  <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>\n</head>`);
 fs.writeFileSync(path.join(OUT, "index.html"), page);
 
+/* ---------- Google Analytics on every page ---------- */
+if (P.analytics) {
+  if (!/^G-[A-Z0-9]+$/.test(P.analytics)) throw new Error("build: profile.analytics must look like G-XXXXXXX");
+  const tag = `  <script async src="https://www.googletagmanager.com/gtag/js?id=${P.analytics}"></script>\n  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "${P.analytics}");</script>\n</head>`;
+  for (const f of ["index.html", "resume.html", "404.html"]) {
+    const file = path.join(OUT, f), html = fs.readFileSync(file, "utf8");
+    if (html.split("</head>").length !== 2) throw new Error(`build: expected one </head> in ${f}`);
+    fs.writeFileSync(file, html.replace("</head>", () => tag));
+  }
+}
+
 /* ---------- plain-text copies for AI tools ---------- */
 const list = (a) => a.map((x) => `- ${x}`).join("\n");
 const links = (p) => [p.live && `Live: ${p.live}`, codeUrl(p) && `Code: ${codeUrl(p)}`].filter(Boolean);
