@@ -77,7 +77,7 @@ window.RENDER = (D) => {
   html["#projects"] = D.projects
     .map((p, i) => {
       const pts = p.points ? `<details class="more" open><summary>How it works</summary><ul class="pts">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : "";
-      return `<article class="card" style="--a:var(--${hue(i)})">
+      return `<article class="card" id="project-${slug(p.name)}" style="--a:var(--${hue(i)})">
         ${p.live || p.shot ? `<a class="shot" href="${esc(p.live || p.code)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${shot(p)}" alt="${esc(p.name)} screenshot" width="880" height="550" loading="lazy" /></a>` : `<div class="shot" aria-hidden="true"><b>${mono(p)}</b></div>`}
         <div class="card-body">
           <div class="card-top mono"><span>${[p.year, kindLabel(p.kind)].filter(Boolean).map(esc).join(" / ")}</span> ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}</div>
@@ -91,21 +91,33 @@ window.RENDER = (D) => {
     })
     .join("");
   html["#oss-note"] = esc(`${merged} pull requests merged into ${D.openSource.length} projects maintained by other people.`);
-  html["#oss-list"] = D.openSource
-    .map((r) => {
-      const [owner, name] = r.repo.split("/");
-      const url = "https://github.com/" + r.repo;
-      return `<article class="oss-card spot reveal">
-        <div class="oss-top"><span class="mono">${esc(owner)}</span> <b>${r.prs.length}<small>merged</small></b></div>
-        <h3><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name).replace(/([a-z])([A-Z])/g, "$1<wbr>$2")}</a></h3>
-        <p>${esc(r.about)}</p>
+  // merged PRs grouped by kind, read from conventional-commit style titles
+  const KINDS = [["Fixes", /^fix/i], ["Features", /^(feat|add)\b/i], ["Tests", /^test/i], ["Docs", /^(docs|document|explain)\b/i]];
+  const kindOf = (t) => (KINDS.find(([, re]) => re.test(t.replace(/^\[[^\]]*\]\s*/, "").replace(/^[^A-Za-z]+/, ""))) || ["Upkeep"])[0];
+  const byKind = {};
+  D.openSource.forEach((r) => r.prs.forEach(([, t]) => (byKind[kindOf(t)] = (byKind[kindOf(t)] || 0) + 1)));
+  const kinds = [...KINDS.map(([k]) => k), "Upkeep"].filter((k) => byKind[k]);
+  const repos = [...D.openSource].sort((a, b) => b.prs.length - a.prs.length);
+  const top = repos[0].prs.length;
+  const search = "https://github.com/pulls?q=" + encodeURIComponent(`is:pr is:merged author:${P.handle} -user:${P.handle}`);
+  html["#oss-list"] = `<aside class="oss-sum reveal">
+      <p class="oss-big"><b>${merged}</b> <span>pull requests merged by maintainers of <b>${D.openSource.length}</b> projects</span></p>
+      <ul class="oss-kinds">${kinds.map((k) => `<li><span>${k}</span> <b class="mono">${byKind[k]}</b> <i style="--w:${Math.round((byKind[k] / merged) * 100)}%"></i></li>`).join("")}</ul>
+      <a class="btn btn-ghost" href="${esc(search)}" target="_blank" rel="noopener">All merged PRs on GitHub ↗</a>
+    </aside>
+    <ol class="oss-rows">${repos
+      .map((r) => {
+        const [owner, name] = r.repo.split("/");
+        const url = "https://github.com/" + r.repo;
+        return `<li class="oss-row">
         <details>
-          <summary>${r.prs.length > 1 ? "Show pull requests" : "Show pull request"}<span class="sr-only"> for ${esc(name)}</span></summary>
+          <summary><b class="oss-n" style="--w:${Math.max(6, Math.round((r.prs.length / top) * 100))}%">${r.prs.length}</b> <span class="oss-name"><span class="mono">${esc(owner)} /</span> <strong>${esc(name).replace(/([a-z])([A-Z])/g, "$1<wbr>$2")}</strong></span> <span class="oss-about">${esc(r.about)}</span></summary>
           <ul>${r.prs.map(([n, t]) => `<li><a href="${esc(url)}/pull/${n}" target="_blank" rel="noopener"><span class="mono">#${n}</span> ${esc(t)}</a></li>`).join("")}</ul>
+          <a class="oss-repo mono" href="${esc(url)}" target="_blank" rel="noopener">Open ${esc(r.repo)} ↗</a>
         </details>
-      </article>`;
-    })
-    .join("");
+      </li>`;
+      })
+      .join("")}</ol>`;
 
   html["#timeline"] = D.experience
     .map(

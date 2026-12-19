@@ -125,6 +125,26 @@
     syncRail();
   });
 
+  /* ---------------- open source: show the top projects, fold the rest ---------------- */
+  const ossRows = $$(".oss-row"), OSS_SHOWN = 6;
+  if (ossRows.length > OSS_SHOWN + 1) {
+    const rest = ossRows.slice(OSS_SHOWN);
+    rest.forEach((r) => r.classList.add("folded"));
+    const more = document.createElement("button");
+    more.className = "btn btn-ghost oss-more";
+    const label = (open) => (more.textContent = open ? "Show fewer projects" : `Show ${rest.length} more projects`);
+    label(false);
+    more.setAttribute("aria-expanded", "false");
+    more.addEventListener("click", () => {
+      const open = more.getAttribute("aria-expanded") !== "true";
+      rest.forEach((r) => r.classList.toggle("folded", !open));
+      more.setAttribute("aria-expanded", open);
+      label(open);
+      if (!open) $("#oss").scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
+    });
+    $(".oss").append(more);
+  }
+
   /* ---------------- render: certs ---------------- */
   const groups = ["All", ...new Set(D.certifications.map((c) => c.group))];
   $("#cert-filters").innerHTML = groups

@@ -47,7 +47,7 @@ const graph = {
       itemListElement: D.projects.map((p, i) => ({
         "@type": "ListItem", position: i + 1,
         item: {
-          "@type": "CreativeWork", name: p.name, description: p.blurb, url: p.live || codeUrl(p) || undefined,
+          "@type": "CreativeWork", name: p.name, description: p.blurb, url: p.live || codeUrl(p) || SITE + "#project-" + p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
           image: p.live || p.shot ? abs(shot(p)) : undefined, keywords: p.tags.join(", "), creator: ref,
         },
       })),
