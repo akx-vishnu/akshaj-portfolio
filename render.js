@@ -111,7 +111,7 @@ window.RENDER = (D) => {
       <div class="oss-tabs" role="tablist" aria-label="Projects I contributed to">${repos
         .map((r, i) => {
           const [owner, name] = r.repo.split("/");
-          return `<button class="oss-tab${i ? "" : " on"}" role="tab" id="oss-tab-${i}" aria-controls="oss-panel-${i}" aria-selected="${!i}" data-i="${i}"><img src="https://github.com/${esc(owner)}.png?size=64" alt="" width="32" height="32" loading="lazy" /> <span><span class="mono">${esc(owner)} /</span> <b>${esc(name)}</b></span> <i>${r.prs.length}</i></button>`;
+          return `<button class="oss-tab${i ? "" : " on"}" role="tab" id="oss-tab-${i}" aria-controls="oss-panel-${i}" aria-selected="${!i}" data-i="${i}"><img src="https://github.com/${esc(owner)}.png?size=96" alt="" width="32" height="32" loading="lazy" /> <span><span class="mono">${esc(owner)} /</span> <b>${esc(name)}</b></span> <i>${r.prs.length}</i></button>`;
         })
         .join("")}</div>
       <div class="oss-stage">
@@ -121,11 +121,11 @@ window.RENDER = (D) => {
             const [owner, name] = r.repo.split("/");
             const url = "https://github.com/" + r.repo;
             return `<article class="oss-panel${i ? "" : " on"}" role="tabpanel" id="oss-panel-${i}" aria-labelledby="oss-tab-${i}">
-          <img class="oss-bg" src="https://github.com/${esc(owner)}.png?size=240" alt="" width="240" height="240" loading="lazy" aria-hidden="true" />
+          <img class="oss-bg" src="https://github.com/${esc(owner)}.png?size=96" alt="" width="240" height="240" loading="lazy" aria-hidden="true" />
           <div class="oss-win mono"><span><i></i><i></i><i></i></span> ${esc(r.repo)} · merged pull requests</div>
           <div class="oss-head"><b>${r.prs.length}</b> <span>${r.prs.length > 1 ? "pull requests merged" : "pull request merged"} into <a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></span></div>
           <ol class="oss-prs">${r.prs.map(([n, t]) => `<li class="k-${kindClass(t)}"><a href="${esc(url)}/pull/${n}" target="_blank" rel="noopener"><span class="mono">#${n}</span> ${esc(t)}</a></li>`).join("")}</ol>
-          <div class="oss-cap"><img src="https://github.com/${esc(owner)}.png?size=80" alt="${esc(owner)} on GitHub" width="40" height="40" loading="lazy" /> <div><b>${esc(name)}</b> <span>${esc(r.about)}</span></div> <a class="oss-go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Open ${esc(r.repo)} on GitHub">↗</a></div>
+          <div class="oss-cap"><img src="https://github.com/${esc(owner)}.png?size=96" alt="${esc(owner)} on GitHub" width="40" height="40" loading="lazy" /> <div><b>${esc(name)}</b> <span>${esc(r.about)}</span></div> <a class="oss-go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Open ${esc(r.repo)} on GitHub">↗</a></div>
         </article>`;
           })
           .join("")}

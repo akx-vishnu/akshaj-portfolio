@@ -74,10 +74,26 @@ put('<span id="year"></span>', `<span id="year">${today.slice(0, 4)}</span>`);
 put("</head>", `  <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, "\\u003c")}</script>\n</head>`);
 fs.writeFileSync(path.join(OUT, "index.html"), page);
 
+/* ---------- cache busting: styles.css?v=<hash> etc. ---------- */
+{
+  const crypto = require("crypto");
+  for (const f of ["index.html", "resume.html", "404.html"]) {
+    const file = path.join(OUT, f);
+    let html = fs.readFileSync(file, "utf8");
+    html = html.replace(/(href|src)="(\/?)(styles\.css|data\.js|render\.js|scene\.js|main\.js)"/g, (_, attr, slash, name) => {
+      const v = crypto.createHash("sha1").update(fs.readFileSync(path.join(OUT, name))).digest("hex").slice(0, 10);
+      return `${attr}="${slash}${name}?v=${v}"`;
+    });
+    fs.writeFileSync(file, html);
+  }
+}
+
 /* ---------- Google Analytics on every page ---------- */
 if (P.analytics) {
   if (!/^G-[A-Z0-9]+$/.test(P.analytics)) throw new Error("build: profile.analytics must look like G-XXXXXXX");
-  const tag = `  <script async src="https://www.googletagmanager.com/gtag/js?id=${P.analytics}"></script>\n  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "${P.analytics}");</script>\n</head>`;
+  // loaded after the page is ready, so it never slows the first view; visits are still counted
+  const tag = `  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag("js", new Date()); gtag("config", "${P.analytics}");
+  addEventListener("load", () => (window.requestIdleCallback || setTimeout)(() => { const s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=${P.analytics}"; document.head.append(s); }, { timeout: 3000 }));</script>\n</head>`;
   for (const f of ["index.html", "resume.html", "404.html"]) {
     const file = path.join(OUT, f), html = fs.readFileSync(file, "utf8");
     if (html.split("</head>").length !== 2) throw new Error(`build: expected one </head> in ${f}`);

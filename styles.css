@@ -235,6 +235,7 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .track span:nth-child(5n + 1) { --c: var(--coral); } .track span:nth-child(5n + 2) { --c: var(--sky); } .track span:nth-child(5n + 3) { --c: var(--pink); } .track span:nth-child(5n + 4) { --c: var(--mint); } .track span:nth-child(5n) { --c: var(--amber); }
 .marquee:hover .track { animation-play-state: paused; }
 @keyframes slide { to { transform: translateX(-50%); } }
+.asleep, .asleep * { animation-play-state: paused !important; }
 .stack { max-width: 1480px; margin: 0 auto; padding: 0 var(--pad); }
 .stack-row { display: grid; grid-template-columns: minmax(180px, 0.34fr) 1fr; gap: 20px; padding: 18px 0; border-top: 1px solid var(--line); align-items: baseline; }
 .stack-row:last-child { border-bottom: 1px solid var(--line); }
@@ -309,7 +310,7 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .oss-tab.folded { display: none; }
 .oss-tabs .oss-more { justify-self: start; margin-top: 8px; }
 .oss-stage { position: relative; display: grid; padding-bottom: 34px; order: -1; }
-.oss-glow { position: absolute; inset: -12% -10% 4%; z-index: -1; filter: blur(70px); opacity: 0.85; pointer-events: none; background: radial-gradient(40% 45% at 22% 30%, var(--g1, var(--sky)), transparent 70%), radial-gradient(38% 42% at 80% 22%, var(--g2, var(--coral)), transparent 70%), radial-gradient(45% 40% at 70% 85%, var(--g3, var(--amber)), transparent 70%); transition: --g1 0.8s, --g2 0.8s, --g3 0.8s; animation: oss-drift 14s ease-in-out infinite alternate; }
+.oss-glow { position: absolute; inset: -12% -10% 4%; z-index: -1; filter: blur(70px); opacity: 0.85; pointer-events: none; will-change: transform; background: radial-gradient(40% 45% at 22% 30%, var(--g1, var(--sky)), transparent 70%), radial-gradient(38% 42% at 80% 22%, var(--g2, var(--coral)), transparent 70%), radial-gradient(45% 40% at 70% 85%, var(--g3, var(--amber)), transparent 70%); transition: --g1 0.8s, --g2 0.8s, --g3 0.8s; animation: oss-drift 14s ease-in-out infinite alternate; }
 @property --g1 { syntax: "<color>"; inherits: true; initial-value: #43b8ff; }
 @property --g2 { syntax: "<color>"; inherits: true; initial-value: #ff6f43; }
 @property --g3 { syntax: "<color>"; inherits: true; initial-value: #ffc23d; }

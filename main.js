@@ -9,7 +9,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const { html, esc, merged, counts, matches, hue, shot, mono, C, R } = window.RENDER(D);
   // the deployed page already holds this content (see build.js); without a build it is filled in here
-  for (const [sel, h] of Object.entries(html)) { const el = $(sel); if (!el.innerHTML.trim()) el.innerHTML = h; }
+  for (const [sel, h] of Object.entries(html)) { const el = $(sel); if (!el.firstChild) el.innerHTML = h; }
   $("#resume-btn").href = P.resume;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
@@ -237,7 +237,12 @@
     $("#clock").textContent = `Kochi ${t} IST, ${mood}`;
   };
   tick();
-  setInterval(tick, 1000);
+  let clockT = 0;
+  new IntersectionObserver((es) => { clearInterval(clockT); if (es[0].isIntersecting) { tick(); clockT = setInterval(tick, 1000); } }).observe($("#term"));
+
+  /* ---------------- endless animations rest while they are off screen ---------------- */
+  const sleepers = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("asleep", !e.isIntersecting)), { rootMargin: "200px 0px" });
+  $$(".marquee, .pcard, .oss-stage, .roleline").forEach((el) => sleepers.observe(el));
 
   /* ---------------- typed roles ---------------- */
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -517,7 +522,7 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
       const t0 = performance.now();
       await new Promise((done) => {
         const step = (t) => {
-          const time = clamp((t - t0) / 1700), cap = loaded === 2 || t - t0 > 6000 ? 1 : 0.9;
+          const time = clamp((t - t0) / 1000), cap = loaded === 2 || t - t0 > 6000 ? 1 : 0.9;
           const p = skip ? 1 : Math.min(cap, 1 - Math.pow(1 - time, 2));
           $("#boot-pct").textContent = Math.round(p * 100);
           $("#boot-fill").style.transform = `scaleX(${p})`;
@@ -526,7 +531,7 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
         };
         requestAnimationFrame(step);
       });
-      if (!reduced) await Promise.race([ready, wait(800)]);
+      if (!reduced) await Promise.race([ready, wait(400)]);
       store.set("avn-booted", "1", sessionStorage);
       document.body.classList.remove("booting");
       bootEl.classList.add("done");
