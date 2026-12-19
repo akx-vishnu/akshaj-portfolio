@@ -100,27 +100,38 @@ window.RENDER = (D) => {
   const repos = [...D.openSource].sort((a, b) => b.prs.length - a.prs.length);
   const top = repos[0].prs.length;
   const search = "https://github.com/pulls?q=" + encodeURIComponent(`is:pr is:merged author:${P.handle} -user:${P.handle}`);
+  const kindClass = (t) => kindOf(t).toLowerCase();
   html["#oss-list"] = `<div class="oss-strip reveal">
       <p><b>${merged}</b> <span>merged PRs</span></p>
       <p><b>${D.openSource.length}</b> <span>projects</span></p>
       ${kinds.map((k) => `<p><b>${byKind[k]}</b> <span>${k.toLowerCase()}</span></p>`).join("")}
       <a class="btn btn-ghost" href="${esc(search)}" target="_blank" rel="noopener">See them on GitHub ↗</a>
     </div>
-    <div class="oss-grid">${repos
-      .map((r, i) => {
-        const [owner, name] = r.repo.split("/");
-        const url = "https://github.com/" + r.repo;
-        const pr = ([n, t]) => `<li><a href="${esc(url)}/pull/${n}" target="_blank" rel="noopener"><span class="t"><span class="mono">#${n}</span> ${esc(t)}</span></a></li>`;
-        const peek = r.prs.slice(0, i ? 2 : 6);
-        return `<article class="oss-card spot reveal${i ? "" : " lead"}">
-        <div class="oss-top"><img src="https://github.com/${esc(owner)}.png?size=96" alt="" width="44" height="44" loading="lazy" /> <span class="mono">${esc(owner)}</span> <b>${r.prs.length}<small>merged</small></b></div>
-        <h3><a href="${esc(url)}" target="_blank" rel="noopener">${esc(name).replace(/([a-z])([A-Z])/g, "$1<wbr>$2")}</a></h3>
-        <p class="oss-about">${esc(r.about)}</p>
-        <ul class="oss-peek">${peek.map(pr).join("")}</ul>
-        ${r.prs.length > peek.length ? `<details class="oss-all"><summary>All ${r.prs.length} pull requests</summary><ul>${r.prs.map(pr).join("")}</ul></details>` : ""}
-      </article>`;
-      })
-      .join("")}</div>`;
+    <div class="oss-show reveal">
+      <div class="oss-tabs" role="tablist" aria-label="Projects I contributed to">${repos
+        .map((r, i) => {
+          const [owner, name] = r.repo.split("/");
+          return `<button class="oss-tab${i ? "" : " on"}" role="tab" id="oss-tab-${i}" aria-controls="oss-panel-${i}" aria-selected="${!i}" data-i="${i}"><img src="https://github.com/${esc(owner)}.png?size=64" alt="" width="32" height="32" loading="lazy" /> <span><span class="mono">${esc(owner)} /</span> <b>${esc(name)}</b></span> <i>${r.prs.length}</i></button>`;
+        })
+        .join("")}</div>
+      <div class="oss-stage">
+        <div class="oss-glow" aria-hidden="true"></div>
+        ${repos
+          .map((r, i) => {
+            const [owner, name] = r.repo.split("/");
+            const url = "https://github.com/" + r.repo;
+            return `<article class="oss-panel${i ? "" : " on"}" role="tabpanel" id="oss-panel-${i}" aria-labelledby="oss-tab-${i}">
+          <img class="oss-bg" src="https://github.com/${esc(owner)}.png?size=240" alt="" width="240" height="240" loading="lazy" aria-hidden="true" />
+          <div class="oss-win mono"><span><i></i><i></i><i></i></span> ${esc(r.repo)} · merged pull requests</div>
+          <div class="oss-head"><b>${r.prs.length}</b> <span>${r.prs.length > 1 ? "pull requests merged" : "pull request merged"} into <a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></span></div>
+          <ol class="oss-prs">${r.prs.map(([n, t]) => `<li class="k-${kindClass(t)}"><a href="${esc(url)}/pull/${n}" target="_blank" rel="noopener"><span class="mono">#${n}</span> ${esc(t)}</a></li>`).join("")}</ol>
+          <div class="oss-cap"><img src="https://github.com/${esc(owner)}.png?size=80" alt="${esc(owner)} on GitHub" width="40" height="40" loading="lazy" /> <div><b>${esc(name)}</b> <span>${esc(r.about)}</span></div> <a class="oss-go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Open ${esc(r.repo)} on GitHub">↗</a></div>
+        </article>`;
+          })
+          .join("")}
+        <div class="oss-dots" aria-hidden="true">${repos.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>
+      </div>
+    </div>`;
 
   html["#timeline"] = D.experience
     .map(

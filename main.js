@@ -125,48 +125,65 @@
     syncRail();
   });
 
-  /* ---------------- open source: fold after six cards, tilt on hover, full list in a sheet ---------------- */
-  const ossCards = $$(".oss-card"), OSS_SHOWN = 6;
-  if (ossCards.length > OSS_SHOWN + 1) {
-    const rest = ossCards.slice(OSS_SHOWN);
-    rest.forEach((c) => c.classList.add("folded"));
-    const more = document.createElement("button");
-    more.className = "btn btn-ghost oss-more";
-    const label = (open) => (more.textContent = open ? "Show fewer projects" : `Show all ${ossCards.length} projects`);
-    label(false);
-    more.setAttribute("aria-expanded", "false");
-    more.addEventListener("click", () => {
-      const open = more.getAttribute("aria-expanded") !== "true";
-      rest.forEach((c, k) => { c.classList.toggle("folded", !open); if (open) { c.style.setProperty("--rd", k * 70 + "ms"); c.classList.remove("in"); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add("in"))); } });
-      more.setAttribute("aria-expanded", open);
-      label(open);
-      if (!open) $("#oss").scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
+  /* ---------------- open source: hover a project, its card takes the stage; cycles on its own when idle ---------------- */
+  const ossTabs = $$(".oss-tab"), ossPanels = $$(".oss-panel"), ossDots = $$(".oss-dots i"), ossGlow = $(".oss-glow");
+  const LAMPS = ["coral", "sky", "pink", "mint", "amber"];
+  let ossCur = 0, ossHold = false, ossT = 0;
+  const ossShow = (i) => {
+    ossCur = i;
+    ossTabs.forEach((t, k) => { t.classList.toggle("on", k === i); t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
+    ossPanels.forEach((p, k) => p.classList.toggle("on", k === i));
+    ossDots.forEach((d, k) => d.classList.toggle("on", k === i));
+    const css = (n) => getComputedStyle(root).getPropertyValue("--" + LAMPS[(i + n) % LAMPS.length]);
+    ossGlow.style.setProperty("--g1", css(0)); ossGlow.style.setProperty("--g2", css(1)); ossGlow.style.setProperty("--g3", css(4));
+  };
+  if (ossTabs.length) {
+    ossShow(0);
+    ossTabs.forEach((t, k) => {
+      t.addEventListener("mouseenter", () => fine && ossShow(k));
+      t.addEventListener("focus", () => ossShow(k));
+      t.addEventListener("click", () => { ossShow(k); if (!wide.matches) $(".oss-stage").scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "nearest" }); });
+      t.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        e.preventDefault();
+        const vis = ossTabs.filter((x) => !x.classList.contains("folded"));
+        vis[(vis.indexOf(t) + d + vis.length) % vis.length].focus();
+      });
     });
-    $(".oss").append(more);
+    const show = $(".oss-show");
+    show.addEventListener("mouseenter", () => (ossHold = true));
+    show.addEventListener("mouseleave", () => (ossHold = false));
+    show.addEventListener("focusin", () => (ossHold = true));
+    show.addEventListener("focusout", () => (ossHold = false));
+    // idle: step through the projects, like a slideshow, while the section is on screen
+    let ossVisible = false;
+    new IntersectionObserver((es) => (ossVisible = es[0].isIntersecting), { threshold: 0.35 }).observe(show);
+    if (!reduced) ossT = setInterval(() => {
+      if (ossHold || !ossVisible || document.hidden) return;
+      const vis = ossTabs.map((x, k) => k).filter((k) => !ossTabs[k].classList.contains("folded"));
+      ossShow(vis[(vis.indexOf(ossCur) + 1) % vis.length]);
+    }, 4200);
+    // long lists fold, so the section stays short as merges grow
+    const OSS_SHOWN = 7;
+    if (ossTabs.length > OSS_SHOWN + 1) {
+      const rest = ossTabs.slice(OSS_SHOWN);
+      rest.forEach((t) => t.classList.add("folded"));
+      const more = document.createElement("button");
+      more.className = "btn btn-ghost oss-more";
+      const label = (open) => (more.textContent = open ? "Show fewer" : `Show ${rest.length} more projects`);
+      label(false);
+      more.setAttribute("aria-expanded", "false");
+      more.addEventListener("click", () => {
+        const open = more.getAttribute("aria-expanded") !== "true";
+        rest.forEach((t) => t.classList.toggle("folded", !open));
+        more.setAttribute("aria-expanded", open);
+        label(open);
+        if (!open && ossCur >= OSS_SHOWN) ossShow(0);
+      });
+      $(".oss-tabs").append(more);
+    }
   }
-  if (fine && !reduced) ossCards.forEach((c) => {
-    c.addEventListener("pointermove", (e) => {
-      const b = c.getBoundingClientRect(), x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-      const k = c.classList.contains("lead") ? 3 : 6;
-      c.classList.add("tilt");
-      c.style.setProperty("--ry", (x * k).toFixed(2) + "deg");
-      c.style.setProperty("--rx", (-y * k).toFixed(2) + "deg");
-    });
-    c.addEventListener("pointerleave", () => { c.classList.remove("tilt"); c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
-  });
-  const sheet = document.createElement("dialog");
-  sheet.id = "oss-sheet";
-  sheet.setAttribute("aria-label", "Pull requests");
-  document.body.append(sheet);
-  sheet.addEventListener("click", (e) => { if (e.target === sheet || e.target.closest(".sheet-close")) sheet.close(); });
-  $$(".oss-all summary").forEach((s) => s.addEventListener("click", (e) => {
-    if (!sheet.showModal) return; // very old browsers keep the inline list
-    e.preventDefault();
-    const c = s.closest(".oss-card");
-    sheet.style.setProperty("--a", getComputedStyle(c).getPropertyValue("--a"));
-    sheet.innerHTML = `<div class="sheet-head">${c.querySelector(".oss-top img").outerHTML}<h3>${c.querySelector("h3 a").innerHTML}<span>${c.querySelector(".oss-top b").firstChild.textContent} merged pull requests</span></h3><button class="icon-btn sheet-close" aria-label="Close">✕</button></div><ul class="sheet-list">${c.querySelector(".oss-all ul").innerHTML}</ul>`;
-    sheet.showModal();
-  }));
 
   /* ---------------- render: certs ---------------- */
   const groups = ["All", ...new Set(D.certifications.map((c) => c.group))];
