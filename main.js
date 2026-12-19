@@ -512,6 +512,18 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
     let loaded = 0, skip = reduced || !!seen;
     const assets = Promise.all([load("assets/mark.webp"), load("assets/mark-depth.png")].map((p) => p.then((i) => (loaded++, i))));
     const ready = assets.then(([a, b]) => initScene(a, b)).catch(() => {});
+    // the intro is used as loading time: fonts, the first images and one full layout all happen behind it
+    const timeout = (ms) => new Promise((r) => setTimeout(r, ms));
+    const firstImages = ["assets/profile-card.webp", ...$$(".card .shot img").slice(0, 3).map((i) => i.getAttribute("src"))];
+    const warm = Promise.race([
+      Promise.all([
+        document.fonts ? document.fonts.ready : null,
+        ...firstImages.map((src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); }),
+      ]),
+      timeout(5000),
+    ]).then(() => { void document.body.offsetHeight; });
+    let warmed = false;
+    warm.then(() => (warmed = true));
     if (skip) bootEl.remove();
     else {
       document.body.classList.add("booting");
@@ -522,16 +534,15 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
       const t0 = performance.now();
       await new Promise((done) => {
         const step = (t) => {
-          const time = clamp((t - t0) / 1000), cap = loaded === 2 || t - t0 > 6000 ? 1 : 0.9;
+          const time = clamp((t - t0) / 1700), cap = (loaded === 2 && warmed) || t - t0 > 6000 ? 1 : 0.9;
           const p = skip ? 1 : Math.min(cap, 1 - Math.pow(1 - time, 2));
-          $("#boot-pct").textContent = Math.round(p * 100);
-          $("#boot-fill").style.transform = `scaleX(${p})`;
+          if (p >= 1) { $("#boot-pct").textContent = 100; $("#boot-fill").classList.add("full"); }
           $("#boot-log").textContent = steps[Math.min(steps.length - 1, Math.floor(p * (steps.length - 1)))];
           p < 1 ? requestAnimationFrame(step) : done();
         };
         requestAnimationFrame(step);
       });
-      if (!reduced) await Promise.race([ready, wait(400)]);
+      if (!reduced) await Promise.race([ready, wait(800)]);
       store.set("avn-booted", "1", sessionStorage);
       document.body.classList.remove("booting");
       bootEl.classList.add("done");

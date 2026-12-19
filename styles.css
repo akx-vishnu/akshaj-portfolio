@@ -87,6 +87,14 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .boot-foot { width: min(560px, 100%); margin: 0 auto; }
 .boot-bar { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.13); overflow: hidden; }
 #boot-fill { display: block; height: 100%; background: linear-gradient(90deg, var(--coral), var(--pink), var(--sky)); transform: scaleX(0); transform-origin: left; }
+/* the bar runs on the compositor, so it keeps moving smoothly while the page is still starting up behind it */
+#boot-fill { animation: boot-fill 1.7s cubic-bezier(0.25, 0.75, 0.35, 1) forwards; }
+@property --pct { syntax: "<integer>"; inherits: false; initial-value: 0; }
+#boot-pct:empty { --pct: 0; counter-reset: pct var(--pct); animation: boot-num 1.7s cubic-bezier(0.25, 0.75, 0.35, 1) forwards; }
+#boot-pct:empty::after { content: counter(pct); }
+@keyframes boot-num { to { --pct: 90; } }
+#boot-fill.full { animation: none; transform: scaleX(1); transition: transform 0.35s var(--ease); }
+@keyframes boot-fill { to { transform: scaleX(0.9); } }
 .boot-row { display: flex; justify-content: space-between; margin-top: 14px; color: var(--fg-2); }
 
 /* ---------- nav ---------- */
