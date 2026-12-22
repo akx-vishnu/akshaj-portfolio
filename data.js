@@ -162,6 +162,34 @@ window.PORTFOLIO = {
       live: "https://rts-fleet-manager.vercel.app",
     },
     {
+      name: "SeqScan",
+      kind: "tool",
+      year: "2026",
+      blurb: "Don't guess which Postgres index to add. A browser index advisor that builds each candidate on a real Postgres (PGlite), measures it and keeps only what helps.",
+      points: [
+        "Generates skewed sample data, times your queries with EXPLAIN (ANALYZE, BUFFERS) and picks indexes as a weighted set, so overlapping ones are dropped.",
+        "Tries composite, partial, expression, covering and GIN candidates, and reports size on disk, extra insert time and unused or duplicate existing indexes.",
+        "Exports a CREATE INDEX CONCURRENTLY migration with rollback or a Markdown report; no server, no database connection, MIT licensed.",
+      ],
+      tags: ["React", "TypeScript", "PostgreSQL", "PGlite", "WebAssembly", "Vite", "Vitest", "GitHub Actions"],
+      code: "https://github.com/akx-vishnu/seqscan",
+      live: "https://seqscan.vercel.app",
+    },
+    {
+      name: "EvalNoise",
+      kind: "tool",
+      year: "2026",
+      blurb: "Your new prompt scored higher. Is that real? Compares two runs of the same LLM eval set and tells you whether the difference is larger than luck.",
+      points: [
+        "Paired tests: exact McNemar for pass/fail, sign-flip permutation for scores, with a 95% paired bootstrap interval and a chart of what chance alone would produce.",
+        "Shows the cases that got worse even when the average went up, and how many test cases you need to catch a given change.",
+        "Corrects for trying many prompt variants, reads CSV, TSV, JSON and JSONL in the browser, and copies a Markdown summary for a pull request. MIT licensed.",
+      ],
+      tags: ["React", "TypeScript", "Statistics", "LLM Evaluation", "Vite", "Vitest", "GitHub Actions"],
+      code: "https://github.com/akx-vishnu/evalnoise",
+      live: "https://evalnoise.vercel.app",
+    },
+    {
       name: "RetryStorm",
       kind: "tool",
       year: "2026",
@@ -462,6 +490,8 @@ window.PORTFOLIO = {
       repo: "shuxiachai/academic-commercialization-agent",
       about: "AI agents that assess research papers for commercialization",
       prs: [
+        [1135, "fix(grounding): read tesla and peak watts in the citation check"],
+        [1008, "fix(web): announce sign-in and access-code errors to screen readers"],
         [1007, "fix(web): join the Chinese scope card's sentences without a space"],
       ],
     },
@@ -476,6 +506,9 @@ window.PORTFOLIO = {
       repo: "ShisatoYano/AutonomousVehicleControlBeginnersGuide",
       about: "Learn autonomous driving by building it, in Python",
       prs: [
+        [569, "docs: add ElasticBandsPathPlanner constructor docstring"],
+        [394, "Add an occupancy grid map with log-odds updates along LiDAR rays"],
+        [393, "Document PsoPathPlanner's constructor arguments with the PSO update"],
         [388, "Add a speed profile computed from the course's curvature"],
       ],
     },
@@ -484,6 +517,35 @@ window.PORTFOLIO = {
       about: "Reverse-engineer a game and rebuild it in any engine",
       prs: [
         [417, "fix(bundle): refuse an import of a name the module does not export"],
+      ],
+    },
+    {
+      repo: "Aletheore/Aletheore",
+      about: "Code intelligence for AI agents and PR review",
+      prs: [
+        [1946, "feat(semgrep): flag Kotlin ObjectInputStream on request data"],
+        [1898, "feat(cli): add --json output to hallbook files"],
+      ],
+    },
+    {
+      repo: "mirabase/mirabase",
+      about: "Open-source context system for AI agents and teams",
+      prs: [
+        [223, "ci: fail env-reference --check on a variable without a description"],
+      ],
+    },
+    {
+      repo: "melgarafael/DeskcommCRM",
+      about: "Self-hosted CRM with native AI agents and WhatsApp",
+      prs: [
+        [6472, "fix(i18n): painel de vendas em inglês (#6409)"],
+      ],
+    },
+    {
+      repo: "enthought/comtypes",
+      about: "Pure Python COM client and server framework",
+      prs: [
+        [1051, "docs: Document `IDispatch` and dispinterfaces in `com_interfaces.rst`"],
       ],
     },
   ],
