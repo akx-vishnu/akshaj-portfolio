@@ -151,7 +151,7 @@ window.PORTFOLIO = {
       name: "RTS NavPro",
       kind: "fullstack",
       year: "2025",
-      badge: "Client project",
+      badge: "Real-time",
       featured: true,
       blurb: "Real-time employee transportation & fleet management platform, built for a client, with live vehicle tracking and an Android driver app.",
       points: [
