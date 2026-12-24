@@ -181,4 +181,4 @@ Missed run: previous entry was 2026-12-13 (12 days).
 
 **Commit**: 9d556bf, deployed and verified. Resume sync: copies checked.
 
-**Update 2026-12-25 (user instructions)**: main history on GitHub has no AI trailers (checked all commits). The six hashes listed on 2026-12-13 no longer sit in main; GitHub still serves them by hash as orphaned objects only. Do not list private or archived repos, salgo-furniture-factory-official (deleted from GitHub), or promptaashan (personal twin identity, never a project). Sleep and missed-run advice is no longer wanted.
+**Update 2026-12-25 (user instructions)**: main history on GitHub has no AI trailers (checked all commits). The six hashes listed on 2026-12-13 no longer sit in main; GitHub still serves them by hash as orphaned objects only. Do not list archived repos (private repos are not excluded by this rule), salgo-furniture-factory-official (deleted from GitHub), or promptaashan (personal twin identity, never a project). Sleep and missed-run advice is no longer wanted.
