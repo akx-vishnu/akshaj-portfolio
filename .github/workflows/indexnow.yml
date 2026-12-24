@@ -1,0 +1,21 @@
+name: IndexNow
+# After each production deploy, tell Bing, Yandex, Seznam and Naver to recrawl the site.
+on:
+  deployment_status:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send the sitemap URLs to IndexNow
+        run: |
+          site=https://akshajvnair.vercel.app
+          key=43c98cd0ee8dbd4a9c7f5251d76e586c
+          test "$(curl -fsS "$site/$key.txt")" = "$key"
+          curl -fsS "$site/sitemap.xml" | grep -oP '<url><loc>\K[^<]+' \
+            | jq -Rn --arg key "$key" --arg site "$site" '{host: ($site | sub("https://"; "")), key: $key, keyLocation: "\($site)/\($key).txt", urlList: [inputs]}' > body.json
+          cat body.json
+          curl -fsS -w '\nHTTP %{http_code}\n' -H 'Content-Type: application/json; charset=utf-8' --data @body.json https://api.indexnow.org/indexnow

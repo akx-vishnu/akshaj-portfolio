@@ -198,6 +198,8 @@ ${list(P.socials.filter((s) => s.label !== "Portfolio").map((s) => `[${s.label}]
 
 /* ---------- crawlers ---------- */
 fs.writeFileSync(path.join(OUT, "robots.txt"), `# Everyone is welcome, AI assistants included. Plain-text copy: ${SITE}llms-full.txt\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+// IndexNow (Bing, Yandex, Seznam, Naver): the key is public by design; .github/workflows/indexnow.yml sends the URLs after each deploy
+fs.writeFileSync(path.join(OUT, "43c98cd0ee8dbd4a9c7f5251d76e586c.txt"), "43c98cd0ee8dbd4a9c7f5251d76e586c");
 const img = [abs("assets/profile-card.webp"), ...D.projects.filter((p) => p.live || p.shot).map((p) => abs(shot(p)))];
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
