@@ -159,3 +159,24 @@ Missed run: the previous entry was 2026-12-09.
 - Still not listed, pending your decision: EmotionDetection, salgo-furniture-factory-official, Text2Reel2.0.
 
 **Commit**: 69114a5, deployed and verified. Resume sync: career copy already identical, job-applications copy overwritten from the repo file.
+
+## 2026-12-25 02:40 IST: portfolio maintenance (scheduled)
+
+Missed run: previous entry was 2026-12-13 (12 days).
+
+**Sources**: GitHub ok, showcase report ok, open-source report ok. LinkedIn not re-read this run (carry-over). Resume unchanged.
+
+**Content**
+- Added HookDoctor and PhantomPkg (repos public, live URLs 200, screenshots from README docs).
+- Projects shipped stat 12 to 14. Added merged PR Aletheore #2088; merged-PR count now 40 (matches GitHub and the OSS report).
+
+**UI**: floating back-to-top button (appears after 1.5 screens, keyboard accessible, respects reduced motion).
+
+**Checks**: all data.js links 200 (LinkedIn excluded). Live home 200, resume URL 200 as PDF, no console errors. Note: akshajvnair-dev.vercel.app 308-redirects to akshajvnair.vercel.app (existing setup).
+
+**Needs attention**
+- Six pushed commits carry AI trailers (see 2026-12-13). Not rewritten.
+- Still unlisted: EmotionDetection, salgo-furniture-factory-official, Text2Reel2.0, rd-relay, promptaashan (no decision).
+- No desktop/mobile screenshot review this run (carry-over).
+
+**Commit**: 9d556bf, deployed and verified. Resume sync: copies checked.
