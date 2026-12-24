@@ -150,10 +150,10 @@ window.PORTFOLIO = {
     {
       name: "RTS NavPro",
       kind: "fullstack",
-      year: "2026",
-      badge: "Real-time",
+      year: "2025",
+      badge: "Client project",
       featured: true,
-      blurb: "Real-time employee transportation & fleet management platform with live vehicle tracking and an Android driver app.",
+      blurb: "Real-time employee transportation & fleet management platform, built for a client, with live vehicle tracking and an Android driver app.",
       points: [
         "Supports 50–60 concurrent drivers, load-tested with 60 at once: every position reached the office over Socket.IO, shown on Leaflet maps. Deployed on Vercel, Render and Neon with CI/CD on GitHub Actions.",
         "Express 5 and TypeScript API with Prisma and PostgreSQL: Excel/CSV roster import, automatic trip planning, driver suggestions, breakdown handling, role-based access and audit logging.",
