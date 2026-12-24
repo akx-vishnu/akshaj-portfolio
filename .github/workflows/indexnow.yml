@@ -1,17 +1,18 @@
 name: IndexNow
-# After each production deploy, tell Bing, Yandex, Seznam and Naver to recrawl the site.
+# After each push to main (Vercel deploys it within a minute or two), tell Bing, Yandex, Seznam and Naver to recrawl the site.
 on:
-  deployment_status:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions: {}
 jobs:
   ping:
-    if: github.event_name == 'workflow_dispatch' || (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Send the sitemap URLs to IndexNow
         run: |
+          sleep 120
           site=https://akshajvnair.vercel.app
           key=43c98cd0ee8dbd4a9c7f5251d76e586c
           test "$(curl -fsS "$site/$key.txt")" = "$key"
