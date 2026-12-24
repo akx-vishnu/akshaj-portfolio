@@ -45,7 +45,7 @@ window.PORTFOLIO = {
   },
 
   stats: [
-    { n: 12, label: "Projects shipped" },
+    { n: 14, label: "Projects shipped" },
     { n: 33, label: "Certifications" },
     { n: 5, label: "Work experiences" },
     { n: 1, label: "Research paper" },
@@ -161,6 +161,34 @@ window.PORTFOLIO = {
       ],
       tags: ["React 19", "TypeScript", "Express 5", "PostgreSQL", "Prisma", "Socket.IO", "Leaflet", "Flutter"],
       live: "https://rts-navpro.vercel.app",
+    },
+    {
+      name: "HookDoctor",
+      kind: "tool",
+      year: "2026",
+      blurb: "Why does my webhook signature fail? Paste a request and a test secret, and it recomputes the HMAC and names the likely cause.",
+      points: [
+        "Recomputes signatures for Stripe, GitHub, Slack, Shopify, Standard Webhooks and Linear with the Web Crypto API, and checks the replay window.",
+        "Diagnoses a mismatch by trying the usual suspects: re-indented or minified JSON, CRLF vs LF, a BOM, a padded secret or a wrong whsec_ prefix.",
+        "Signs a test payload and prints a ready-to-run curl. Nothing leaves the page: no server, no account.",
+      ],
+      tags: ["React 19", "TypeScript", "Web Crypto", "Vite", "Vitest", "GitHub Actions"],
+      code: "https://github.com/akx-vishnu/hookdoctor",
+      live: "https://hookdoctor.vercel.app",
+    },
+    {
+      name: "PhantomPkg",
+      kind: "tool",
+      year: "2026",
+      blurb: "Does that AI-suggested package even exist? Paste an AI answer or a dependency file and check every name against npm and PyPI.",
+      points: [
+        "Pulls package names out of chat answers, install commands, package.json, requirements files and import lines, then checks each one live from the browser.",
+        "Flags names that do not exist, brand-new or barely used packages and lookalikes one typo from a popular package, with the evidence for each flag.",
+        "Exports a safe install command, a Markdown report and JSON. Only package names are sent, straight to the registries.",
+      ],
+      tags: ["React 19", "TypeScript", "npm API", "PyPI API", "Vite", "Vitest", "GitHub Actions"],
+      code: "https://github.com/akx-vishnu/phantompkg",
+      live: "https://phantompkg.vercel.app",
     },
     {
       name: "SeqScan",
@@ -524,6 +552,7 @@ window.PORTFOLIO = {
       repo: "Aletheore/Aletheore",
       about: "Code intelligence for AI agents and PR review",
       prs: [
+        [2088, "feat(semgrep): report Go request data converted to template.URL"],
         [1946, "feat(semgrep): flag Kotlin ObjectInputStream on request data"],
         [1898, "feat(cli): add --json output to hallbook files"],
       ],

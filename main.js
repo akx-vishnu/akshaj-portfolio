@@ -551,6 +551,13 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
     document.body.classList.add("ready");
     typeRoles();
   };
+  const topBtn = $("#to-top");
+  if (topBtn) {
+    const showTop = () => { topBtn.hidden = scrollY < innerHeight * 1.5; };
+    addEventListener("scroll", showTop, { passive: true });
+    topBtn.addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
+    showTop();
+  }
   toCard(0, false);
   syncRail();
   onScroll();

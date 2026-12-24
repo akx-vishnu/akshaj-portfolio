@@ -522,3 +522,7 @@ footer { margin-top: clamp(80px, 10vw, 150px); background: radial-gradient(50% 9
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
   .reveal { opacity: 1; transform: none; filter: none; }
 }
+
+#to-top { position: fixed; right: 18px; bottom: 84px; z-index: 40; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--fg); font: 600 1.1rem/1 var(--display); cursor: pointer; transition: transform .2s, border-color .2s; }
+#to-top:hover, #to-top:focus-visible { transform: translateY(-3px); border-color: var(--fg); }
+#to-top[hidden] { display: none; }
