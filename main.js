@@ -11,6 +11,17 @@
   // the deployed page already holds this content (see build.js); without a build it is filled in here
   for (const [sel, h] of Object.entries(html)) { const el = $(sel); if (!el.firstChild) el.innerHTML = h; }
   $("#resume-btn").href = P.resume;
+  // the contact résumé link opens the PDF in a new tab (its own href) and saves a copy too
+  $("#contact-links").addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a || a.getAttribute("href") !== P.resume) return;
+    const save = document.createElement("a");
+    save.href = P.resume;
+    save.download = P.resume;
+    document.body.append(save);
+    save.click();
+    save.remove();
+  });
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

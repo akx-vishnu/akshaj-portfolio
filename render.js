@@ -166,7 +166,7 @@ window.RENDER = (D) => {
     ["Phone", P.phone, "tel:+" + P.phoneRaw],
     ["WhatsApp", "Chat directly", "https://wa.me/" + P.phoneRaw],
     ...P.socials.map((s) => [s.label, s.handle, s.url]),
-    ["Résumé", "View PDF", P.resume],
+    ["Résumé", "View & download PDF", P.resume],
   ];
   html["#contact-links"] = links
     .map(([k, v, h]) => `<a href="${esc(h)}" ${/^https?:/.test(h) || k === "Résumé" ? 'target="_blank" rel="noopener"' : ""}><span>${esc(k)}</span> <b>${esc(v)}</b></a>`)

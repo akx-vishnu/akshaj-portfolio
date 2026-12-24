@@ -33,7 +33,6 @@ window.PORTFOLIO = {
       { label: "GitHub", handle: "akx-vishnu", url: "https://github.com/akx-vishnu" },
       { label: "LinkedIn", handle: "akx-vishnu", url: "https://in.linkedin.com/in/akx-vishnu" },
       { label: "Instagram", handle: "akx_vishnu", url: "https://instagram.com/akx_vishnu" },
-      { label: "Prompt Aashan", handle: "Malayalam AI tips", url: "https://akx-vishnu.github.io/promptaashan/" },
       { label: "Portfolio", handle: "akshajvnair.vercel.app", url: "https://akshajvnair.vercel.app" },
     ],
     summary:
