@@ -543,3 +543,9 @@ footer { margin-top: clamp(80px, 10vw, 150px); background: radial-gradient(50% 9
 #to-top { position: fixed; right: 18px; bottom: 84px; z-index: 40; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--bg-2); color: var(--fg); display: grid; place-items: center; padding: 0; cursor: pointer; transition: transform .2s, border-color .2s; }
 #to-top:hover, #to-top:focus-visible { transform: translateY(-3px); border-color: var(--fg); }
 #to-top[hidden] { display: none; }
+/* reading progress bar (scroll-driven, no JS; hidden for reduced motion) */
+@supports (animation-timeline: scroll()) {
+  body::before { content: ""; position: fixed; inset: 0 0 auto 0; height: 3px; background: var(--a); transform: scaleX(0); transform-origin: 0 50%; z-index: 250; pointer-events: none; animation: read-progress linear both; animation-timeline: scroll(root); }
+  @keyframes read-progress { to { transform: scaleX(1); } }
+}
+@media (prefers-reduced-motion: reduce) { body::before { display: none; } }

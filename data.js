@@ -44,7 +44,7 @@ window.PORTFOLIO = {
   },
 
   stats: [
-    { n: 14, label: "Projects shipped" },
+    { n: 15, label: "Projects shipped" },
     { n: 33, label: "Certifications" },
     { n: 5, label: "Work experiences" },
     { n: 1, label: "Research paper" },
@@ -160,6 +160,20 @@ window.PORTFOLIO = {
       ],
       tags: ["React 19", "TypeScript", "Express 5", "PostgreSQL", "Prisma", "Socket.IO", "Leaflet", "Flutter"],
       live: "https://rts-navpro.vercel.app",
+    },
+    {
+      name: "Slotwise",
+      kind: "tool",
+      year: "2026",
+      blurb: "No-show recovery for appointment clinics: a risk score for every booking, smarter reminders and one-click waitlist backfill.",
+      points: [
+        "Scores each booking with an explainable logistic model, so staff see which named factors (past no-shows, lead time, confirmation, deposit) moved the risk.",
+        "Plans reminders by risk, ranks the waitlist by expected value, urgency and chance of a yes when a slot opens, and can run autopilot down the list.",
+        "Insights with a calibration check and ROI view, plus a weekly owner report with CSV and print-to-PDF; shared domain code runs in the browser and in Vercel serverless functions.",
+      ],
+      tags: ["React", "TypeScript", "Vite", "Vercel Functions", "Vitest", "GitHub Actions"],
+      code: "https://github.com/akx-vishnu/slotwise",
+      live: "https://slotwise-akshaj.vercel.app",
     },
     {
       name: "HookDoctor",
