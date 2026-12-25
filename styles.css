@@ -134,7 +134,7 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .halo { position: absolute; inset: 0; background: radial-gradient(36% 62% at 39% 42%, color-mix(in srgb, var(--a) 78%, transparent), transparent), radial-gradient(38% 66% at 63% 58%, color-mix(in srgb, var(--b) 78%, transparent), transparent); }
 .hero-pin::after { content: ""; position: absolute; inset: auto 0 0; height: 16%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
 #scene { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.hero-img { position: absolute; left: 50%; top: 48%; height: 88%; width: auto; max-width: none; transform: translate(-50%, -50%); }
+.hero-img { position: absolute; left: 56.5%; top: 48%; height: min(60.6%, 35.7vw); width: auto; max-width: none; transform: translate(-50%, -50%); }
 .gl #scene { opacity: 1; }
 .gl .hero-img { visibility: hidden; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 86%, transparent) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 28%, transparent 43% 60%, color-mix(in srgb, var(--bg) 55%, transparent) 76%, color-mix(in srgb, var(--bg) 86%, transparent) 100%); }
@@ -459,7 +459,7 @@ footer { margin-top: clamp(80px, 10vw, 150px); background: radial-gradient(50% 9
 @media (max-width: 800px), (max-aspect-ratio: 4/5) {
   .halo { background: radial-gradient(84% 40% at 18% 24%, color-mix(in srgb, var(--a) 76%, transparent), transparent), radial-gradient(84% 42% at 88% 46%, color-mix(in srgb, var(--b) 76%, transparent), transparent); }
   .hero-shade { background: linear-gradient(transparent 38%, color-mix(in srgb, var(--bg) 74%, transparent) 60%, var(--bg) 78%); }
-  .hero-img { top: 31%; height: 62%; }
+  .hero-img { left: 50%; top: 31%; height: auto; width: min(86%, 46vh); }
   #hero { height: 318vh; }
   .hero-left { top: auto; bottom: 252px; right: var(--pad); }
   .hero-hi { margin-bottom: 10px; }

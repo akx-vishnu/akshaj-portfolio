@@ -326,10 +326,10 @@
     scene.draw(eased, t / 1000, tx + sway, ty, lamp.A, lamp.B, lamp.lift);
   };
   if (fine) hero.addEventListener("pointermove", (e) => { mx = (e.clientX / innerWidth - 0.5) * 0.42; my = (e.clientY / innerHeight - 0.5) * 0.16; });
-  const initScene = (img, depth) => {
+  const initScene = () => {
     if (reduced) return;
     try {
-      scene = window.HeroScene(canvas, img, depth, { small: innerWidth < 800 });
+      scene = window.HeroScene(canvas, { small: innerWidth < 800 });
       if (!scene) return;
       canvas.addEventListener("webglcontextlost", () => { scene = null; hero.classList.remove("gl"); });
       heroProgress(); eased = target;
@@ -521,8 +521,9 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
   const boot = async () => {
     const seen = store.get("avn-booted", sessionStorage);
     let loaded = 0, skip = reduced || !!seen;
-    const assets = Promise.all([load("assets/mark.webp"), load("assets/mark-depth.png")].map((p) => p.then((i) => (loaded++, i))));
-    const ready = assets.then(([a, b]) => initScene(a, b)).catch(() => {});
+    // the laptop screen is drawn with the mono font, so that comes first
+    const assets = Promise.all([load("assets/laptop.webp").catch(() => {}), document.fonts ? document.fonts.load('600 31px "Martian Mono"').catch(() => {}) : null].map((p) => Promise.resolve(p).then(() => loaded++)));
+    const ready = assets.then(initScene).catch(() => {});
     // the intro is used as loading time: fonts, the first images and one full layout all happen behind it
     const timeout = (ms) => new Promise((r) => setTimeout(r, ms));
     const firstImages = ["assets/profile-card.webp", ...$$(".card .shot img").slice(0, 3).map((i) => i.getAttribute("src"))];
@@ -564,7 +565,7 @@ Type <span class="h">help</span> to see what I can tell you. Or just type <span 
   };
   const topBtn = $("#to-top");
   if (topBtn) {
-    const showTop = () => { topBtn.hidden = scrollY < innerHeight * 1.5; };
+    const showTop = () => { topBtn.hidden = scrollY < hero.offsetHeight - innerHeight * 0.5; };
     addEventListener("scroll", showTop, { passive: true });
     topBtn.addEventListener("click", () => scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
     showTop();
