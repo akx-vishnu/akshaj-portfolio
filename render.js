@@ -155,6 +155,14 @@ window.RENDER = (D) => {
   html["#certs"] = D.certifications
     .map((c) => `<div class="cert${c.top ? " top" : ""}" data-g="${esc(c.group)}"><div><h4>${esc(c.name)}</h4><p>${esc(c.org)}</p></div><span class="mono">${esc(c.meta)}</span></div>`)
     .join("");
+  const T = D.twin;
+  html["#twin-body"] = `
+    <div class="twins">
+      <div class="twin me"><span class="twin-pic"><img src="assets/twin-akshaj.webp" alt="Akshaj V Nair" width="560" height="560" loading="lazy" /></span> <b>${esc(T.me.name)}</b> <span>${esc(T.me.line)}</span></div>
+      <a class="twin other" href="${esc(T.url)}" target="_blank" rel="noopener"><span class="twin-pic" role="img" aria-label="Pencil sketch of ${esc(T.other.name)}"><i></i></span> <b>${esc(T.other.name)}</b> <span>${esc(T.other.line)}</span> <em class="twin-says">${esc(T.says)}</em></a>
+    </div>
+    <p class="twin-text">${esc(T.text)}</p>
+    <a class="btn btn-solid" href="${esc(T.url)}" target="_blank" rel="noopener">${esc(T.cta)}</a>`;
   html["#services-list"] = D.services
     .map((s) => `<a class="svc spot" href="#contact"><b>${esc(s.title)}</b> <span>${esc(s.text)}</span></a>`)
     .join("");

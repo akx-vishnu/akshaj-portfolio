@@ -706,6 +706,17 @@ window.PORTFOLIO = {
     { org: "SkillUp · Simplilearn", name: "Introduction to Cyber Security", meta: "Feb 2022 · Code 3217749", group: "Other" },
   ],
 
+  /* "Meet my twin": the photo and the sketched character of the Malayalam channel.
+     assets/twin-aashan.webp holds four poses side by side: neutral, eyes closed, smile, point */
+  twin: {
+    me: { name: "Akshaj", line: "Builds AI products" },
+    other: { name: "Prompt Aashan", line: "Explains AI in simple Malayalam" },
+    says: "AI & tech, simple aayi.",
+    text: "Same curls, different job. My sketched twin shares AI tools, phone tricks and scam-safety tips in Malayalam, each with steps and an official source.",
+    url: "https://akx-vishnu.github.io/promptaashan/",
+    cta: "Meet Prompt Aashan",
+  },
+
   services: [
     { title: "Full Stack Development", text: "End-to-end web applications on modern stacks (MERN / PERN), scalable architecture, secure APIs and seamless database integration." },
     { title: "Prompt & Context Engineering", text: "System prompts, context design and prompt versioning that make LLM features reliable, on-brand and cheap to run." },
