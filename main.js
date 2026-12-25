@@ -45,7 +45,6 @@
   const toggleTheme = () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     store.set("avn-theme", next);
-    toast(next === "dark" ? "Dark mode on" : "Light mode on");
     if (reduced || !document.startViewTransition) return setTheme(next);
     const b = themeBtn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
