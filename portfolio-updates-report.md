@@ -182,3 +182,17 @@ Missed run: previous entry was 2026-12-13 (12 days).
 **Commit**: 9d556bf, deployed and verified. Resume sync: copies checked.
 
 **Update 2026-12-25 (user instructions)**: main history on GitHub has no AI trailers (checked all commits). The six hashes listed on 2026-12-13 no longer sit in main; GitHub still serves them by hash as orphaned objects only. Do not list archived repos (private repos are not excluded by this rule), salgo-furniture-factory-official (deleted from GitHub), or promptaashan (personal twin identity, never a project). Sleep and missed-run advice is no longer wanted.
+
+## 2026-12-26 02:15 IST: portfolio maintenance (manual run, "runnow" overrode the 36-hour guard)
+
+**Sources**: GitHub ok (40 merged PRs, matches OSS report), showcase report ok, OSS report ok. LinkedIn not re-read (carry-over). Resume unchanged.
+
+**Content**: Added Slotwise (project 15; repo public, live URL 200, screenshot from its marketing shots). Projects shipped stat 14 to 15. No other changes.
+
+**UI**: CSS-only reading progress bar at the top of the page (scroll-driven, hidden for reduced motion and unsupported browsers).
+
+**Checks**: local render: no console errors, no horizontal overflow. Live home 200 with Slotwise present, resume URL 200 as PDF, screenshot 200. Desktop and mobile screenshot review not done (carry-over).
+
+**Needs attention**: still unlisted by decision: EmotionDetection, Text2Reel2.0, rd-relay.
+
+**Commit**: 2237fa4 (no trailer), deployed and verified. Resume sync: career and job-applications copies differed from the repo file and were overwritten.
