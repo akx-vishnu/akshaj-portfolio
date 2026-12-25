@@ -713,7 +713,7 @@ window.PORTFOLIO = {
     other: { name: "Prompt Aashan", line: "Explains AI in simple Malayalam" },
     says: "AI & tech, simple aayi.",
     text: "Same curls, different job. My sketched twin shares AI tools, phone tricks and scam-safety tips in Malayalam, each with steps and an official source.",
-    url: "https://akx-vishnu.github.io/promptaashan/",
+    url: "https://promptaashan.vercel.app/",
     cta: "Meet Prompt Aashan",
   },
 
