@@ -10,7 +10,7 @@
 ![No build step](https://img.shields.io/badge/build_step-none-111111?style=flat-square)
 ![Vanilla JS](https://img.shields.io/badge/vanilla-JS-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 
-[![Portfolio preview](assets/og-v3.jpg)](https://akshajvnair.vercel.app)
+[![Portfolio preview](assets/og-v4.jpg)](https://akshajvnair.vercel.app)
 
 </div>
 
@@ -18,7 +18,7 @@
 
 My personal portfolio: projects, experience, open source contributions, certifications and research, on a single fast page.
 
-- Scroll driven hero written in raw WebGL: a chrome monogram that breaks into particles and reassembles
+- Scroll driven hero written in raw WebGL: a 3D laptop that breaks into particles, spins as a globe and reassembles
 - Plain HTML, CSS and JavaScript, with no framework and no dependencies
 - All content lives in one file, [`data.js`](data.js), and is written into the page at deploy time, so it reads fine without JavaScript
 - Dark and light themes, with reduced motion support

@@ -44,7 +44,7 @@ window.PORTFOLIO = {
   },
 
   stats: [
-    { n: 15, label: "Projects shipped" },
+    { n: 16, label: "Projects shipped" },
     { n: 33, label: "Certifications" },
     { n: 5, label: "Work experiences" },
     { n: 1, label: "Research paper" },
@@ -160,6 +160,20 @@ window.PORTFOLIO = {
       ],
       tags: ["React 19", "TypeScript", "Express 5", "PostgreSQL", "Prisma", "Socket.IO", "Leaflet", "Flutter"],
       live: "https://rts-navpro.vercel.app",
+    },
+    {
+      name: "StockForge",
+      kind: "fullstack",
+      year: "2026",
+      badge: "SaaS",
+      blurb: "Multi-tenant inventory platform with a tamper-evident stock ledger: purchasing, orders, picking, stock value, planning and an offline phone scanner.",
+      points: [
+        "Stock moves are only ever added to a hash-chained ledger in PostgreSQL. Balance, cost and accounting entry are saved in the same transaction, and stock can't go below zero.",
+        "Row level security keeps companies apart inside the database itself, with tests that try to read across companies on every table.",
+        "The phone scanner receives, picks and counts without a connection, then syncs. One-time keys mean a repeated press or retry counts once.",
+      ],
+      tags: ["Next.js 16", "React", "TypeScript", "NestJS", "PostgreSQL", "Turborepo", "Playwright", "GitHub Actions"],
+      live: "https://stockforge-inventory.vercel.app",
     },
     {
       name: "Slotwise",

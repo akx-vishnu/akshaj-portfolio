@@ -196,3 +196,5 @@ Missed run: previous entry was 2026-12-13 (12 days).
 **Needs attention**: still unlisted by decision: EmotionDetection, Text2Reel2.0, rd-relay.
 
 **Commit**: 2237fa4 (no trailer), deployed and verified. Resume sync: career and job-applications copies differed from the repo file and were overwritten.
+
+**Update 2026-12-26 (user instructions)**: added StockForge (repo private, so no code link; screenshot cropped from its README image). Projects shipped stat 15 to 16. Removed the down arrow from the hero scroll hint and the theme switch popup; do not bring them back.
