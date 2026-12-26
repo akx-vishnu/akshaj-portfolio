@@ -197,4 +197,4 @@ Missed run: previous entry was 2026-12-13 (12 days).
 
 **Commit**: 2237fa4 (no trailer), deployed and verified. Resume sync: career and job-applications copies differed from the repo file and were overwritten.
 
-**Update 2026-12-26 (user instructions)**: added StockForge (repo private, so no code link; screenshot cropped from its README image). Projects shipped stat 15 to 16. Removed the down arrow from the hero scroll hint and the theme switch popup; do not bring them back.
+**Update 2026-12-26 (user instructions)**: added StockForge (repo private, so no code link; screenshot cropped from its README image). Projects shipped stat 15 to 16. Removed the floating back-to-top button and the theme switch popup; do not bring them back.
