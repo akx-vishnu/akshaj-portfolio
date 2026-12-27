@@ -485,10 +485,12 @@ window.PORTFOLIO = {
     },
   ],
 
-  /* merged pull requests to other people's repositories (GitHub search: is:merged) */
+  /* merged pull requests to other people's repositories (GitHub search: is:merged).
+     stars: optional, from GitHub (counted 2026-12-27); the most starred projects get the inner orbit */
   openSource: [
     {
       repo: "pvollenweider/benevoles",
+      stars: 2,
       about: "Volunteer scheduling for associations and events",
       prs: [
         [1675, "fix(members): answer 409 when a concurrent create takes the email"],
@@ -514,6 +516,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "mosaico-labs/mosaico",
+      stars: 1251,
       about: "The data platform for physical AI",
       prs: [
         [1320, "fix(sdk-py): check list elements and scalar types in the unmodeled schema diff"],
@@ -522,6 +525,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "ClickHouse/loom",
+      stars: 402,
       about: "Shared long-term memory and code index for AI agents",
       prs: [
         [2092, "fix(plugins): skip the slash-command caveat and echoes when picking the session goal"],
@@ -530,6 +534,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "mxsm/rocketmq-rust",
+      stars: 1602,
       about: "Apache RocketMQ messaging, rebuilt in Rust",
       prs: [
         [14463, "[ISSUE #14453] Explain the accumulator defaults when producer batch settings are omitted"],
@@ -537,6 +542,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "cassandra/home-information",
+      stars: 1002,
       about: "Your home, your data, organized",
       prs: [
         [548, "Move video data attributes into the DIVID client-server namespace"],
@@ -544,6 +550,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "shuxiachai/academic-commercialization-agent",
+      stars: 716,
       about: "AI agents that assess research papers for commercialization",
       prs: [
         [1135, "fix(grounding): read tesla and peak watts in the citation check"],
@@ -553,6 +560,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "ueberdosis/hocuspocus",
+      stars: 2713,
       about: "Yjs WebSocket backend for real-time collaboration",
       prs: [
         [1233, "feat(extension-redis): add storeDelay to decouple the store wait from disconnectDelay"],
@@ -560,6 +568,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "ShisatoYano/AutonomousVehicleControlBeginnersGuide",
+      stars: 2076,
       about: "Learn autonomous driving by building it, in Python",
       prs: [
         [569, "docs: add ElasticBandsPathPlanner constructor docstring"],
@@ -570,6 +579,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "erkamyaman/rea-games",
+      stars: 951,
       about: "Reverse-engineer a game and rebuild it in any engine",
       prs: [
         [417, "fix(bundle): refuse an import of a name the module does not export"],
@@ -577,6 +587,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "Aletheore/Aletheore",
+      stars: 766,
       about: "Code intelligence for AI agents and PR review",
       prs: [
         [2088, "feat(semgrep): report Go request data converted to template.URL"],
@@ -586,6 +597,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "mirabase/mirabase",
+      stars: 1741,
       about: "Open-source context system for AI agents and teams",
       prs: [
         [223, "ci: fail env-reference --check on a variable without a description"],
@@ -593,6 +605,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "melgarafael/DeskcommCRM",
+      stars: 5836,
       about: "Self-hosted CRM with native AI agents and WhatsApp",
       prs: [
         [6472, "fix(i18n): painel de vendas em inglês (#6409)"],
@@ -600,6 +613,7 @@ window.PORTFOLIO = {
     },
     {
       repo: "enthought/comtypes",
+      stars: 350,
       about: "Pure Python COM client and server framework",
       prs: [
         [1051, "docs: Document `IDispatch` and dispinterfaces in `com_interfaces.rst`"],

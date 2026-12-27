@@ -135,64 +135,99 @@
     syncRail();
   });
 
-  /* ---------------- open source: hover a project, its card takes the stage; cycles on its own when idle ---------------- */
-  const ossTabs = $$(".oss-tab"), ossPanels = $$(".oss-panel"), ossDots = $$(".oss-dots i"), ossGlow = $(".oss-glow");
-  const LAMPS = ["coral", "sky", "pink", "mint", "amber"];
-  let ossCur = 0, ossHold = false, ossT = 0;
-  const ossShow = (i) => {
-    ossCur = i;
-    ossTabs.forEach((t, k) => { t.classList.toggle("on", k === i); t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
-    ossPanels.forEach((p, k) => p.classList.toggle("on", k === i));
-    ossDots.forEach((d, k) => d.classList.toggle("on", k === i));
-    const css = (n) => getComputedStyle(root).getPropertyValue("--" + LAMPS[(i + n) % LAMPS.length]);
-    ossGlow.style.setProperty("--g1", css(0)); ossGlow.style.setProperty("--g2", css(1)); ossGlow.style.setProperty("--g3", css(4));
-  };
-  if (ossTabs.length) {
-    ossShow(0);
-    ossTabs.forEach((t, k) => {
-      t.addEventListener("mouseenter", () => fine && ossShow(k));
-      t.addEventListener("focus", () => ossShow(k));
-      t.addEventListener("click", () => { ossShow(k); if (!wide.matches) $(".oss-stage").scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "nearest" }); });
-      t.addEventListener("keydown", (e) => {
-        const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+  /* ---------------- open source: projects orbit the total; pick one and it swings to the front; tours on its own when idle ---------------- */
+  const sky = $(".oss-sky"), moons = $$(".oss-moon"), ossPanels = $$(".oss-panel");
+  if (moons.length) {
+    const TAU = Math.PI * 2, n = moons.length, front = Math.PI / 2;
+    const plan = n < 7 ? [n] : n < 17 ? [Math.round(n * 0.38), n - Math.round(n * 0.38)] : [Math.round(n * 0.2), Math.round(n * 0.33), n - Math.round(n * 0.2) - Math.round(n * 0.33)];
+    const reach = { 1: [1], 2: [0.56, 1], 3: [0.42, 0.71, 1] }[plan.length], speed = [0.11, -0.07, 0.05]; // radians a second
+    const nodes = plan.flatMap((c, ring) => Array.from({ length: c }, (_, k) => ({ ring, a: (k / c) * TAU + ring * 0.4 })));
+    const turn = plan.map(() => 0), goal = plan.map(() => null);
+    const rings = $(".oss-rings");
+    rings.innerHTML = plan.map(() => "<ellipse/>").join("") + '<line/><circle r="4.5"/>';
+    const ellipses = $$("ellipse", rings), beam = $("line", rings), spark = $("circle", rings);
+    let cur = moons.findIndex((b) => b.classList.contains("on")), grow = reduced ? 1 : 0, W = 0, H = 0, hold = false, drag = null, moved = false, picked = false, seen = false, raf = 0, last = 0, idle = 0, beat = 0;
+    const measure = () => {
+      W = sky.clientWidth; H = sky.clientHeight;
+      ellipses.forEach((e, i) => { e.setAttribute("cx", W / 2); e.setAttribute("cy", H / 2); });
+      place();
+    };
+    const place = () => {
+      const rx = W / 2 - (W < 520 ? 38 : 62), ry = H / 2 - 62, g = 1 - Math.pow(1 - grow, 3);
+      ellipses.forEach((e, i) => { e.setAttribute("rx", Math.max(0, rx * reach[i] * g)); e.setAttribute("ry", Math.max(0, ry * reach[i] * g)); });
+      nodes.forEach((o, i) => {
+        const a = o.a + turn[o.ring] + (1 - g) * 1.6, z = Math.sin(a), x = W / 2 + Math.cos(a) * rx * reach[o.ring] * g, y = H / 2 + z * ry * reach[o.ring] * g;
+        const on = i === cur;
+        moons[i].style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -27px) scale(${((0.88 + z * 0.14) * (on ? 1.12 : 1) * (0.4 + 0.6 * g)).toFixed(3)})`;
+        moons[i].style.opacity = on ? g : (0.8 + z * 0.2) * g;
+        moons[i].style.zIndex = on ? 30 : 12 + Math.round(z * 8);
+        if (on) {
+          beam.setAttribute("x1", W / 2); beam.setAttribute("y1", H / 2); beam.setAttribute("x2", x); beam.setAttribute("y2", y);
+          const f = 1 - beat; // the spark runs from the project into the total: a merge
+          spark.setAttribute("cx", W / 2 + (x - W / 2) * f); spark.setAttribute("cy", H / 2 + (y - H / 2) * f);
+        }
+      });
+    };
+    const pick = (i, swing = true) => {
+      cur = i; beat = 0;
+      moons.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-selected", k === i); b.tabIndex = k === i ? 0 : -1; });
+      ossPanels.forEach((p, k) => p.classList.toggle("on", k === i));
+      sky.style.setProperty("--pick", getComputedStyle(moons[i]).getPropertyValue("--a"));
+      const o = nodes[i], off = front - o.a - turn[o.ring], d = off - TAU * Math.round(off / TAU);
+      if (reduced) { if (swing) turn[o.ring] += d; place(); }
+      else if (swing) goal[o.ring] = turn[o.ring] + d;
+    };
+    const tick = (t) => {
+      const dt = Math.min((t - last) / 1000, 0.05); last = t;
+      if (grow < 1) grow = Math.min(1, grow + dt / 1.3);
+      beat = (beat + dt / 1.7) % 1;
+      turn.forEach((v, r) => {
+        if (goal[r] !== null) {
+          turn[r] += (goal[r] - v) * (1 - Math.exp(-dt * 4.2));
+          if (Math.abs(goal[r] - turn[r]) < 0.004) goal[r] = null;
+        } else if (!hold && !drag) turn[r] += speed[r] * dt;
+      });
+      if (hold || drag || picked) idle = 0;
+      else if ((idle += dt) > 5) { idle = 0; pick((cur + 1) % n); }
+      place();
+      raf = requestAnimationFrame(tick);
+    };
+    const run = (on) => { cancelAnimationFrame(raf); if (on && !reduced) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; run(seen); }, { threshold: 0.12 }).observe(sky);
+
+    const show = $(".oss-show");
+    show.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && (hold = true));
+    show.addEventListener("pointerleave", () => (hold = show.contains(document.activeElement) && document.activeElement.matches(":focus-visible")));
+    show.addEventListener("focusin", (e) => e.target.matches(":focus-visible") && (hold = true));
+    show.addEventListener("focusout", () => (hold = show.matches(":hover")));
+    moons.forEach((b, i) => {
+      b.addEventListener("click", () => {
+        if (moved) return;
+        picked = true; // the visitor is reading, so the tour stays off
+        pick(i);
+        if (innerWidth <= 1020) ossPanels[i].scrollIntoView({ behavior: reduced ? "instant" : "smooth", block: "nearest" });
+      });
+      b.addEventListener("keydown", (e) => {
+        const d = /^Arrow(Down|Right)$/.test(e.key) ? 1 : /^Arrow(Up|Left)$/.test(e.key) ? -1 : 0;
         if (!d) return;
         e.preventDefault();
-        const vis = ossTabs.filter((x) => !x.classList.contains("folded"));
-        vis[(vis.indexOf(t) + d + vis.length) % vis.length].focus();
+        const to = (i + d + n) % n;
+        pick(to); moons[to].focus();
       });
     });
-    const show = $(".oss-show");
-    show.addEventListener("mouseenter", () => (ossHold = true));
-    show.addEventListener("mouseleave", () => (ossHold = false));
-    show.addEventListener("focusin", () => (ossHold = true));
-    show.addEventListener("focusout", () => (ossHold = false));
-    // idle: step through the projects, like a slideshow, while the section is on screen
-    let ossVisible = false;
-    new IntersectionObserver((es) => (ossVisible = es[0].isIntersecting), { threshold: 0.35 }).observe(show);
-    if (!reduced) ossT = setInterval(() => {
-      if (ossHold || !ossVisible || document.hidden) return;
-      const vis = ossTabs.map((x, k) => k).filter((k) => !ossTabs[k].classList.contains("folded"));
-      ossShow(vis[(vis.indexOf(ossCur) + 1) % vis.length]);
-    }, 4200);
-    // long lists fold, so the section stays short as merges grow
-    const OSS_SHOWN = 7;
-    if (ossTabs.length > OSS_SHOWN + 1) {
-      const rest = ossTabs.slice(OSS_SHOWN);
-      rest.forEach((t) => t.classList.add("folded"));
-      const more = document.createElement("button");
-      more.className = "btn btn-ghost oss-more";
-      const label = (open) => (more.textContent = open ? "Show fewer" : `Show ${rest.length} more projects`);
-      label(false);
-      more.setAttribute("aria-expanded", "false");
-      more.addEventListener("click", () => {
-        const open = more.getAttribute("aria-expanded") !== "true";
-        rest.forEach((t) => t.classList.toggle("folded", !open));
-        more.setAttribute("aria-expanded", open);
-        label(open);
-        if (!open && ossCur >= OSS_SHOWN) ossShow(0);
-      });
-      $(".oss-tabs").append(more);
-    }
+    sky.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, from: [...turn] }; moved = false; });
+    addEventListener("pointermove", (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 6) moved = true;
+      if (moved) { goal.fill(null); turn.forEach((_, r) => (turn[r] = drag.from[r] - dx * (r % 2 ? 0.005 : 0.007))); if (reduced) place(); }
+    });
+    const drop = () => (drag = null);
+    addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
+    new ResizeObserver(measure).observe(sky);
+    measure();
+    pick(cur);
+    if (!reduced) { const r = nodes[cur].ring; turn[r] = goal[r]; goal[r] = null; }
   }
 
   /* ---------------- render: certs ---------------- */
@@ -252,7 +287,7 @@
 
   /* ---------------- endless animations rest while they are off screen ---------------- */
   const sleepers = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("asleep", !e.isIntersecting)), { rootMargin: "200px 0px" });
-  $$(".marquee, .pcard, .oss-stage, .roleline").forEach((el) => sleepers.observe(el));
+  $$(".marquee, .pcard, .roleline").forEach((el) => sleepers.observe(el));
 
   /* ---------------- typed roles ---------------- */
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));

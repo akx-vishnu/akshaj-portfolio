@@ -90,48 +90,45 @@ window.RENDER = (D) => {
       </article>`;
     })
     .join("");
-  html["#oss-note"] = esc(`${merged} pull requests merged into ${D.openSource.length} projects maintained by other people.`);
+  html["#oss-note"] = esc(`${merged} pull requests merged into ${D.openSource.length} projects maintained by other people. Drag to spin, pick one to open it.`);
   // merged PRs grouped by kind, read from conventional-commit style titles
   const KINDS = [["Fixes", /^fix/i], ["Features", /^(feat|add)\b/i], ["Tests", /^test/i], ["Docs", /^(docs|document|explain)\b/i]];
   const kindOf = (t) => (KINDS.find(([, re]) => re.test(t.replace(/^\[[^\]]*\]\s*/, "").replace(/^[^A-Za-z]+/, ""))) || ["Upkeep"])[0];
   const byKind = {};
   D.openSource.forEach((r) => r.prs.forEach(([, t]) => (byKind[kindOf(t)] = (byKind[kindOf(t)] || 0) + 1)));
   const kinds = [...KINDS.map(([k]) => k), "Upkeep"].filter((k) => byKind[k]);
-  const repos = [...D.openSource].sort((a, b) => b.prs.length - a.prs.length);
-  const top = repos[0].prs.length;
+  // most starred first: they take the inner orbit
+  const repos = [...D.openSource].sort((a, b) => (b.stars || 0) - (a.stars || 0) || b.prs.length - a.prs.length);
+  const first = repos.reduce((m, r, i) => (r.prs.length > repos[m].prs.length ? i : m), 0);
   const search = "https://github.com/pulls?q=" + encodeURIComponent(`is:pr is:merged author:${P.handle} -user:${P.handle}`);
-  const kindClass = (t) => kindOf(t).toLowerCase();
-  html["#oss-list"] = `<div class="oss-strip reveal">
-      <p><b>${merged}</b> <span>merged PRs</span></p>
-      <p><b>${D.openSource.length}</b> <span>projects</span></p>
-      ${kinds.map((k) => `<p><b>${byKind[k]}</b> <span>${k.toLowerCase()}</span></p>`).join("")}
-      <a class="btn btn-ghost" href="${esc(search)}" target="_blank" rel="noopener">See them on GitHub ↗</a>
-    </div>
-    <div class="oss-show reveal">
-      <div class="oss-tabs" role="tablist" aria-label="Projects I contributed to">${repos
-        .map((r, i) => {
-          const [owner, name] = r.repo.split("/");
-          return `<button class="oss-tab${i ? "" : " on"}" role="tab" id="oss-tab-${i}" aria-controls="oss-panel-${i}" aria-selected="${!i}" data-i="${i}"><img src="https://github.com/${esc(owner)}.png?size=96" alt="" width="32" height="32" loading="lazy" /> <span><span class="mono">${esc(owner)} /</span> <b>${esc(name)}</b></span> <i>${r.prs.length}</i></button>`;
-        })
-        .join("")}</div>
-      <div class="oss-stage">
-        <div class="oss-glow" aria-hidden="true"></div>
+  const starred = (n) => (n >= 1000 ? (n / 1000).toFixed(1) + "k" : n);
+  const face = (owner, size) => `<img src="https://github.com/${esc(owner)}.png?size=96" alt="" width="${size}" height="${size}" loading="lazy" draggable="false" />`;
+  html["#oss-list"] = `<div class="oss-show reveal">
+      <div class="oss-sky" role="tablist" aria-label="Projects I contributed to">
+        <svg class="oss-rings" aria-hidden="true"></svg>
+        <p class="oss-sun"><b>${merged}</b> <span>merged</span></p>
         ${repos
           .map((r, i) => {
             const [owner, name] = r.repo.split("/");
-            const url = "https://github.com/" + r.repo;
-            return `<article class="oss-panel${i ? "" : " on"}" role="tabpanel" id="oss-panel-${i}" aria-labelledby="oss-tab-${i}">
-          <img class="oss-bg" src="https://github.com/${esc(owner)}.png?size=96" alt="" width="240" height="240" loading="lazy" aria-hidden="true" />
-          <div class="oss-win mono"><span><i></i><i></i><i></i></span> ${esc(r.repo)} · merged pull requests</div>
-          <div class="oss-head"><b>${r.prs.length}</b> <span>${r.prs.length > 1 ? "pull requests merged" : "pull request merged"} into <a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a></span></div>
-          <ol class="oss-prs">${r.prs.map(([n, t]) => `<li class="k-${kindClass(t)}"><a href="${esc(url)}/pull/${n}" target="_blank" rel="noopener"><span class="mono">#${n}</span> ${esc(t)}</a></li>`).join("")}</ol>
-          <div class="oss-cap"><img src="https://github.com/${esc(owner)}.png?size=96" alt="${esc(owner)} on GitHub" width="40" height="40" loading="lazy" /> <div><b>${esc(name)}</b> <span>${esc(r.about)}</span></div> <a class="oss-go" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Open ${esc(r.repo)} on GitHub">↗</a></div>
-        </article>`;
+            return `<button class="oss-moon${i === first ? " on" : ""}" role="tab" id="oss-tab-${i}" aria-controls="oss-panel-${i}" aria-selected="${i === first}" tabindex="${i === first ? 0 : -1}"><span class="oss-face">${face(owner, 54)} <i>${r.prs.length}</i></span> <b>${esc(name)}</b></button>`;
           })
           .join("")}
-        <div class="oss-dots" aria-hidden="true">${repos.map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("")}</div>
       </div>
-    </div>`;
+      <div class="oss-cards">${repos
+        .map((r, i) => {
+          const [owner, name] = r.repo.split("/");
+          const url = "https://github.com/" + r.repo;
+          return `<article class="oss-panel${i === first ? " on" : ""}" role="tabpanel" id="oss-panel-${i}" aria-labelledby="oss-tab-${i}">
+          <div class="oss-head">${face(owner, 52)} <div><h3>${esc(name)}</h3> <p>by ${esc(owner)}</p></div></div>
+          <p class="oss-about">${esc(r.about)}</p>
+          <p class="oss-facts"><b>${r.prs.length}</b> ${r.prs.length > 1 ? "pull requests" : "pull request"} merged${r.stars >= 100 ? ` <span>★ ${starred(r.stars)}</span>` : ""}</p>
+          <ol class="oss-prs">${r.prs.map(([n, t]) => `<li><a href="${esc(url)}/pull/${n}" target="_blank" rel="noopener"><span class="mono">#${n}</span> <span>${esc(t)}</span></a></li>`).join("")}</ol>
+          <a class="oss-go" href="${esc(url)}" target="_blank" rel="noopener">Open ${esc(name)} on GitHub ↗</a>
+        </article>`;
+        })
+        .join("")}</div>
+    </div>
+    <p class="oss-sum reveal">${kinds.map((k) => `<span><b>${byKind[k]}</b> ${k.toLowerCase()}</span>`).join(" ")} <a href="${esc(search)}" target="_blank" rel="noopener">See all ${merged} on GitHub ↗</a></p>`;
 
   html["#timeline"] = D.experience
     .map(
