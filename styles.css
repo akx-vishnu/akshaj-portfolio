@@ -34,6 +34,8 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 main { overflow-x: clip; isolation: isolate; }
+html { scroll-padding-top: 84px; }
+p, li { text-wrap: pretty; }
 #craft { scroll-margin-top: 100px; }
 #contact-form { scroll-margin-top: 84px; }
 body { background: var(--bg); color: var(--fg); font: 400 1rem/1.6 var(--display); overflow-x: clip; }

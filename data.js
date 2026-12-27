@@ -44,7 +44,7 @@ window.PORTFOLIO = {
   },
 
   stats: [
-    { n: 16, label: "Projects shipped" },
+    { n: 17, label: "Projects shipped" },
     { n: 33, label: "Certifications" },
     { n: 5, label: "Work experiences" },
     { n: 1, label: "Research paper" },
@@ -188,6 +188,20 @@ window.PORTFOLIO = {
       tags: ["React", "TypeScript", "Vite", "Vercel Functions", "Vitest", "GitHub Actions"],
       code: "https://github.com/akx-vishnu/slotwise",
       live: "https://slotwise-akshaj.vercel.app",
+    },
+    {
+      name: "Chasely",
+      kind: "tool",
+      year: "2026",
+      blurb: "Overdue-invoice follow-ups for small agencies: client reliability scores, the right reminder for the day and an eight-week cash forecast.",
+      points: [
+        "Scores every client by how they really pay (average days late, late rate, broken promises) and ranks a chase queue with the reminder tone picked by invoice age and reliability.",
+        "Tracks promises to pay, drafts and sends reminders, exports CSV and prints client statements; large final-stage invoices are flagged for a phone call instead.",
+        "Forecasts the next eight weeks of cash with and without chasing; shared pure domain code runs in the browser and in Vercel serverless functions.",
+      ],
+      tags: ["React", "TypeScript", "Vite", "Vercel Functions", "Vitest", "GitHub Actions"],
+      code: "https://github.com/akx-vishnu/chasely",
+      live: "https://chasely-akshaj.vercel.app",
     },
     {
       name: "HookDoctor",
