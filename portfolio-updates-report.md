@@ -200,3 +200,11 @@ Missed run: previous entry was 2026-12-13 (12 days).
 **Update 2026-12-26 (user instructions)**: added StockForge (repo private, so no code link; screenshot cropped from its README image). Projects shipped stat 15 to 16. Removed the floating back-to-top button and the theme switch popup; do not bring them back.
 - Open source section is now an orbit of projects around the merged total (order comes from the optional `stars` in data.js; stars under 100 are not shown). A new project without `stars` still works and sits in the outer orbit.
 - Certifications are now a fan of cards with topic filters. Give each new certificate a `topic` in data.js (AI & prompting, Programming, Web & mobile, Business tools or Security); without one it goes under "More". The site opens in the light theme, then remembers the choice made with the theme button.
+
+## 2026-12-27 13:20 IST: portfolio maintenance (manual run, "run now" overrode the 36-hour guard)
+**Sources**: GitHub ok (merged PRs 40, matches oss-report), showcase report ok, LinkedIn not opened this run (carry-over).
+**Content**: added Chasely (shipped 2026-12-26, repo public, live URL 200, screenshot from its marketing shots). Projects shipped stat 16 to 17. Fixed stale share-card text in index.html (24 projects and 39 PRs to 17 and 40).
+**UI**: smooth anchor offset under the sticky nav (scroll-padding) and balanced paragraph wrapping.
+**Checks**: live home 200, resume URL 200 as PDF, Chasely screenshot 200, no console errors. Desktop/mobile screenshot review not done (headless capture blank behind intro animation).
+**Needs attention**: still unlisted by decision: EmotionDetection, Text2Reel2.0, rd-relay.
+**Commit**: b6a258f (no trailer), deployed.
