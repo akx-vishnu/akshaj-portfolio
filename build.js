@@ -109,6 +109,8 @@ const full = `# ${P.name}
 
 > ${P.tagline}
 
+Last updated: ${today}
+
 - Location: ${P.location}
 - Availability: ${P.status}. ${P.remote}
 - Email: ${P.email}
@@ -173,6 +175,13 @@ ${list(D.languages.map((l) => `${l.name}: ${l.level}`))}
 ## Services
 
 ${list(D.services.map((s) => `${s.title}: ${s.text}`))}
+
+## Meet my twin: ${D.twin.other.name}
+
+${D.twin.text}
+
+- ${D.twin.other.name}: ${D.twin.other.line}
+- Website: ${D.twin.url}
 `;
 fs.writeFileSync(path.join(OUT, "llms-full.txt"), full);
 fs.writeFileSync(path.join(OUT, "llms.txt"), `# ${P.name}
