@@ -352,13 +352,26 @@ h2 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); font-weight: 800; line-height: 1; 
 .bar i { display: block; height: 100%; width: var(--w); background: var(--a); border-radius: 4px; transform: scaleX(0); transform-origin: left; transition: transform 1.1s var(--ease) 0.25s; }
 .in .bar i { transform: none; }
 
-/* certs */
-.certs { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(24px, 3vw, 48px); }
-.cert { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 15px 0; border-top: 1px solid var(--line); }
-.cert h4 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.3; text-wrap: pretty; }
-.cert p { color: var(--fg-3); font-size: 0.86rem; margin-top: 3px; }
-.cert .mono { color: var(--fg-2); font-size: 0.67rem; text-align: right; max-width: 12ch; }
-.cert.top .mono { color: var(--a); font-weight: 700; }
+/* certs: a fan of cards */
+#creds .tp0 { --a: var(--pink); } #creds .tp1 { --a: var(--sky); } #creds .tp2 { --a: var(--mint); } #creds .tp3 { --a: var(--amber); } #creds .tp4 { --a: var(--coral); }
+#cert-filters { justify-content: center; }
+.fan { position: relative; height: 424px; perspective: 1300px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; overflow: clip; overflow-clip-margin: 40px; border-radius: 24px; list-style: none; }
+.fan:active { cursor: grabbing; }
+.cc { position: absolute; left: 50%; top: 12px; width: 286px; height: 396px; margin-left: -143px; padding: 24px; border-radius: 24px; display: flex; flex-direction: column; justify-content: space-between; background: color-mix(in srgb, var(--a) 16%, var(--bg-2)); border: 1px solid color-mix(in srgb, var(--a) 45%, transparent); transition: transform 0.6s var(--ease), opacity 0.4s, background-color 0.4s, color 0.3s; }
+.cc[hidden] { display: none; }
+.cc::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.2) 47%, transparent 60%); background-size: 260% 100%; background-position: 120% 0; transition: background-position 0.9s var(--ease); pointer-events: none; }
+.cc.on { background: var(--a); color: var(--on-a); }
+.cc.on::before { background-position: 0% 0; }
+.cc.far { opacity: 0; pointer-events: none; }
+.cc h3 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; hyphens: auto; }
+.cc p { font-size: 0.92rem; line-height: 1.4; }
+.cc b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.seal { width: 58px; height: 58px; color: var(--a); }
+.cc.on .seal { color: inherit; }
+.seal path { fill: none; stroke: currentColor; stroke-width: 2; }
+.cc-nav { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 18px; }
+.cc-nav button:disabled { opacity: 0.35; cursor: default; }
+#cert-pos { min-width: 84px; text-align: center; color: var(--fg-2); font-variant-numeric: tabular-nums; }
 
 /* services */
 /* twin: photo and sketch side by side, the sketch blinks and points on hover */
@@ -449,7 +462,6 @@ footer { margin-top: clamp(80px, 10vw, 150px); background: radial-gradient(50% 9
   .menu-btn { display: inline-flex; }
   .roots { grid-template-columns: 1fr 1fr; gap: 20px; }
   .root:not(.now)::before { display: none; }
-  .certs { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 800px), (max-aspect-ratio: 4/5) {
   .halo { background: radial-gradient(84% 40% at 18% 24%, color-mix(in srgb, var(--a) 76%, transparent), transparent), radial-gradient(84% 42% at 88% 46%, color-mix(in srgb, var(--b) 76%, transparent), transparent); }
@@ -501,7 +513,7 @@ footer { margin-top: clamp(80px, 10vw, 150px); background: radial-gradient(50% 9
   .film button[aria-current="true"] { width: 64px; }
 }
 @media (max-width: 560px) {
-  .pillars, .roots, .certs { grid-template-columns: minmax(0, 1fr); }
+  .pillars, .roots { grid-template-columns: minmax(0, 1fr); }
   .tile { padding: 20px; }
   .ctx-layer { grid-template-columns: 1fr auto; gap: 2px 12px; }
   .ctx-layer > span:nth-child(2) { grid-row: 2; grid-column: 1 / -1; color: var(--fg-2); }

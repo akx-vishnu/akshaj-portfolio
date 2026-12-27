@@ -230,17 +230,63 @@
     if (!reduced) { const r = nodes[cur].ring; turn[r] = goal[r]; goal[r] = null; }
   }
 
-  /* ---------------- render: certs ---------------- */
-  const groups = ["All", ...new Set(D.certifications.map((c) => c.group))];
-  $("#cert-filters").innerHTML = groups
-    .map((g, i) => `<button class="chip" aria-pressed="${!i}" data-g="${esc(g)}">${esc(g)}<sup>${g === "All" ? counts.certs : D.certifications.filter((c) => c.group === g).length}</sup></button>`)
-    .join("");
-  $("#cert-filters").addEventListener("click", (e) => {
-    const b = e.target.closest(".chip");
-    if (!b) return;
-    $$("#cert-filters .chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
-    $$(".cert").forEach((c) => (c.hidden = b.dataset.g !== "All" && c.dataset.g !== b.dataset.g));
-  });
+  /* ---------------- certs: a fan of cards ---------------- */
+  {
+    const fan = $("#certs"), cards = $$(".cc"), [prev, next] = $$(".cc-nav button");
+    const small = matchMedia("(max-width: 760px)");
+    let list = cards, cur = 0, x0 = null, from = 0, moved = false;
+    const lay = () => {
+      const [first, step] = small.matches ? [120, 40] : [190, 112];
+      list.forEach((el, k) => {
+        const d = k - cur, a = Math.abs(d), n = Math.min(a, 6), s = Math.sign(d);
+        el.classList.toggle("on", !d);
+        el.classList.toggle("far", a > 4);
+        el.style.zIndex = 50 - a;
+        el.style.transform = d ? `translateX(${s * (first + (n - 1) * step)}px) translateZ(${-90 - n * 70}px) rotateY(${-s * 38}deg)` : "none";
+      });
+      $("#cert-pos").innerHTML = `${cur + 1} of ${list.length}<span class="sr-only">: ${list[cur].querySelector("h3").innerHTML}</span>`;
+      prev.disabled = !cur;
+      next.disabled = cur === list.length - 1;
+    };
+    const go = (k) => {
+      k = Math.max(0, Math.min(list.length - 1, k));
+      if (k !== cur) { cur = k; lay(); }
+    };
+    const show = (g) => {
+      cards.forEach((c) => (c.hidden = g !== "All" && c.dataset.g !== g));
+      list = cards.filter((c) => !c.hidden);
+      cur = Math.min(4, Math.floor(list.length / 2));
+      lay();
+    };
+    const topics = [...new Set(cards.map((c) => c.dataset.g))];
+    $("#cert-filters").innerHTML = ["All", ...topics]
+      .map((g, i) => `<button class="chip tp${i ? (i - 1) % 5 : 0}" aria-pressed="${!i}" data-g="${esc(g)}">${esc(g)}<sup>${i ? cards.filter((c) => c.dataset.g === g).length : cards.length}</sup></button>`)
+      .join("");
+    $("#cert-filters").addEventListener("click", (e) => {
+      const b = e.target.closest(".chip");
+      if (!b) return;
+      $$("#cert-filters .chip").forEach((c) => c.setAttribute("aria-pressed", c === b));
+      show(b.dataset.g);
+    });
+    prev.addEventListener("click", () => go(cur - 1));
+    next.addEventListener("click", () => go(cur + 1));
+    fan.addEventListener("click", (e) => { const c = e.target.closest(".cc"); if (c && !moved) go(list.indexOf(c)); });
+    fan.addEventListener("keydown", (e) => {
+      const to = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: list.length - 1 }[e.key];
+      if (to !== undefined) { e.preventDefault(); go(to); }
+    });
+    fan.addEventListener("pointerdown", (e) => { if (e.button) return; x0 = e.clientX; from = cur; moved = false; });
+    addEventListener("pointermove", (e) => {
+      if (x0 === null) return;
+      const d = e.clientX - x0;
+      if (Math.abs(d) > 8) moved = true;
+      if (moved) go(from - Math.round(d / 90));
+    });
+    const drop = () => (x0 = null);
+    addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
+    small.addEventListener("change", lay);
+    show("All");
+  }
 
   /* ---------------- render: contact ---------------- */
   $("#copy-mail").addEventListener("click", async () => {

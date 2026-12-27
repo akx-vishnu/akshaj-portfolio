@@ -149,8 +149,12 @@ window.RENDER = (D) => {
     .join("");
 
   html["#cert-count"] = esc(`${counts.certs} certificates`);
+  const certTopics = [...new Set(["AI & prompting", "Programming", "Web & mobile", "Business tools", "Security", ...D.certifications.map((c) => c.topic || "More")])];
+  const seal = Array.from({ length: 24 }, (_, j) => { const r = j % 2 ? 24 : 28, a = (j / 12) * Math.PI; return `${j ? "L" : "M"}${(30 + Math.cos(a) * r).toFixed(1)} ${(30 + Math.sin(a) * r).toFixed(1)}`; }).join("") + "Z M20 31l7 7 14-15";
   html["#certs"] = D.certifications
-    .map((c) => `<div class="cert${c.top ? " top" : ""}" data-g="${esc(c.group)}"><div><h4>${esc(c.name)}</h4><p>${esc(c.org)}</p></div><span class="mono">${esc(c.meta)}</span></div>`)
+    .map((c) => ({ ...c, topic: c.topic || "More" }))
+    .sort((a, b) => certTopics.indexOf(a.topic) - certTopics.indexOf(b.topic))
+    .map((c) => `<li class="cc tp${certTopics.indexOf(c.topic) % 5}" data-g="${esc(c.topic)}"><svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><path d="${seal}"/></svg><h3>${esc(c.name)}</h3><div><p>${esc(c.org)}</p><b>${esc(c.meta)}</b></div></li>`)
     .join("");
   const T = D.twin;
   html["#twin-body"] = `

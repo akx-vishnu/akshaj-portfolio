@@ -199,3 +199,4 @@ Missed run: previous entry was 2026-12-13 (12 days).
 
 **Update 2026-12-26 (user instructions)**: added StockForge (repo private, so no code link; screenshot cropped from its README image). Projects shipped stat 15 to 16. Removed the floating back-to-top button and the theme switch popup; do not bring them back.
 - Open source section is now an orbit of projects around the merged total (order comes from the optional `stars` in data.js; stars under 100 are not shown). A new project without `stars` still works and sits in the outer orbit.
+- Certifications are now a fan of cards with topic filters. Give each new certificate a `topic` in data.js (AI & prompting, Programming, Web & mobile, Business tools or Security); without one it goes under "More". The site opens in the light theme, then remembers the choice made with the theme button.
