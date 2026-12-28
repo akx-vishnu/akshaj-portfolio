@@ -44,7 +44,7 @@ window.PORTFOLIO = {
   },
 
   stats: [
-    { n: 17, label: "Projects shipped" },
+    { n: 19, label: "Projects shipped" },
     { n: 33, label: "Certifications" },
     { n: 5, label: "Work experiences" },
     { n: 1, label: "Research paper" },
@@ -202,6 +202,34 @@ window.PORTFOLIO = {
       tags: ["React", "TypeScript", "Vite", "Vercel Functions", "Vitest", "GitHub Actions"],
       code: "https://github.com/akx-vishnu/chasely",
       live: "https://chasely-akshaj.vercel.app",
+    },
+    {
+      name: "QuoteFox",
+      kind: "tool",
+      year: "2026",
+      blurb: "Freight quote copilot for small forwarders: reads a customer email, prices three carriers and picks the margin with the best win odds times profit.",
+      points: [
+        "Reads a customer email, prices three carriers by chargeable weight and picks the margin that maximises win odds times profit.",
+        "Sends a clean customer email, tracks the pipeline with follow-up drafts, and includes a rate check and an ROI calculator.",
+        "Shared domain code runs in the browser and in Vercel serverless functions, covered by 72 tests.",
+      ],
+      tags: ["React", "TypeScript", "Vite", "Vercel Functions", "Vitest", "GitHub Actions"],
+      code: "https://github.com/akx-vishnu/quotefox",
+      live: "https://quotefox-akshaj.vercel.app",
+    },
+    {
+      name: "Fixdesk",
+      kind: "tool",
+      year: "2026",
+      blurb: "Maintenance triage and vendor dispatch for small property managers: every repair request rated, routed and answered in seconds.",
+      points: [
+        "26 rule-based triage rules with negation handling spot urgency and safety issues hidden in polite messages, then set the trade, cost and SLA clocks.",
+        "Ranks vendors by trade, distance, load, rating and 24 hour availability, drafts the reply and work order, and flags building-wide patterns.",
+        "Owner approvals, autopilot, a weekly owner report and an ROI view; synthetic demo data, no AI model, 83 tests.",
+      ],
+      tags: ["React", "TypeScript", "Vite", "Vercel Functions", "Vitest", "GitHub Actions"],
+      code: "https://github.com/akx-vishnu/fixdesk",
+      live: "https://fixdesk-akshaj.vercel.app",
     },
     {
       name: "HookDoctor",
@@ -567,6 +595,8 @@ window.PORTFOLIO = {
       stars: 716,
       about: "AI agents that assess research papers for commercialization",
       prs: [
+        [1468, "fix(web): underline links in a report's text and the start page caption"],
+        [1467, "fix(web): add a main landmark to the start page and /admin"],
         [1135, "fix(grounding): read tesla and peak watts in the citation check"],
         [1008, "fix(web): announce sign-in and access-code errors to screen readers"],
         [1007, "fix(web): join the Chinese scope card's sentences without a space"],
@@ -614,6 +644,7 @@ window.PORTFOLIO = {
       stars: 1741,
       about: "Open-source context system for AI agents and teams",
       prs: [
+        [579, "docs: add a Chinese glossary"],
         [223, "ci: fail env-reference --check on a variable without a description"],
       ],
     },

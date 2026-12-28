@@ -208,3 +208,10 @@ Missed run: previous entry was 2026-12-13 (12 days).
 **Checks**: live home 200, resume URL 200 as PDF, Chasely screenshot 200, no console errors. Desktop/mobile screenshot review not done (headless capture blank behind intro animation).
 **Needs attention**: still unlisted by decision: EmotionDetection, Text2Reel2.0, rd-relay.
 **Commit**: b6a258f (no trailer), deployed.
+
+## 2026-12-29 02:50 IST: portfolio maintenance
+**Sources**: GitHub ok (43 merged PRs, matches oss-report), showcase report ok. LinkedIn not opened this run (carry-over).
+**Content**: added QuoteFox and Fixdesk (repos public, live URLs 200, screenshots from their marketing shots). Projects shipped stat 17 to 19. Added merged PRs: academic-commercialization-agent #1467 and #1468, mirabase #579 (count 40 to 43). Updated share-card text.
+**UI**: visible focus ring on the skip link and no mobile tap flash on links and buttons.
+**Checks**: all 61 data.js links 200 (LinkedIn excluded).
+**Needs attention**: still unlisted by decision: EmotionDetection, Text2Reel2.0, rd-relay. No desktop/mobile screenshot review (carry-over).
