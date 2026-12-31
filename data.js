@@ -44,7 +44,7 @@ window.PORTFOLIO = {
   },
 
   stats: [
-    { n: 19, label: "Projects shipped" },
+    { n: 20, label: "Projects shipped" },
     { n: 33, label: "Certifications" },
     { n: 5, label: "Work experiences" },
     { n: 1, label: "Research paper" },
@@ -230,6 +230,20 @@ window.PORTFOLIO = {
       tags: ["React", "TypeScript", "Vite", "Vercel Functions", "Vitest", "GitHub Actions"],
       code: "https://github.com/akx-vishnu/fixdesk",
       live: "https://fixdesk-akshaj.vercel.app",
+    },
+    {
+      name: "StockNudge",
+      kind: "tool",
+      year: "2026",
+      blurb: "Reorder planner for small shops: forecasts demand, sets safety stock and drafts the per-supplier orders to place today.",
+      points: [
+        "Forecasts demand with a weekday-adjusted moving average, then sets safety stock from the service level and each supplier's on-time rate.",
+        "Rounds to pack sizes and supplier minimums, and drafts one order per supplier (copy, CSV or print), with CSV import that reports errors line by line.",
+        "Shows the numbered reasoning behind every product; shared domain code runs in the browser and in Vercel serverless functions, covered by 91 tests. Synthetic demo data, no AI model.",
+      ],
+      tags: ["React", "TypeScript", "Vite", "Vercel Functions", "Vitest", "GitHub Actions"],
+      code: "https://github.com/akx-vishnu/stocknudge",
+      live: "https://stocknudge.vercel.app",
     },
     {
       name: "HookDoctor",
@@ -595,6 +609,9 @@ window.PORTFOLIO = {
       stars: 716,
       about: "AI agents that assess research papers for commercialization",
       prs: [
+        [1753, "fix(grounding): read official pages by title and excerpt without storage words"],
+        [1557, "fix(brief): label the scorecard opportunity as such in the brief"],
+        [1552, "fix(sources): print a source's address, not the search box"],
         [1468, "fix(web): underline links in a report's text and the start page caption"],
         [1467, "fix(web): add a main landmark to the start page and /admin"],
         [1135, "fix(grounding): read tesla and peak watts in the citation check"],

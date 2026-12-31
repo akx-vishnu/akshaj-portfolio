@@ -540,3 +540,7 @@ footer { margin-top: clamp(80px, 10vw, 150px); background: radial-gradient(50% 9
   @keyframes read-progress { to { transform: scaleX(1); } }
 }
 @media (prefers-reduced-motion: reduce) { body::before { display: none; } }
+
+/* images never overflow on narrow screens; tidy text selection */
+img { max-width: 100%; }
+::selection { background: var(--a); color: var(--on-a); }
