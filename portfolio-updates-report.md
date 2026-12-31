@@ -215,3 +215,11 @@ Missed run: previous entry was 2026-12-13 (12 days).
 **UI**: visible focus ring on the skip link and no mobile tap flash on links and buttons.
 **Checks**: all 61 data.js links 200 (LinkedIn excluded).
 **Needs attention**: still unlisted by decision: EmotionDetection, Text2Reel2.0, rd-relay. No desktop/mobile screenshot review (carry-over).
+
+## 2026-12-31 08:30 IST: portfolio maintenance
+**Sources**: GitHub ok (46 merged PRs; oss-report says 45, GitHub value used), showcase report ok. LinkedIn not opened this run (carry-over).
+**Content**: added StockNudge (shipped 2026-12-30, repo public, live URL 200, screenshot from its marketing shots). Projects shipped stat 19 to 20. Added merged PRs academic-commercialization-agent #1753, #1557, #1552 (count 43 to 46). Updated share-card text.
+**UI**: dark/light theme-color meta for browser chrome, text selection color, image max-width guard.
+**Checks**: live home 200 (redirects to akshajvnair.vercel.app), resume URL 200 as PDF, new screenshot 200, no console errors. Desktop/mobile screenshot review not done (carry-over).
+**Needs attention**: still unlisted by decision: EmotionDetection, Text2Reel2.0, rd-relay. Missed-run check: last run 53 h ago, not missed.
+**Commit**: cc79e23 (no trailer), deployed. Resume copies in sync.
